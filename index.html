@@ -248,6 +248,8 @@ footer .wrap{flex-direction:column}
 .simpick em{font-style:normal;color:#e8b04a;font-weight:600}.simnote{border-left:3px solid #e8b04a;background:#1d1710;padding:12px 14px;border-radius:6px;margin:0 0 18px}
 .rules{padding-left:20px;color:var(--ink)}.rules li{margin:6px 0}
 @media(max-width:600px){.sim .pulls{grid-template-columns:repeat(2,1fr)}.stats b{font-size:21px}.stats span{font-size:13px}.stats div{padding:10px}}
+.code.expired b{user-select:none;-webkit-user-select:none}
+.code[hidden]{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1048,7 +1050,7 @@ $('quick').innerHTML = [
 
 const nAct = CODES.filter(c=>c.status==="active").length, nExp = CODES.length - nAct;
 $('gc-upd').textContent = `${nAct} active · ${nExp} expired` + (CODES_UPDATED ? ` · last checked ${CODES_UPDATED}` : '');
-$('codes').innerHTML = CODES.map(c=>`<div class="code ${c.status}" data-s="${c.status}"><div class="crow"><b>${esc(c.code)}</b><span class="st ${c.status}">${c.status==="active"?"Active":"Expired"}</span><button class="cbtn" type="button" data-c="${esc(c.code)}" aria-label="Copy ${esc(c.code)}">Copy</button></div></div>`).join('');
+$('codes').innerHTML = CODES.map(c=>`<div class="code ${c.status}" data-s="${c.status}"><div class="crow"><b>${esc(c.code)}</b><span class="st ${c.status}">${c.status==="active"?"Active":"Expired"}</span>${c.status==="active"?`<button class="cbtn" type="button" data-c="${esc(c.code)}" aria-label="Copy ${esc(c.code)}">Copy</button>`:""}</div></div>`).join('');
 let gcf = 'all'; try { gcf = localStorage.getItem('gc-filter') || 'all'; } catch (e) {}
 const gcRender = () => {
   $('gc-filter').innerHTML = [['all','All',CODES.length],['active','Active',nAct],['expired','Expired',nExp]].map(([k,l,n])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${gcf===k}">${l} <b>${n}</b></button>`).join('');
