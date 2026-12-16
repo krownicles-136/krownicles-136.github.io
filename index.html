@@ -514,7 +514,7 @@ const TUTS = [
 let CMS = {tuts:[], news:[], codes:[], codesUpdated:""};
 try { CMS = Object.assign(CMS, JSON.parse(document.getElementById('cms').textContent)); } catch (e) {}
 const CODES_UPDATED = CMS.codesUpdated || "";
-const CODES = (CMS.codes || []).filter(Boolean).map(c => typeof c === "string" ? {code:c, status:"active", rewards:""} : {code:String(c.code||""), status:c.status==="expired"?"expired":"active", rewards:String(c.rewards||"")}).filter(c=>c.code).sort((a,b)=>(a.status==="expired")-(b.status==="expired"));
+const CODES = (CMS.codes || []).filter(Boolean).map(c => typeof c === "string" ? {code:c, status:"active"} : {code:String(c.code||""), status:c.status==="expired"?"expired":"active"}).filter(c=>c.code).sort((a,b)=>(a.status==="expired")-(b.status==="expired"));
 const NEWS = CMS.news || [];
 for (const c of CMS.tuts || []) {
   let id = String(c.slug || 'post'); while (TUTS.some(x=>x.id===id)) id += '-2';
@@ -817,7 +817,7 @@ $('quick').innerHTML = [
 
 const nAct = CODES.filter(c=>c.status==="active").length, nExp = CODES.length - nAct;
 $('gc-upd').textContent = `${nAct} active · ${nExp} expired` + (CODES_UPDATED ? ` · last checked ${CODES_UPDATED}` : '');
-$('codes').innerHTML = CODES.map(c=>`<div class="code ${c.status}" data-s="${c.status}"><div class="crow"><b>${esc(c.code)}</b><span class="st ${c.status}">${c.status==="active"?"Active":"Expired"}</span><button class="cbtn" type="button" data-c="${esc(c.code)}" aria-label="Copy ${esc(c.code)}">Copy</button></div>${c.rewards?`<p class="rw">Rewards: ${esc(c.rewards)}</p>`:''}</div>`).join('');
+$('codes').innerHTML = CODES.map(c=>`<div class="code ${c.status}" data-s="${c.status}"><div class="crow"><b>${esc(c.code)}</b><span class="st ${c.status}">${c.status==="active"?"Active":"Expired"}</span><button class="cbtn" type="button" data-c="${esc(c.code)}" aria-label="Copy ${esc(c.code)}">Copy</button></div></div>`).join('');
 let gcf = 'all'; try { gcf = localStorage.getItem('gc-filter') || 'all'; } catch (e) {}
 const gcRender = () => {
   $('gc-filter').innerHTML = [['all','All',CODES.length],['active','Active',nAct],['expired','Expired',nExp]].map(([k,l,n])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${gcf===k}">${l} <b>${n}</b></button>`).join('');

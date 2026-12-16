@@ -87,6 +87,3 @@ content:
               values:
                 - { value: active, label: Active }
                 - { value: expired, label: Expired }
-          - name: rewards
-            label: Rewards (optional)
-            type: string
