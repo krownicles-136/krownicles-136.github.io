@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Krownicles</title>
-<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide Season 1 top 10 tips and a War Leader guide to earning skill points. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
+<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide Season 1 top 10 tips and War Leader and Engineer guides to earning skill points. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -516,8 +516,10 @@ const TUTS = [
   {id:"engineer-skill-choices-fr", lang:"fr", t:"Ingénieur - Choix des compétences", tag:"Compétences", d:"Quelles compétences de l'Ingénieur privilégier du niveau 1 au 50, et lesquelles ignorer.", body:"skills", set:"engineer", c:"L'Ingénieur"},
   {id:"war-leader-skill-choices", lang:"en", t:"War Leader - Skill Choices", tag:"Skills", d:"Which War Leader skills to prioritise from level 1 to 50 for war, and which ones to skip.", body:"skills", set:"warleader", c:"War Leader"},
   {id:"war-leader-skill-choices-fr", lang:"fr", t:"Chef de guerre - Choix des compétences", tag:"Compétences", d:"Quelles compétences du Chef de guerre privilégier du niveau 1 au 50 pour la guerre, et lesquelles ignorer.", body:"skills", set:"warleader", c:"Le Chef de guerre"},
-  {id:"war-leader-how-to-earn-points", lang:"en", t:"War Leader - How to Earn Points", tag:"Skills", d:"Six ways to earn Profession EXP and level up your War Leader faster in Season 1.", body:"earn"},
-  {id:"war-leader-how-to-earn-points-fr", lang:"fr", t:"Chef de guerre - Comment gagner des points", tag:"Compétences", d:"Six façons de gagner de l'EXP de profession et de faire monter votre Chef de guerre plus vite en Saison 1.", body:"earn"},
+  {id:"war-leader-how-to-earn-points", lang:"en", t:"War Leader - How to Earn Points", tag:"Skills", d:"Six ways to earn Profession EXP and level up your War Leader faster in Season 1.", body:"earn", c:"Every War Leader level"},
+  {id:"war-leader-how-to-earn-points-fr", lang:"fr", t:"Chef de guerre - Comment gagner des points", tag:"Compétences", d:"Six façons de gagner de l'EXP de profession et de faire monter votre Chef de guerre plus vite en Saison 1.", body:"earn", c:"Chaque niveau de Chef de guerre"},
+  {id:"engineer-how-to-earn-points", lang:"en", t:"Engineer - How to Earn Points", tag:"Skills", d:"Six ways to earn Profession EXP and level up your Engineer faster in Season 1.", body:"earn", c:"Every Engineer level"},
+  {id:"engineer-how-to-earn-points-fr", lang:"fr", t:"Ingénieur - Comment gagner des points", tag:"Compétences", d:"Six façons de gagner de l'EXP de profession et de faire monter votre Ingénieur plus vite en Saison 1.", body:"earn", c:"Chaque niveau d'Ingénieur"},
   {id:"season-1-weeks-2-to-5", lang:"en", t:"Season 1 - Weeks 2 to 5", tag:"Season 1", d:"How to prepare your Alliance for the Warzone: Class skills, Radiated Land, hero progression, territory, war days and Clash of Eight Nations.", body:"article"},
   {id:"season-1-weeks-2-to-5-fr", lang:"fr", t:"Saison 1 - Semaines 2 à 5", tag:"Saison 1", d:"Comment préparer votre alliance pour la Warzone : compétences de classe, Radiated Land, progression des héros, territoire, jours de guerre et Clash of Eight Nations.", body:"article"},
   {id:"season-1-top-10-tips", lang:"en", t:"Season 1 - Top 10 Tips", tag:"Season 1", d:"Ten practical tips for players and Alliance leaders starting Season 1: City planning, Refineries, Classes, Strongholds, Outposts, scouting and more.", body:"article", art:"top10"},
@@ -931,7 +933,7 @@ const T10 = {
 };
 const EARN = {
  en:{
-  intro:"Every War Leader level gives you 1 Skill Point. Here is how to level up faster in Season 1.",
+  intro:"{c} gives you 1 Skill Point. Here is how to level up faster in Season 1.",
   flow:["Profession EXP","Level up","1 Skill Point"],
   waysH:"6 ways to earn Profession EXP",
   ways:[["Upgrade season buildings","Virus Research Institute and Protein Farms."],["Kill seasonal zombies","Use your stamina on the highest level you can beat."],["Capture Cities and Strongholds","Join every Alliance capture."],["Complete season missions","Claim events, milestones and Battle Pass rewards."],["Use Profession EXP books","Check your Bag and activate them."],["Use S1 Skill Point items","Each item gives 1 extra point, up to a maximum of 10."]],
@@ -940,7 +942,7 @@ const EARN = {
   cap:"Season 1 level cap: 40"
  },
  fr:{
-  intro:"Chaque niveau de Chef de guerre vous donne 1 point de compétence. Voici comment monter de niveau plus vite pendant la Saison 1.",
+  intro:"{c} vous donne 1 point de compétence. Voici comment monter de niveau plus vite pendant la Saison 1.",
   flow:["EXP de profession","Montée de niveau","1 point de compétence"],
   waysH:"6 façons de gagner de l'EXP de profession",
   ways:[["Améliorez les bâtiments de saison","Virus Research Institute et Protein Farms."],["Tuez des zombies saisonniers","Utilisez votre endurance sur le plus haut niveau que vous pouvez battre."],["Capturez des villes et des bastions","Participez à chaque capture de l'alliance."],["Terminez les missions de saison","Récupérez les récompenses des événements, des paliers et du Battle Pass."],["Utilisez les livres d'EXP de profession","Vérifiez votre sac et activez-les."],["Utilisez les objets de points de compétence S1","Chaque objet donne 1 point en plus, jusqu'à 10 au maximum."]],
@@ -950,9 +952,9 @@ const EARN = {
   note:"Les noms des bâtiments et des objets sont en anglais, comme dans la version anglaise du jeu."
  }
 };
-const earn = lg => {
+const earn = (lg, tut) => {
   const g = EARN[lg];
-  return `<p class="lead">${esc(g.intro)}</p>${g.note?`<p class="lead small">${esc(g.note)}</p>`:''}
+  return `<p class="lead">${esc(g.intro.replace('{c}', tut.c))}</p>${g.note?`<p class="lead small">${esc(g.note)}</p>`:''}
   <ol class="flow">${g.flow.map(f=>`<li>${esc(f)}</li>`).join('<li class="ar" aria-hidden="true">→</li>')}</ol>
   <h3 class="gh">${esc(g.waysH)}</h3>
   <ol class="ways">${g.ways.map(([t,d])=>`<li><h4>${esc(t)}</h4><p>${esc(d)}</p></li>`).join('')}</ol>
@@ -1041,7 +1043,7 @@ const show = () => {
   if (tut) {
     const l = L[tut.lang];
     $('tut').lang = tut.lang;
-    $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span><h2>${esc(tut.t)}</h2>${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang, tut.art):tut.body==='earn'?earn(tut.lang):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
+    $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span><h2>${esc(tut.t)}</h2>${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang, tut.art):tut.body==='earn'?earn(tut.lang, tut):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
     document.title = tut.t + ' · Krownicles';
   } else document.title = 'Krownicles';
   const nav = tut ? L[tut.lang].list : '#'+v;
