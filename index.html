@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Krownicles</title>
-<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide and Season 1 top 10 tips. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
+<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide Season 1 top 10 tips and a War Leader guide to earning skill points. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -180,6 +180,16 @@ table.kv td{font-size:15px}
 .prose img{height:auto;border-radius:10px;border:1px solid var(--line);display:block;margin:12px 0}
 .prose a{color:#c9a2ff}.prose blockquote{margin:16px 0;border-left:5px solid #9b5cff;background:#241c33;padding:10px 16px;border-radius:6px}
 .prose table{display:block;overflow-x:auto;border-collapse:collapse}.prose th,.prose td{border:1px solid var(--line);padding:8px 10px}
+.flow{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.flow li{background:var(--panel);border:1px solid #9b5cff;border-radius:99px;padding:10px 18px;font-weight:700;white-space:nowrap}
+.flow li.ar{background:none;border:0;padding:0;color:#b98cff;font-size:22px}
+.ways{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;counter-reset:w}
+.ways li{counter-increment:w;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 18px 72px;min-height:96px}
+.ways li::before{content:counter(w);position:absolute;left:18px;top:18px;width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:#7c3aed;color:#fff;font:800 20px/1 Cinzel,Georgia,serif}
+.ways h4{margin:0 0 4px;font:700 18px/1.25 Barlow,sans-serif;color:#fff}
+.ways p{margin:0;color:var(--mute)}
+.fast{background:linear-gradient(90deg,#3b1d6e,#17131f);border-left:5px solid #9b5cff;border-radius:10px;padding:18px 22px;margin-bottom:18px}
+.fast h3{font-size:24px;color:#fff;margin-bottom:6px}.fast p{margin:0;font-size:17px;max-width:70ch}
 section[data-view]{display:none}
 section[data-view].on{display:block}
 @media(max-width:600px){
@@ -506,6 +516,8 @@ const TUTS = [
   {id:"engineer-skill-choices-fr", lang:"fr", t:"Ingénieur - Choix des compétences", tag:"Compétences", d:"Quelles compétences de l'Ingénieur privilégier du niveau 1 au 50, et lesquelles ignorer.", body:"skills", set:"engineer", c:"L'Ingénieur"},
   {id:"war-leader-skill-choices", lang:"en", t:"War Leader - Skill Choices", tag:"Skills", d:"Which War Leader skills to prioritise from level 1 to 50 for war, and which ones to skip.", body:"skills", set:"warleader", c:"War Leader"},
   {id:"war-leader-skill-choices-fr", lang:"fr", t:"Chef de guerre - Choix des compétences", tag:"Compétences", d:"Quelles compétences du Chef de guerre privilégier du niveau 1 au 50 pour la guerre, et lesquelles ignorer.", body:"skills", set:"warleader", c:"Le Chef de guerre"},
+  {id:"war-leader-how-to-earn-points", lang:"en", t:"War Leader - How to Earn Points", tag:"Skills", d:"Six ways to earn Profession EXP and level up your War Leader faster in Season 1.", body:"earn"},
+  {id:"war-leader-how-to-earn-points-fr", lang:"fr", t:"Chef de guerre - Comment gagner des points", tag:"Compétences", d:"Six façons de gagner de l'EXP de profession et de faire monter votre Chef de guerre plus vite en Saison 1.", body:"earn"},
   {id:"season-1-weeks-2-to-5", lang:"en", t:"Season 1 - Weeks 2 to 5", tag:"Season 1", d:"How to prepare your Alliance for the Warzone: Class skills, Radiated Land, hero progression, territory, war days and Clash of Eight Nations.", body:"article"},
   {id:"season-1-weeks-2-to-5-fr", lang:"fr", t:"Saison 1 - Semaines 2 à 5", tag:"Saison 1", d:"Comment préparer votre alliance pour la Warzone : compétences de classe, Radiated Land, progression des héros, territoire, jours de guerre et Clash of Eight Nations.", body:"article"},
   {id:"season-1-top-10-tips", lang:"en", t:"Season 1 - Top 10 Tips", tag:"Season 1", d:"Ten practical tips for players and Alliance leaders starting Season 1: City planning, Refineries, Classes, Strongholds, Outposts, scouting and more.", body:"article", art:"top10"},
@@ -917,6 +929,36 @@ const T10 = {
   ]
  }
 };
+const EARN = {
+ en:{
+  intro:"Every War Leader level gives you 1 Skill Point. Here is how to level up faster in Season 1.",
+  flow:["Profession EXP","Level up","1 Skill Point"],
+  waysH:"6 ways to earn Profession EXP",
+  ways:[["Upgrade season buildings","Virus Research Institute and Protein Farms."],["Kill seasonal zombies","Use your stamina on the highest level you can beat."],["Capture Cities and Strongholds","Join every Alliance capture."],["Complete season missions","Claim events, milestones and Battle Pass rewards."],["Use Profession EXP books","Check your Bag and activate them."],["Use S1 Skill Point items","Each item gives 1 extra point, up to a maximum of 10."]],
+  fastH:"Fastest strategy",
+  fast:"Take Profession EXP boost skills early, upgrade season buildings every day, and never let your stamina stay full.",
+  cap:"Season 1 level cap: 40"
+ },
+ fr:{
+  intro:"Chaque niveau de Chef de guerre vous donne 1 point de compétence. Voici comment monter de niveau plus vite pendant la Saison 1.",
+  flow:["EXP de profession","Montée de niveau","1 point de compétence"],
+  waysH:"6 façons de gagner de l'EXP de profession",
+  ways:[["Améliorez les bâtiments de saison","Virus Research Institute et Protein Farms."],["Tuez des zombies saisonniers","Utilisez votre endurance sur le plus haut niveau que vous pouvez battre."],["Capturez des villes et des bastions","Participez à chaque capture de l'alliance."],["Terminez les missions de saison","Récupérez les récompenses des événements, des paliers et du Battle Pass."],["Utilisez les livres d'EXP de profession","Vérifiez votre sac et activez-les."],["Utilisez les objets de points de compétence S1","Chaque objet donne 1 point en plus, jusqu'à 10 au maximum."]],
+  fastH:"La stratégie la plus rapide",
+  fast:"Prenez tôt les compétences qui boostent l'EXP de profession, améliorez les bâtiments de saison chaque jour et ne laissez jamais votre endurance au maximum.",
+  cap:"Niveau maximum en Saison 1 : 40",
+  note:"Les noms des bâtiments et des objets sont en anglais, comme dans la version anglaise du jeu."
+ }
+};
+const earn = lg => {
+  const g = EARN[lg];
+  return `<p class="lead">${esc(g.intro)}</p>${g.note?`<p class="lead small">${esc(g.note)}</p>`:''}
+  <ol class="flow">${g.flow.map(f=>`<li>${esc(f)}</li>`).join('<li class="ar" aria-hidden="true">→</li>')}</ol>
+  <h3 class="gh">${esc(g.waysH)}</h3>
+  <ol class="ways">${g.ways.map(([t,d])=>`<li><h4>${esc(t)}</h4><p>${esc(d)}</p></li>`).join('')}</ol>
+  <div class="fast"><h3>${esc(g.fastH)}</h3><p>${esc(g.fast)}</p></div>
+  <p class="endline">${esc(g.cap)}</p>`;
+};
 const ARTS = {w25: W25, top10: T10};
 const hoist = bs => { const out = []; let start = 0; for (const x of bs) { if (x[0]==='img') { out.splice(start, 0, x); start = out.length; } else out.push(x); } return out; };
 const article = (lg, key) => {
@@ -999,7 +1041,7 @@ const show = () => {
   if (tut) {
     const l = L[tut.lang];
     $('tut').lang = tut.lang;
-    $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span><h2>${esc(tut.t)}</h2>${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang, tut.art):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
+    $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span><h2>${esc(tut.t)}</h2>${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang, tut.art):tut.body==='earn'?earn(tut.lang):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
     document.title = tut.t + ' · Krownicles';
   } else document.title = 'Krownicles';
   const nav = tut ? L[tut.lang].list : '#'+v;
