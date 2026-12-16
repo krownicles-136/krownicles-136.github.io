@@ -991,7 +991,7 @@ $('news-home').innerHTML = NEWS.slice(0,2).map(art).join('');
 $('quick').innerHTML = [
   ['#french-tutorials','French tutorials',`${TUTS.filter(x=>x.lang==='fr').length} guide${TUTS.filter(x=>x.lang==='fr').length>1?'s':''}`,'Guides for the French-speaking community'],
   ['#english-tutorials','English tutorials',`${TUTS.filter(x=>x.lang==='en').length} guide${TUTS.filter(x=>x.lang==='en').length>1?'s':''}`,'Guides for English-speaking players'],
-  ['#gift-codes','Gift codes',`${CODES.length} active codes`,'Redeem codes with one-tap copy'],
+  ['#gift-codes','Gift codes',`${CODES.filter(c=>c.status==="active").length} active codes`,'Redeem codes with one-tap copy'],
   ['#news','News',`${NEWS.length} posts`,'Events, updates and what\'s new']
 ].map(([h,t,n,d])=>`<a href="${h}"><em>${n}</em><strong>${t}</strong><span>${d}</span></a>`).join('');
 
