@@ -250,6 +250,10 @@ footer .wrap{flex-direction:column}
 @media(max-width:600px){.sim .pulls{grid-template-columns:repeat(2,1fr)}.stats b{font-size:21px}.stats span{font-size:13px}.stats div{padding:10px}}
 .code.expired b{user-select:none;-webkit-user-select:none}
 .code[hidden]{display:none}
+.madeby{font-size:12px;color:var(--mute);opacity:.65;white-space:nowrap;letter-spacing:.02em}
+@media(max-width:600px){.madeby{margin-inline-start:auto;font-size:11px}}
+@media(min-width:601px) and (max-width:1150px){header .wrap{position:relative}.madeby{position:absolute;right:max(4vw,16px);bottom:2px;font-size:11px}}
+@media(min-width:601px) and (max-width:900px){.madeby{top:22px;bottom:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -284,6 +288,7 @@ footer .wrap{flex-direction:column}
       <a href="#news">News</a>
       <a href="#simulator">Simulator</a>
     </nav>
+    <span class="madeby">Made by: NamelessK1ng</span>
   </div>
 </header>
 
