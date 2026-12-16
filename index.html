@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Krownicles</title>
-<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide Season 1 top 10 tips and War Leader and Engineer guides to earning skill points, an illustrated Alliance capture path infographic, and a hero recruit simulator with recruit buttons, a pity counter and odds tables. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
+<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide Season 1 top 10 tips and War Leader and Engineer guides to earning skill points, an illustrated Alliance capture path infographic, and two recruit simulators (Hero recruit and S1: Legend Returns) with recruit buttons, a pity counter and odds tables. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -245,7 +245,7 @@ footer .wrap{flex-direction:column}
 .odds summary{cursor:pointer;font-weight:700}
 .odds summary em{font-style:normal;color:var(--mute);font-weight:400;margin-left:8px}
 .odds .scroll{max-height:340px;overflow:auto;margin-top:10px}
-.simnote{border-left:3px solid #e8b04a;background:#1d1710;padding:12px 14px;border-radius:6px;margin:0 0 18px}
+.simpick em{font-style:normal;color:#e8b04a;font-weight:600}.simnote{border-left:3px solid #e8b04a;background:#1d1710;padding:12px 14px;border-radius:6px;margin:0 0 18px}
 .rules{padding-left:20px;color:var(--ink)}.rules li{margin:6px 0}
 @media(max-width:600px){.sim .pulls{grid-template-columns:repeat(2,1fr)}.stats b{font-size:21px}.stats span{font-size:13px}.stats div{padding:10px}}
 </style>
@@ -458,32 +458,16 @@ footer .wrap{flex-direction:column}
 <section data-view="simulator">
   <div class="band">
     <div class="wrap">
-      <div class="head"><div><h2>Hero Recruit Simulator</h2><p>Recruit 1, 10 or 100 at a time with the game's published odds and pity counter. Nothing here touches your account.</p></div></div>
-      <p class="simnote"><strong>Just for fun.</strong> Recruits here are random and can differ from the game, so don't use them for real decisions.</p>
-      <div class="sim">
-        <div class="pulls">
-          <button class="btn" type="button" data-n="1">Recruit ×1</button>
-          <button class="btn" type="button" data-n="10">Recruit ×10</button>
-          <button class="btn" type="button" data-n="100" id="sim-100" disabled>×100 after 100 recruits</button>
-          <button class="btn alt" type="button" id="sim-reset">Reset</button>
-        </div>
-        <div class="stats">
-          <div><b id="st-pulls">0</b><span id="st-pulls-l">recruits · 0 Recruit Cards</span></div>
-          <div class="hot"><b id="st-pity">90</b><span>UR guaranteed in this many recruits</span></div>
-          <div><b id="st-ur">0</b><span id="st-ur-l">UR results · 0 guarantee hits</span></div>
-        </div>
-        <div><p class="lbl">Pity</p><div class="bar"><i id="bar-pity"></i></div></div>
-        <div><p class="lbl" id="last-l">Press a recruit button to start.</p><div class="last" id="sim-last"></div></div>
-        <div><h3>What you got so far</h3><div class="shards" id="sim-shards"></div><div id="sim-got"><p class="hint">Nothing yet. Everything you recruit adds up here.</p></div></div>
+      <div class="head"><div><h2>Simulator</h2><p>Pick a recruit simulator to play with. Nothing here touches your account.</p></div></div>
+      <div class="quick simpick">
+        <a href="#simulator-hero"><em>Recruit Card</em><strong>Hero Recruit Simulator</strong><span>Recruit with the 7 UR heroes. First UR guaranteed by recruit 90, then every 50.</span></a>
+        <a href="#simulator-legend-returns"><em>Hero Return Recruitment Ticket</em><strong>S1: Legend Returns Simulator</strong><span>Season 1 hero return with Silas and Dirk. UR guaranteed every 50 recruits.</span></a>
       </div>
-
-
-      <h3 style="margin-top:28px">Odds</h3>
-      <div class="odds" id="sim-odds"></div>
-      <p class="hint">Odds and recruit rules come from the recruit tables published by <a href="https://zrouteguide.com/simulation/Hero/" rel="noopener">Z Route Guide</a>. The real game rolls on the server, so your real recruits can differ.</p>
     </div>
   </div>
 </section>
+<section data-view="simulator-hero"><div class="band"><div class="wrap" id="sim-hero"></div></div></section>
+<section data-view="simulator-legend-returns"><div class="band"><div class="wrap" id="sim-legend-returns"></div></div></section>
 <section data-view="tutorial">
   <div class="band">
     <div class="wrap" id="tut"></div>
@@ -1059,7 +1043,7 @@ $('quick').innerHTML = [
   ['#english-tutorials','English tutorials',`${TUTS.filter(x=>x.lang==='en').length} guide${TUTS.filter(x=>x.lang==='en').length>1?'s':''}`,'Guides for English-speaking players'],
   ['#gift-codes','Gift codes',`${CODES.filter(c=>c.status==="active").length} active codes`,'Redeem codes with one-tap copy'],
   ['#news','News',`${NEWS.length} posts`,'Events, updates and what\'s new'],
-  ['#simulator','Simulator','Hero recruit','Recruit heroes with a pity counter, just for fun']
+  ['#simulator','Simulator','2 simulators','Hero recruit and S1: Legend Returns, just for fun']
 ].map(([h,t,n,d])=>`<a href="${h}"><em>${n}</em><strong>${t}</strong><span>${d}</span></a>`).join('');
 
 const nAct = CODES.filter(c=>c.status==="active").length, nExp = CODES.length - nAct;
@@ -1104,81 +1088,105 @@ $('tut').addEventListener('click', e => {
   document.querySelectorAll('#tut tbody tr').forEach(r=>{ r.hidden = !!p && r.dataset.p !== p; });
 });
 
-// ===== Hero recruit simulator =====
+// ===== Recruit simulators =====
 {
 const SSRH = ["Zara","Lee Yu","Rachel","Logan","Aria","Toxina","Jack","Conan","Taylor","Celeste","Kim Mina"], SRH = ["Jamal","Jackson","Hank"];
-const pool = (ur, ssr10, ssr1, ssrGear, sr10, sr1, heroExp) => [
-  ...ur,
-  ...SSRH.map(h=>["SSR",h+" Shard ×10",ssr10,h,10]), ...SSRH.map(h=>["SSR",h+" Shard",ssr1,h,1]), ["SSR","SSR Gear Chest",ssrGear],
-  ...SRH.map(h=>["SR",h+" Shard ×10",sr10,h,10]), ...SRH.map(h=>["SR",h+" Shard",sr1,h,1]),
-  ["SR","Skill EXP Book ×50",20],["SR","Skill EXP Book ×250",5],["SR","SR Gear Chest",8],["SR","Hero EXP ×10,000",heroExp],["SR","Hero EXP ×50,000",2.5],
+const sh = (q,h,n,w,up) => [q, h+" Shard"+(n>1?" ×"+n:"")+(up?" UP":""), w, h, n];
+const urs = (list, w10, w1) => [...list.map(h=>sh("UR",h,10,w10)), ...list.map(h=>sh("UR",h,1,w1))];
+const SEVEN = ["Bekka","Leah","Victor","Yana","Monroe","Arnold","Carter"];
+const HERO_POOL = [
+  ...urs(SEVEN,0.1428,0.2857),
+  ...SSRH.map(h=>sh("SSR",h,10,0.3636)), ...SSRH.map(h=>sh("SSR",h,1,0.7273)), ["SSR","SSR Gear Chest",1],
+  ...SRH.map(h=>sh("SR",h,10,0.6667)), ...SRH.map(h=>sh("SR",h,1,1.3333)),
+  ["SR","Skill EXP Book ×50",20],["SR","Skill EXP Book ×250",5],["SR","SR Gear Chest",8],["SR","Hero EXP ×10,000",17.5],["SR","Hero EXP ×50,000",2.5],
   ["R","Refined Stone ×30",20],["R","Refined Stone ×150",5]
 ];
-const urs = (list, w10, w1) => [...list.map(h=>["UR",h+" Shard ×10",w10,h,10]), ...list.map(h=>["UR",h+" Shard",w1,h,1])];
-const FIVE = ["Bekka","Leah","Victor","Yana","Monroe","Arnold","Carter"];
-const BANNERS = [
-  {name:"Recruit Hero", heroes:FIVE, main:pool(urs(FIVE,0.1428,0.2857),0.3636,0.7273,1,0.6667,1.3333,17.5), guar:FIVE.map(h=>["UR",h+" Shard ×10",1,h,10])}
+const OLD = ["Arnold","Carter","Monroe","Yana","Victor","Leah","Bekka"];
+const LR_POOL = [
+  ...urs(["Silas","Dirk"],0.25,0.5), ...urs(OLD,0.0714,0.1429),
+  sh("SSR","Aria",10,2,true), sh("SSR","Aria",1,4),
+  ...SSRH.filter(h=>h!=="Aria").map(h=>sh("SSR",h,10,0.2)), ...SSRH.filter(h=>h!=="Aria").map(h=>sh("SSR",h,1,0.4)), ["SSR","SSR Gear Chest",1],
+  ...SRH.map(h=>sh("SR",h,10,0.6667)), ...SRH.map(h=>sh("SR",h,1,1.3333)),
+  ["SR","Skill EXP Book ×50",20],["SR","Skill EXP Book ×250",5],["SR","SR Gear Chest",8],["SR","Immune Protein ×1,000",10],["SR","Uranium Crystal ×1,000",10],
+  ["R","Refined Stone ×30",20],["R","Refined Stone ×150",5]
 ];
-const ORDER = {W:0,UR:1,SSR:2,SR:3,R:4};
+const SIMS = [
+  {el:"sim-hero", title:"Hero Recruit Simulator", ticket:"Recruit Card", first:90, main:HERO_POOL, guar:SEVEN.map(h=>sh("UR",h,10,1)), src:"https://zrouteguide.com/simulation/Hero/"},
+  {el:"sim-legend-returns", title:"S1: Legend Returns Simulator", ticket:"Hero Return Recruitment Ticket", first:50, main:LR_POOL, guar:[sh("UR","Silas",10,25),sh("UR","Dirk",10,25),...OLD.map(h=>sh("UR",h,10,7.1428))], src:"https://zrouteguide.com/simulation/Legend-Returns/"}
+];
+const ORDER = {UR:1,SSR:2,SR:3,R:4};
 const roll = p => { const tot = p.reduce((s,o)=>s+o[2],0); let r = Math.random()*tot; for (const o of p) { r -= o[2]; if (r < 0) return o; } return p[p.length-1]; };
-let bi = 0, S;
-const fresh = () => ({pulls:0, c:0, ur:0, hits:0, got:new Map(), shards:new Map(), last:[]});
 const fmt = n => n.toLocaleString('en-US');
 const pct = n => (Math.round(n*1000)/1000)+'%';
-const pull1 = b => {
-  S.pulls++;
-  let o, g = false;
-  if (S.pulls <= 90) { if (S.pulls === 90) { o = roll(b.guar); g = true; } else o = roll(b.main); }
-  else if (S.c >= 49) { o = roll(b.guar); g = true; }
-  else o = roll(b.main);
-  if (S.pulls >= 90) S.c = (g || o[0]==="UR") ? 0 : S.c + 1;
-  if (g) S.hits++;
-  if (o[0]==="UR") S.ur++;
-  const k = o[1]; S.got.set(k, {q:o[0], n:(S.got.get(k)?.n||0)+1});
-  if (o[0]==="UR" && o[3]) S.shards.set(o[3], (S.shards.get(o[3])||0) + o[4]);
-  S.last.push({q:o[0], t:o[1], g});
-};
-const render = () => {
-  const b = BANNERS[bi];
-  $('st-pulls').textContent = fmt(S.pulls);
-  $('st-pulls-l').textContent = `recruit${S.pulls===1?'':'s'} · ${fmt(S.pulls)} Recruit Card${S.pulls===1?'':'s'}`;
-  const left = S.pulls < 90 ? 90 - S.pulls : 50 - S.c;
-  const span = S.pulls < 90 ? 90 : 50;
-  $('st-pity').textContent = left;
-  $('bar-pity').style.width = ((span-left)/span*100)+'%';
-  $('st-ur').textContent = fmt(S.ur);
-  $('st-ur-l').textContent = `UR result${S.ur===1?'':'s'} · ${S.hits} guarantee hit${S.hits===1?'':'s'}`;
-  $('sim-100').disabled = S.pulls < 100;
-  $('sim-100').textContent = S.pulls < 100 ? '×100 after 100 recruits' : 'Recruit ×100';
-  const last = S.last.slice();
-  $('last-l').textContent = S.pulls ? `Last recruit (${last.filter(x=>x.q!=="W").length})` : 'Press a recruit button to start.';
-  $('sim-last').innerHTML = last.sort((a,b)=>ORDER[a.q]-ORDER[b.q]).map(x=>`<span class="${x.q}${x.g?' g':''}"><i class="rq ${x.q}">${x.q==="W"?"WISH":x.q}</i>${esc(x.t)}</span>`).join('');
-  $('sim-shards').innerHTML = [...S.shards].map(([h,n])=>`<span>${esc(h)}: ${fmt(n)} UR shards</span>`).join('');
-  const rows = [...S.got].sort((a,b)=>ORDER[a[1].q]-ORDER[b[1].q] || b[1].n-a[1].n);
-  $('sim-got').innerHTML = rows.length ? `<table class="got"><thead><tr><th>Quality</th><th>Item</th><th>Count</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><td><i class="rq ${v.q}">${v.q==="W"?"WISH":v.q}</i></td><td>${esc(k)}</td><td>${fmt(v.n)}</td></tr>`).join('')}</tbody></table>` : '<p class="hint">Nothing yet. Everything you recruit adds up here.</p>';
-};
-const setBanner = i => {
-  bi = i; S = fresh();
-  const b = BANNERS[bi];
-  render();
-};
-document.querySelector('.sim .pulls').addEventListener('click', e => {
-  const c = e.target.closest('[data-n]'); if (!c || c.disabled) return;
-  S.last = []; const b = BANNERS[bi];
-  for (let k = 0; k < +c.dataset.n; k++) pull1(b);
-  render();
-});
-$('sim-reset').addEventListener('click', () => setBanner(bi));
-$('sim-odds').innerHTML = BANNERS.map((b,j)=>{
-  const tot = b.main.reduce((s,o)=>s+o[2],0);
-  const byQ = ["UR","SSR","SR","R"].map(q=>{ const l = b.main.filter(o=>o[0]===q); return [q, l.reduce((s,o)=>s+o[2],0)/tot*100, l.length]; });
-  const gt = b.guar.reduce((s,o)=>s+o[2],0);
-  return `<details${j===0?' open':''}><summary>${esc(b.name)}<em>${b.main.length} outcomes</em></summary>
+const pl = (n,w) => `${w}${n===1?'':'s'}`;
+for (const C of SIMS) {
+  const root = $(C.el);
+  const tot = C.main.reduce((s,o)=>s+o[2],0), gt = C.guar.reduce((s,o)=>s+o[2],0);
+  const byQ = ["UR","SSR","SR","R"].map(q=>{ const l = C.main.filter(o=>o[0]===q); return [q, l.reduce((s,o)=>s+o[2],0)/tot*100, l.length]; });
+  root.innerHTML = `<a class="back" href="#simulator">← All simulators</a>
+  <div class="head"><div><h2>${esc(C.title)}</h2><p>Recruit 1, 10 or 100 at a time with the game's published odds and pity counter. Nothing here touches your account.</p></div></div>
+  <p class="simnote"><strong>Just for fun.</strong> Recruits here are random and can differ from the game, so don't use them for real decisions.</p>
+  <div class="sim">
+    <div class="pulls">
+      <button class="btn" type="button" data-n="1">Recruit ×1</button>
+      <button class="btn" type="button" data-n="10">Recruit ×10</button>
+      <button class="btn" type="button" data-n="100" data-k="100" disabled>×100 after 100 recruits</button>
+      <button class="btn alt" type="button" data-k="reset">Reset</button>
+    </div>
+    <div class="stats">
+      <div><b data-k="pulls">0</b><span data-k="pulls-l"></span></div>
+      <div class="hot"><b data-k="pity">${C.first}</b><span>UR guaranteed in this many recruits</span></div>
+      <div><b data-k="ur">0</b><span data-k="ur-l"></span></div>
+    </div>
+    <div><p class="lbl">Pity</p><div class="bar"><i data-k="bar"></i></div></div>
+    <div><p class="lbl" data-k="last-l"></p><div class="last" data-k="last"></div></div>
+    <div><h3>What you got so far</h3><div class="shards" data-k="shards"></div><div data-k="got"></div></div>
+  </div>
+  <h3 style="margin-top:28px">Odds</h3>
+  <div class="odds"><details open><summary>${esc(C.title.replace(' Simulator',''))}<em>${C.main.length} outcomes</em></summary>
   <table class="got"><thead><tr><th>Quality</th><th>Outcomes</th><th>Chance</th></tr></thead><tbody>${byQ.map(([q,p,n])=>`<tr><td><i class="rq ${q}">${q}</i></td><td>${n}</td><td>${pct(p)}</td></tr>`).join('')}</tbody></table>
-  <p class="lbl" style="margin-top:14px"><b>Guaranteed recruit</b></p><table class="got"><tbody>${b.guar.map(o=>`<tr><td><i class="rq UR">UR</i></td><td>${esc(o[1])}</td><td>${pct(o[2]/gt*100)}</td></tr>`).join('')}</tbody></table>
-  <p class="lbl" style="margin-top:14px"><b>Every outcome</b></p><div class="scroll"><table class="got"><tbody>${b.main.map(o=>`<tr><td><i class="rq ${o[0]}">${o[0]}</i></td><td>${esc(o[1])}</td><td>${pct(o[2]/tot*100)}</td></tr>`).join('')}</tbody></table></div></details>`;
-}).join('');
-setBanner(0);
+  <p class="lbl" style="margin-top:14px"><b>Guaranteed recruit</b></p><table class="got"><tbody>${C.guar.map(o=>`<tr><td><i class="rq UR">UR</i></td><td>${esc(o[1])}</td><td>${pct(o[2]/gt*100)}</td></tr>`).join('')}</tbody></table>
+  <p class="lbl" style="margin-top:14px"><b>Every outcome</b></p><div class="scroll"><table class="got"><tbody>${C.main.map(o=>`<tr><td><i class="rq ${o[0]}">${o[0]}</i></td><td>${esc(o[1])}</td><td>${pct(o[2]/tot*100)}</td></tr>`).join('')}</tbody></table></div></details></div>
+  <p class="hint">Odds and recruit rules come from the recruit tables published by <a href="${C.src}" rel="noopener">Z Route Guide</a>. The real game rolls on the server, so your real recruits can differ.</p>`;
+  const k = n => root.querySelector(`[data-k="${n}"]`);
+  let S;
+  const reset = () => { S = {pulls:0, c:0, ur:0, hits:0, got:new Map(), shards:new Map(), last:[]}; render(); };
+  const pull1 = () => {
+    S.pulls++;
+    let o, g = false;
+    const op = C.first > 50;
+    if (op && S.pulls < C.first) o = roll(C.main);
+    else if ((op && S.pulls === C.first) || S.c >= 49) { o = roll(C.guar); g = true; }
+    else o = roll(C.main);
+    if (!op || S.pulls >= C.first) S.c = (g || o[0]==="UR") ? 0 : S.c + 1;
+    if (g) S.hits++;
+    if (o[0]==="UR") { S.ur++; S.shards.set(o[3], (S.shards.get(o[3])||0) + o[4]); }
+    S.got.set(o[1], {q:o[0], n:(S.got.get(o[1])?.n||0)+1});
+    S.last.push({q:o[0], t:o[1], g});
+  };
+  const render = () => {
+    k('pulls').textContent = fmt(S.pulls);
+    k('pulls-l').textContent = `${pl(S.pulls,'recruit')} · ${fmt(S.pulls)} ${pl(S.pulls,C.ticket)}`;
+    const opn = C.first > 50 && S.pulls < C.first, span = opn ? C.first : 50, left = opn ? C.first - S.pulls : 50 - S.c;
+    k('pity').textContent = left;
+    k('bar').style.width = ((span-left)/span*100)+'%';
+    k('ur').textContent = fmt(S.ur);
+    k('ur-l').textContent = `${pl(S.ur,'UR result')} · ${S.hits} ${pl(S.hits,'guarantee hit')}`;
+    k('100').disabled = S.pulls < 100;
+    k('100').textContent = S.pulls < 100 ? '×100 after 100 recruits' : 'Recruit ×100';
+    k('last-l').textContent = S.pulls ? `Last recruit (${S.last.length})` : 'Press a recruit button to start.';
+    k('last').innerHTML = S.last.slice().sort((a,b)=>ORDER[a.q]-ORDER[b.q]).map(x=>`<span class="${x.q}${x.g?' g':''}"><i class="rq ${x.q}">${x.q}</i>${esc(x.t)}</span>`).join('');
+    k('shards').innerHTML = [...S.shards].map(([h,n])=>`<span>${esc(h)}: ${fmt(n)} UR shards</span>`).join('');
+    const rows = [...S.got].sort((a,b)=>ORDER[a[1].q]-ORDER[b[1].q] || b[1].n-a[1].n);
+    k('got').innerHTML = rows.length ? `<table class="got"><thead><tr><th>Quality</th><th>Item</th><th>Count</th></tr></thead><tbody>${rows.map(([t,v])=>`<tr><td><i class="rq ${v.q}">${v.q}</i></td><td>${esc(t)}</td><td>${fmt(v.n)}</td></tr>`).join('')}</tbody></table>` : '<p class="hint">Nothing yet. Everything you recruit adds up here.</p>';
+  };
+  root.querySelector('.pulls').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.k === 'reset') return reset();
+    S.last = []; for (let i = 0; i < +b.dataset.n; i++) pull1(); render();
+  });
+  reset();
+}
 }
 
 const views = [...document.querySelectorAll('section[data-view]')];
@@ -1192,7 +1200,7 @@ const show = () => {
     $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span><h2>${esc(tut.t)}</h2>${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang, tut.art):tut.body==='earn'?earn(tut.lang, tut):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
     document.title = tut.t + ' · Krownicles';
   } else document.title = 'Krownicles';
-  const nav = tut ? L[tut.lang].list : '#'+v;
+  const nav = tut ? L[tut.lang].list : '#'+(v.startsWith('simulator') ? 'simulator' : v);
   views.forEach(s=>s.classList.toggle('on', s.dataset.view===v));
   document.querySelectorAll('#nav a, #tabbar a').forEach(a=>{ if(a.getAttribute('href')===nav) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0,0);
