@@ -1,0 +1,75 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+content:
+  - name: tutorials
+    label: Tutorials
+    type: collection
+    path: _tutorials
+    filename: "{lang}-{primary}.md"
+    view:
+      fields: [title, lang, date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: lang
+        label: Language
+        type: select
+        required: true
+        options:
+          values:
+            - { value: en, label: English tutorials tab }
+            - { value: fr, label: French tutorials tab }
+      - name: tag
+        label: Category
+        type: string
+        default: Guide
+      - name: summary
+        label: Short summary (shown on the tutorial card)
+        type: text
+        required: true
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: body
+        label: Content
+        type: rich-text
+  - name: news
+    label: News
+    type: collection
+    path: _news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm"
+      - name: body
+        label: Text
+        type: text
+  - name: giftcodes
+    label: Gift codes
+    type: file
+    path: _data/giftcodes.yml
+    fields:
+      - name: updated
+        label: Last checked (e.g. December 16, 2026)
+        type: string
+      - name: codes
+        label: Codes
+        type: string
+        list: true

@@ -1,0 +1,10 @@
+title: Krownicles
+description: "Tips and guides for Z Route: Redemption, for the players of the Krow Alliance."
+collections:
+  tutorials:
+    output: false
+  news:
+    output: false
+exclude:
+  - README.md
+timezone: America/Sao_Paulo

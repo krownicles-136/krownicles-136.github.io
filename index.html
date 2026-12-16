@@ -1,0 +1,861 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krownicles</title>
+<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes with one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, and an illustrated Season 1 weeks 2 to 5 strategy guide. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09080c;--bg2:#100d16;--panel:#17131f;--line:#2c2438;--ink:#ece8f2;--mute:#aaa2b8;--red:#7c3aed;--moon:#d9c6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+
+header{position:sticky;top:0;z-index:5;background:rgba(9,8,12,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px/1 Cinzel,Georgia,serif}
+.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #7c3aed;box-shadow:0 0 12px rgba(124,58,237,.6)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}
+nav a{flex:none;text-decoration:none;padding:10px 14px;min-height:44px;display:flex;align-items:center;border-radius:6px;color:var(--mute);font-weight:600}
+nav a:hover{color:var(--ink);background:var(--panel)}
+nav a[aria-current=page]{color:#fff;background:var(--red)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+
+.hero{position:relative;background:#050408;overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(320px,46vw,540px)}
+.hero .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-inline:max(5vw,16px);max-width:660px}
+.hlogo{width:clamp(72px,9vw,110px);height:auto;border-radius:50%;border:3px solid #7c3aed;box-shadow:0 0 28px rgba(155,92,255,.55);margin-bottom:16px}
+.hero h1{font-size:clamp(36px,5.6vw,60px);color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.hero p{color:#fff;font-size:clamp(16px,1.6vw,19px);text-shadow:0 1px 8px rgba(0,0,0,.7);margin:14px 0 22px;max-width:30em}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--red);color:#fff}
+.btn.alt{background:rgba(5,4,8,.8);color:#fff;border:1px solid var(--line)}
+
+.band{padding-block:clamp(32px,5vw,64px)}
+.band.alt{background:var(--bg2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.head h2{font-size:clamp(28px,3.8vw,42px)}
+.head p{margin:6px 0 0;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);background:var(--panel);border-left:4px solid var(--red);padding:8px 12px;border-radius:4px;margin:0 0 20px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--mute)}
+.tag{align-self:start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--moon);border:1px solid var(--line)}
+.card details{margin-top:auto}
+.card summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--moon)}
+.card ol{margin:6px 0 0;padding-inline-start:20px}
+.card li{margin-bottom:6px}
+
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.quick a{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
+.quick a:hover{border-color:var(--red)}
+.quick strong{font:700 24px/1.1 Cinzel,Georgia,serif}
+.quick span{color:var(--mute)}
+.quick em{font-style:normal;color:var(--red);font-weight:600}
+
+.news{display:grid;gap:14px}
+.news article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.news time{font:700 22px/1.1 Cinzel,Georgia,serif;color:var(--red);text-align:center;min-width:64px}
+.news time small{display:block;color:var(--mute);font:600 14px Barlow,sans-serif}
+.news h3{font-size:22px;margin-bottom:4px}
+.news p{margin:0;color:var(--mute)}
+
+.search{display:flex;gap:8px;margin-bottom:20px}
+.search input{flex:1;font:16px Barlow,sans-serif;min-height:46px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.empty{color:var(--mute);display:none}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+a.card{text-decoration:none}a.card:hover{border-color:var(--red)}
+.more{margin-top:auto;font-weight:600;color:var(--moon)}
+#tut h2{font-size:clamp(30px,4.4vw,48px);margin:10px 0 12px}
+.back{display:inline-flex;min-height:44px;align-items:center;color:var(--mute);text-decoration:none;font-weight:600;margin-bottom:8px}
+.back:hover{color:var(--ink)}
+#tut>.tag{display:block;width:max-content}
+.lead{max-width:68ch;color:var(--mute);margin:0 0 20px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--moon);background:#241c33}
+.chip b{color:var(--mute)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:start;background:#1c1628;color:var(--mute);font-weight:600;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#120f19}
+tbody tr:last-child td{border-bottom:0}
+td.n{text-align:center;font-weight:600}
+td.tg{font:700 20px/1 Cinzel,Georgia,serif;color:var(--moon)}
+td.sk{font-weight:600;white-space:nowrap}
+.pr{display:inline-block;padding:3px 9px;border-radius:6px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+.pr.excellent{background:#c2600e}.pr.war{background:#b3121b}.pr.good{background:#2b7a3b}.pr.useless{background:#5d6068}.pr.avoid{background:#6340b8}
+@media(max-width:700px){
+.stack thead{display:none}
+.tbl{border:0;overflow:visible}
+.stack,.stack tbody{display:block}
+.stack tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"lv sk tg" "pr pr pr" "de de de" "us us us";gap:6px 12px;background:var(--panel)!important;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.stack tr[hidden]{display:none}
+.stack td{border:0;padding:0;text-align:start}
+.stack td:nth-child(1){grid-area:lv;align-self:center;font:700 13px Barlow,sans-serif;color:var(--moon);background:#241c33;border-radius:6px;padding:4px 8px}
+.stack td:nth-child(1)::before{content:"Lv "}
+.stack td:nth-child(2){grid-area:sk;align-self:center;font-size:16px}
+.stack td:nth-child(3){grid-area:pr}
+.stack td:nth-child(4){grid-area:de;font-size:15px}
+.stack td:nth-child(5){grid-area:us;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+.stack td:nth-child(6){grid-area:tg;align-self:center;text-align:center;font:700 22px/1 Cinzel,Georgia,serif;color:var(--moon)}
+.stack td:nth-child(6)::after{content:attr(data-l);display:block;font:600 11px Barlow,sans-serif;color:var(--mute);margin-top:2px}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * max(4vw,16px));padding-inline:max(4vw,16px);scrollbar-width:none}
+.chip{flex:none}
+}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.code{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:0 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer;font:inherit;text-align:start}
+.code span{font:600 19px/1 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.04em}
+.code em{font-style:normal;font-size:14px;font-weight:600;color:#fff;background:var(--red);padding:6px 12px;border-radius:6px;flex:none}
+.code:hover{border-color:#9b5cff}
+.code.done{border-color:#2b7a3b}.code.done em{background:#2b7a3b}
+.btn.done{background:#2b7a3b}
+button.btn{border:0;font:600 16px Barlow,sans-serif;cursor:pointer}
+.hint{color:var(--mute);font-size:14px;margin:18px 0 0}
+.banner{font:700 clamp(20px,2.6vw,26px)/1.25 Cinzel,Georgia,serif;color:#fff;background:linear-gradient(90deg,#3b1d6e,#17131f);border-left:5px solid #9b5cff;padding:16px 20px;border-radius:8px;margin:0 0 22px}
+.gsec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.gsec h3,.gh{font-size:24px;color:var(--moon);margin-bottom:12px}
+.arrows,.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.arrows{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:10px 24px}
+.arrows li,.ticks li{position:relative;padding-inline-start:26px}
+.arrows li::before{content:"»";position:absolute;inset-inline-start:2px;color:#9b5cff;font-weight:700}
+.ticks li::before{content:"";position:absolute;inset-inline-start:2px;top:.45em;width:12px;height:7px;border-left:3px solid #9b5cff;border-bottom:3px solid #9b5cff;transform:rotate(-45deg)}
+.proto{display:flex;gap:18px;align-items:center;background:#3a0d12;border:1px solid #b3121b;border-radius:12px;padding:20px;margin-bottom:24px}
+.proto svg{width:52px;height:52px;flex:none;fill:#b3121b;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.proto h3{font-size:20px;color:#ffb3b8;margin-bottom:4px}
+.proto p{margin:0;font:700 clamp(18px,2.2vw,22px)/1.3 Barlow,sans-serif;color:#fff}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:18px}
+.act{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.act svg{width:34px;height:34px;fill:none;stroke:#b98cff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.act h4{margin:0;font:700 19px/1.2 Barlow,sans-serif}
+.act p{margin:0;color:var(--mute)}
+.gbtn{margin-top:auto;align-self:start;font:600 15px Barlow,sans-serif;padding:8px 14px;border-radius:6px;border:2px solid #9b5cff;color:#fff;background:#241c33}
+.gbtn.dis{border-color:#b3121b}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0 18px}
+table.ref th{white-space:normal;background:#1c1628;width:40%;color:var(--ink);border-bottom:1px solid var(--line)}
+table.ref td{color:var(--mute)}
+table.ref tr:last-child th{border-bottom:0}
+.endline{text-align:center;font:700 clamp(17px,2vw,21px)/1.35 Cinzel,Georgia,serif;color:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 8px;margin:8px 0 0}
+.small{font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.toc button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.toc button:hover{border-color:#9b5cff}
+.chap{display:flow-root;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px);margin-bottom:20px;scroll-margin-top:80px}
+.chap h3{font-size:clamp(24px,3vw,32px);color:var(--moon);margin-bottom:14px}
+.chap h4{font:700 20px/1.25 Barlow,sans-serif;margin:22px 0 8px;color:#fff}
+.chap p{max-width:70ch;margin:0 0 12px}
+.chap .ticks{margin:0 0 14px;max-width:70ch}
+.chap figure{float:right;clear:right;width:min(240px,40%);margin:4px 0 16px 24px}
+.chap figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.chap figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.key{font:700 clamp(17px,2vw,20px)/1.35 Cinzel,Georgia,serif;color:#fff;background:linear-gradient(90deg,#3b1d6e,#17131f);border-left:5px solid #9b5cff;padding:14px 18px;border-radius:8px;clear:both;max-width:none!important;margin-top:18px!important}
+table.kv th{white-space:normal;background:#1c1628;width:36%;color:var(--ink);border-bottom:1px solid var(--line);font-size:15px}
+table.kv td{font-size:15px}
+.chap .tbl{margin-bottom:16px;overflow:hidden}
+@media(max-width:600px){.chap figure{float:none;width:min(260px,100%);margin:8px auto 16px}table.kv,table.kv tbody,table.kv tr,table.kv th,table.kv td{display:block;width:auto}table.kv th{border-bottom:0;padding-bottom:4px}table.kv td{padding-top:0}}
+.prose{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px);max-width:none}
+.prose>*{max-width:70ch}.prose img,.prose table{max-width:100%}
+.prose h1,.prose h2,.prose h3{color:var(--moon);margin:22px 0 10px}.prose h2{font-size:28px}.prose h3{font-size:22px}
+.prose img{height:auto;border-radius:10px;border:1px solid var(--line);display:block;margin:12px 0}
+.prose a{color:#c9a2ff}.prose blockquote{margin:16px 0;border-left:5px solid #9b5cff;background:#241c33;padding:10px 16px;border-radius:6px}
+.prose table{display:block;overflow-x:auto;border-collapse:collapse}.prose th,.prose td{border:1px solid var(--line);padding:8px 10px}
+section[data-view]{display:none}
+section[data-view].on{display:block}
+@media(max-width:600px){
+header .wrap{min-height:56px}
+header nav{display:none}
+nav.tabbar{display:grid}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.hero{display:flex;flex-direction:column}
+.hero svg{height:250px}
+.hero .txt{position:static;padding:22px max(4vw,16px) 30px;background:linear-gradient(#0a0810,var(--bg));max-width:none}
+.hlogo{width:76px;margin-top:-62px;margin-bottom:12px}
+.hero h1{font-size:36px}
+.hero p{margin:10px 0 18px}
+.btns .btn{flex:1;justify-content:center}
+.news article{grid-template-columns:minmax(0,1fr)}.news time{text-align:start}
+footer .wrap{flex-direction:column}
+}
+.tabbar{display:none;position:fixed;inset:auto 0 0 0;z-index:9;grid-template-columns:repeat(5,1fr);background:rgba(12,10,18,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;text-decoration:none;color:var(--mute);font:600 12px Barlow,sans-serif}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current=page]{color:#fff;background:transparent}
+.tabbar a[aria-current=page] svg{stroke:#b98cff;filter:drop-shadow(0 0 6px rgba(155,92,255,.7))}
+@media(prefers-reduced-motion:no-preference){.quick a,.btn{transition:border-color .2s,filter .2s}.btn:hover{filter:brightness(1.1)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- perched crow, facing right, ~120 wide -->
+    <symbol id="crow" viewBox="0 0 120 110">
+      <path d="M22 66c-10 10-18 22-22 34l26-14 12-6z" fill="#0b0e14"/>
+      <path d="M30 70c4-22 18-38 40-42 6-12 18-18 30-16 8 2 14 8 18 14l-14 4c0 10-6 20-16 26-6 18-24 28-46 28-6 0-10-4-12-14z" fill="#0b0e14"/>
+      <path d="M100 18l20 4-18 6z" fill="#1d2330"/>
+      <path d="M44 52c10-14 26-20 40-18-10 8-22 22-40 30z" fill="#26344b"/>
+      <path d="M38 62c12-4 26-14 34-26" stroke="#5a7fa8" stroke-width="2" fill="none" opacity=".7"/>
+      <circle cx="98" cy="20" r="5" fill="#b07cff" opacity=".35"/><circle cx="98" cy="20" r="3" fill="#c9a2ff"/>
+      <path d="M58 90l-4 18M70 88l2 20M50 108h8M68 108h8" stroke="#0b0e14" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <!-- flying crow -->
+    <symbol id="fly" viewBox="0 0 100 40">
+      <path d="M0 8c18 2 32 10 42 22 4-4 10-6 16-6 10-12 24-20 42-22-12 8-22 18-28 30-6 4-16 6-26 2-10 4-20 0-26-6C16 20 8 14 0 8z" fill="#0b0e14"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home"><img src="logo.png" alt="" width="44" height="44">Krownicles</a>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#french-tutorials">French tutorials</a>
+      <a href="#english-tutorials">English tutorials</a>
+      <a href="#gift-codes">Gift codes</a>
+      <a href="#news">News</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section data-view="home">
+  <div class="hero">
+    <svg viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050408"/><stop offset="1" stop-color="#2a1745"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#9b5cff" stop-opacity=".45"/><stop offset=".6" stop-color="#9b5cff" stop-opacity=".1"/><stop offset="1" stop-color="#9b5cff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a66" stop-opacity="0"/><stop offset="1" stop-color="#4a3a66" stop-opacity=".55"/></linearGradient>
+        <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6dcf5"/><stop offset="1" stop-color="#9c8bb8"/></linearGradient>
+        <symbol id="zom" viewBox="0 0 80 140">
+          <circle cx="36" cy="16" r="12"/>
+          <path d="M26 30c-8 10-10 30-8 52l6 2 2 54h10l4-46 6 46h10l-2-58 4-4c0-18-4-36-14-46z"/>
+          <path d="M30 40l44 8-2 8-40-4zM34 50l40 14-3 7-38-12z"/>
+          <path d="M72 46l8-2-1 4zM70 62l8 2-3 3z"/>
+        </symbol>
+        <symbol id="hand" viewBox="0 0 40 60">
+          <path d="M14 60l2-30-8-16 3-2 8 12 1-22h4l1 20 3-20h4l-1 22 4-16h4l-4 22c4-4 6-6 9-6l1 3c-6 6-10 12-12 20l-2 13z"/>
+        </symbol>
+      </defs>
+      <rect width="1440" height="540" fill="url(#sky)"/>
+      <circle cx="1060" cy="170" r="240" fill="url(#glow)"/>
+      <circle cx="1060" cy="170" r="96" fill="url(#moon)"/>
+      <circle cx="1030" cy="148" r="14" fill="#8a78a8" opacity=".7"/><circle cx="1092" cy="198" r="20" fill="#8a78a8" opacity=".6"/><circle cx="1080" cy="128" r="8" fill="#8a78a8" opacity=".7"/>
+            <use href="#fly" x="990" y="110" width="72" height="29"/>
+      <use href="#fly" x="1110" y="80" width="46" height="18"/>
+      <use href="#fly" x="1190" y="160" width="30" height="12"/>
+      <use href="#fly" x="880" y="50" width="38" height="15"/>
+      <use href="#fly" x="1300" y="90" width="26" height="10"/>
+      <!-- far dead forest -->
+      <g fill="#140d20">
+        <path d="M560 360V250l-20-30 4-2 18 26v-40l-16-22 4-3 14 20v-30h6v60l18-30 5 3-23 38v130zM1240 360V220l-24-26 4-3 22 22v-50h6v70l20-28 5 3-25 36v136zM760 360V270l-14-18 4-3 12 14v-26h6v40l14-20 4 3-18 26v64zM1380 360V240l-16-20 4-3 14 16v-36h6v50l14-18 4 3-18 26v102z"/>
+      </g>
+      <path d="M0 330c240-20 520-6 760-12s500-14 680 2v220H0z" fill="#0d0914"/>
+      <!-- far zombie horde -->
+      <g fill="#1d1330" opacity=".95">
+        <use href="#zom" x="700" y="282" width="34" height="60"/>
+        <use href="#zom" x="760" y="290" width="28" height="50"/>
+        <use href="#zom" x="820" y="278" width="38" height="66"/>
+        <use href="#zom" x="1300" y="286" width="32" height="56"/>
+        <use href="#zom" x="1350" y="292" width="26" height="46"/>
+      </g>
+      <rect y="300" width="1440" height="90" fill="url(#fog)"/>
+      <!-- graveyard ground -->
+      <path d="M0 380c200-12 480-18 720-10s520 6 720 14v156H0z" fill="#07060a"/>
+      <!-- tombstones -->
+      <g fill="#231f2b">
+        <path d="M640 420v-50c0-20 40-20 40 0v50z" transform="rotate(-6 660 420)"/>
+        <path d="M720 424v-34c0-14 28-14 28 0v34z" transform="rotate(5 734 424)"/>
+        <path d="M1110 430v-56c0-22 46-22 46 0v56z" transform="rotate(7 1133 430)"/>
+        <path d="M884 404h8v-34h-18v-8h18v-14h8v14h18v8h-18v34z" transform="rotate(-10 896 400)"/>
+      </g>
+      <g fill="#3a3448"><path d="M640 420v-50c0-20 6-24 12-22-6 4-6 10-6 22v50z" transform="rotate(-6 660 420)"/><path d="M1110 430v-56c0-22 8-26 14-24-6 4-8 10-8 24v56z" transform="rotate(7 1133 430)"/></g>
+      <path d="M1112 400h40M1116 412h32" stroke="#16181c" stroke-width="3" transform="rotate(7 1133 430)"/>
+      <!-- broken iron fence -->
+      <g stroke="#08090b" stroke-width="5" fill="none">
+        <path d="M0 440h300M0 410h220l60 26"/>
+        <path d="M20 450v-70M60 450v-72M100 450v-70M140 450v-72M180 450v-70M220 446v-40l14-26M260 452v-30M290 456l20-60"/>
+      </g>
+      <g fill="#08090b"><path d="M14 382l6-12 6 12zM54 380l6-12 6 12zM94 382l6-12 6 12zM134 380l6-12 6 12zM174 382l6-12 6 12z"/></g>
+      <!-- dead tree with crows -->
+      <g transform="translate(430 200)" fill="#050608">
+        <path d="M30 260c4-60 2-130-6-170l12-2c8 30 10 70 8 90 10-30 30-56 60-70l4 8c-26 16-44 40-52 70-2 20 0 44 2 74z"/>
+        <path d="M24 90C10 70 0 50-10 30l8-4c10 18 20 36 32 56z"/>
+        <path d="M70 118c20-6 40-6 60 0l-2 8c-18-4-38-4-56 0zM-10 30l-14-12 4-4 16 12zM104 84l14-16 5 4-14 16z"/>
+      </g>
+      <use href="#crow" x="520" y="282" width="64" height="58"/>
+      <use href="#crow" x="388" y="184" width="54" height="50"/>
+      <!-- crooked wooden Z sign -->
+      <g transform="translate(1250 340) rotate(-8)">
+        <rect x="-5" y="0" width="10" height="150" fill="#1b1210"/>
+        <rect x="-58" y="-48" width="116" height="62" rx="3" fill="#2b1d18"/>
+        <path d="M-58-30h116M-58-12h116" stroke="#1b1210" stroke-width="2"/>
+        <path d="M-30-38h56l-46 38h52" fill="none" stroke="#9b5cff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M-24 4v12M10 6v10" stroke="#9b5cff" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <use href="#crow" x="1196" y="214" width="96" height="88"/>
+      <!-- near zombies -->
+      <g fill="#5b2ca8" transform="translate(3 -2)">
+        <use href="#zom" x="880" y="330" width="96" height="168"/>
+        <use href="#zom" x="990" y="370" width="72" height="126"/>
+        <use href="#zom" x="1340" y="380" width="70" height="122"/>
+      </g>
+      <g fill="#050608">
+        <use href="#zom" x="880" y="330" width="96" height="168"/>
+        <use href="#zom" x="990" y="370" width="72" height="126"/>
+        <use href="#zom" x="1340" y="380" width="70" height="122"/>
+      </g>
+      <path d="M0 470c300-14 700-10 1440 0v70H0z" fill="#050608"/>
+      <rect y="440" width="1440" height="100" fill="url(#fog)" opacity=".7"/>
+      <!-- hands rising -->
+      <g fill="#5b2ca8" transform="translate(2 -1)">
+        <use href="#hand" x="600" y="440" width="34" height="52"/>
+        <use href="#hand" x="780" y="452" width="28" height="42"/>
+        <use href="#hand" x="1180" y="446" width="32" height="48"/>
+      </g>
+      <g fill="#050608">
+        <use href="#hand" x="600" y="440" width="34" height="52"/>
+        <use href="#hand" x="780" y="452" width="28" height="42"/>
+        <use href="#hand" x="1180" y="446" width="32" height="48"/>
+      </g>
+      <path d="M594 488c20-6 40-6 50 2M774 492c16-4 30-4 40 2M1174 490c18-4 36-4 46 2" stroke="#160f20" stroke-width="6" fill="none"/>
+    </svg>
+    <div class="txt">
+      <img class="hlogo" src="logo.png" alt="Krow Alliance crow logo" width="110" height="110">
+      <h1>Krownicles</h1>
+      <p>Tips and guides for Z Route: Redemption. Tutorials in French and English, for the players of the Krow Alliance.</p>
+      <div class="btns">
+        <a class="btn" href="#english-tutorials">English tutorials</a>
+        <a class="btn alt" href="#french-tutorials">French tutorials</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><div><h2>Start here</h2><p>Pick the section you need.</p></div></div>
+      <div class="quick" id="quick"></div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="head"><div><h2>Latest news</h2></div><a class="btn alt" href="#news">See all news</a></div>
+      <div class="news" id="news-home"></div>
+    </div>
+  </div>
+</section>
+
+<section data-view="french-tutorials">
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><div><h2>French tutorials</h2><p>Step-by-step guides for French-speaking players.</p></div></div>
+      <div class="search"><input id="q-fr" type="search" placeholder="Search French tutorials…" aria-label="Search French tutorials"></div>
+      <div class="grid" id="list-fr"></div>
+      <p class="empty" id="empty-fr">No tutorial found.</p>
+    </div>
+  </div>
+</section>
+
+<section data-view="english-tutorials">
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><div><h2>English tutorials</h2><p>Step-by-step guides to get started and grow stronger.</p></div></div>
+      <div class="search"><input id="q-en" type="search" placeholder="Search English tutorials…" aria-label="Search English tutorials"></div>
+      <div class="grid" id="list-en"></div>
+      <p class="empty" id="empty-en">No tutorial found.</p>
+    </div>
+  </div>
+</section>
+
+<section data-view="gift-codes">
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><div><h2>Gift codes</h2><p>Active redeem codes for Z Route: Redemption. Copy one code at a time, then paste it in the game's redeem screen.</p></div></div>
+      <p class="note" id="gc-upd"></p>
+      <div class="codes" id="codes"></div>
+      <p class="hint">A code not working? It may have expired or already been used on your account.</p>
+    </div>
+  </div>
+</section>
+<section data-view="news">
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><div><h2>News</h2><p>Updates, events and what's new in the game.</p></div></div>
+      <div class="news" id="news-all"></div>
+    </div>
+  </div>
+</section>
+<section data-view="tutorial">
+  <div class="band">
+    <div class="wrap" id="tut"></div>
+  </div>
+</section>
+</main>
+
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#french-tutorials"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M19 19v2H6"/><path d="M9 7h6M9 10h4"/></svg>French</a>
+  <a href="#english-tutorials"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M19 19v2H6"/><path d="M9 7h6M9 10h4"/></svg>English</a>
+  <a href="#gift-codes"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg>Codes</a>
+  <a href="#news"><svg viewBox="0 0 24 24"><path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg>News</a>
+</nav>
+<footer>
+  <div class="wrap">
+    <span>Krownicles is an unofficial fan site, not affiliated with Z Route: Redemption or its developers.</span>
+    <span>Z Route: Redemption is a trademark of its respective owners. · <a href="https://app.pagescms.org/">Editor login</a></span>
+  </div>
+</footer>
+
+<script id="cms" type="application/json">{"tuts":[{% assign tuts = site.tutorials | sort: "date" %}{% for t in tuts %}{"slug":{{ t.slug | jsonify }},"lang":{{ t.lang | jsonify }},"title":{{ t.title | jsonify }},"tag":{{ t.tag | jsonify }},"summary":{{ t.summary | jsonify }},"html":{{ t.content | markdownify | jsonify | replace: "</", "<\/" }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+"news":[{% assign news = site.news | sort: "date" | reverse %}{% for n in news %}{"day":{{ n.date | date: "%d" | jsonify }},"mon":{{ n.date | date: "%b" | jsonify }},"t":{{ n.title | jsonify }},"d":{{ n.content | strip_html | strip | jsonify | replace: "</", "<\/" }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+"codes":{{ site.data.giftcodes.codes | jsonify }},"codesUpdated":{{ site.data.giftcodes.updated | jsonify }}}</script>
+<script>
+{
+// ===== CONTENT: edit here =====
+// Engineer skills: [level, skill, priority, EN description, EN usefulness, FR description, FR usefulness, target]
+const ENG = [
+ [1,"Accelerate Production","good","Instantly gain 4/8/12/36/24 hours' worth of resources (once every 23.5 hrs).","Good daily resource gain if used consistently (can be boosted with the interior buff).","Gagnez instantanément 4/8/12/36/24 h de ressources (une fois toutes les 23,5 h).","Bon gain quotidien de ressources si utilisé régulièrement (boostable avec le bonus d'intérieur).",5],
+ [1,"Contribution Reward","good","Doubles Alliance Contribution Points when donating.","Not very useful for active players.","Double les points de contribution d'alliance lors des dons.","Peu utile pour les joueurs actifs.",1],
+ [5,"Stamina Recovery","good","+50% extra free stamina daily in total.","Useful to save stamina.","+50 % d'endurance gratuite en plus chaque jour au total.","Utile pour économiser de l'endurance.",1],
+ [5,"Demolition Specialist","war","Increases durability damage by +100–500.","Burning bases is crucial during city wars and Expedition Frenzy.","Augmente les dégâts de durabilité de +100 à 500.","Brûler des bases est crucial pendant les guerres de villes et Expedition Frenzy.",5],
+ [10,"Free Construction","good","48/96/144/192/240 min of free construction time (once per 47.5 hrs).","Reduces 4 hrs per building.","48/96/144/192/240 min de construction gratuite (une fois toutes les 47,5 h).","Réduit 4 h par bâtiment.",5],
+ [10,"Free Research","good","48/96/144/192/240 min of free research time (once per 47.5 hrs).","Reduces 4 hrs per research.","48/96/144/192/240 min de recherche gratuite (une fois toutes les 47,5 h).","Réduit 4 h par recherche.",5],
+ [15,"Build Now","excellent","Instantly reduces ongoing construction time by 120/240/360/480/600 min (once per 47.5 hrs).","Very useful if you have multiple construction queues.","Réduit instantanément la construction en cours de 120/240/360/480/600 min (une fois toutes les 47,5 h).","Très utile si vous avez plusieurs files de construction.",5],
+ [15,"Instant Research","excellent","Instantly reduces ongoing research time by 240/480/720/960/1200 min (once per 47.5 hrs).","Very useful if you have multiple research queues.","Réduit instantanément la recherche en cours de 240/480/720/960/1200 min (une fois toutes les 47,5 h).","Très utile si vous avez plusieurs files de recherche.",5],
+ [20,"Team Fast March","war","Increases rally or return speed by 10/20/30/40/50%.","Very useful in Zombie Bosses and wars, but not top priority early on.","Augmente la vitesse de rassemblement ou de retour de 10/20/30/40/50 %.","Très utile contre les boss zombies et en guerre, mais pas prioritaire au début.",5],
+ [20,"Siege Banner","war","Temporarily increases all allies' durability damage within the banner for 30 min (once per 71.5 hrs).","Only useful during seasonal city captures or base destruction.","Augmente temporairement les dégâts de durabilité de tous les alliés dans la zone de la bannière pendant 30 min (une fois toutes les 71,5 h).","Utile seulement lors des captures de villes saisonnières ou de la destruction de bases.",1],
+ [25,"Class Inspiration","useless","Increases XP gain by 20/40/60% when dealing damage to cities.","Very low XP gain.","Augmente le gain d'XP de 20/40/60 % en infligeant des dégâts aux villes.","Gain d'XP très faible.",0],
+ [25,"Logistics Support","useless","Reduces troop losses by 5/10/15/20/25% when garrisoning an ally.","Let your friends burn.","Réduit les pertes de troupes de 5/10/15/20/25 % en renfort chez un allié.","Laissez vos amis brûler.",0],
+ [30,"Cooperative Construction","excellent","Increases construction speed by +10/+20% with an ally (once per 23.5 hrs).","Best used with the Capitol buff.","Augmente la vitesse de construction de +10/+20 % avec un allié (une fois toutes les 23,5 h).","À utiliser de préférence avec le bonus du Capitole.",2],
+ [30,"Cooperative Research","excellent","Increases research speed by +10/+20% with an ally (once per 23.5 hrs).","Best used with the Capitol buff.","Augmente la vitesse de recherche de +10/+20 % avec un allié (une fois toutes les 23,5 h).","À utiliser de préférence avec le bonus du Capitole.",2],
+ [35,"Cost Efficiency","excellent","Reduces construction resource costs by 1/2/3/4/5%.","Appreciable 5% reduction.","Réduit le coût en ressources des constructions de 1/2/3/4/5 %.","Réduction appréciable de 5 %.",5],
+ [35,"Efficient Utilization","excellent","Reduces research resource costs by 1/2/3/4/5%.","Also lowers Value Badge costs by 5%.","Réduit le coût en ressources des recherches de 1/2/3/4/5 %.","Réduit aussi le coût des Value Badges de 5 %.",5],
+ [40,"Cooperative Healing","war","Increases hospital capacity by 10/20/30% (can be used with an ally).","Target around 12,000 capacity total.","Augmente la capacité de l'hôpital de 10/20/30 % (utilisable avec un allié).","Visez environ 12 000 de capacité au total.",5],
+ [40,"Friendship Shield","good","Activates a 1/2/4 hr shield for yourself or an ally (once per 71.5 hrs).","Useful during season events, less relevant afterwards.","Active un bouclier de 1/2/4 h pour vous ou un allié (une fois toutes les 71,5 h).","Utile pendant les événements de saison, moins ensuite.",1],
+ [45,"Supply Drop","good","Opens a reward chest containing fighter-related items (once per 23.5 hrs).","Decent value.","Ouvre un coffre de récompenses avec des objets liés aux chasseurs (une fois toutes les 23,5 h).","Valeur correcte.",5],
+ [45,"Hold the Line","avoid","Increases the % of attacking enemy units killed when defending your base (+1/2/3/4/5%).","Kills about 10 enemy units each time you die. Not worth it.","Augmente le % d'unités ennemies tuées en défendant votre base (+1/2/3/4/5 %).","Tue environ 10 unités ennemies à chaque fois que vous tombez. Ça n'en vaut pas la peine.",0],
+ [50,"Random Visitor","useless","Spawns 1 random survivor every 120/96/72/48/24 hrs.","Always ends up being a useless warehouse guard.","Fait apparaître 1 survivant aléatoire toutes les 120/96/72/48/24 h.","Finit toujours en garde d'entrepôt inutile.",0],
+ [50,"Siege Mine","avoid","Deploys a mine that reduces target durability.","Rarely useful except for specific combat.","Déploie une mine qui réduit la durabilité de la cible.","Rarement utile, sauf pour des combats précis.",0],
+ [50,"Minefield","avoid","Deploys a mine that reduces target durability by 50%.","Rarely useful except for specific combat.","Déploie une mine qui réduit la durabilité de la cible de 50 %.","Rarement utile, sauf pour des combats précis.",0]
+];
+// War Leader skills: same columns as ENG
+const WAR = [
+ [1,"Instant Recall","good","During your first relocation each day, all troops outside your base instantly return.","Extremely useful for timed games and instant TP tricks in Warzone.","Lors de votre première relocalisation de la journée, toutes les troupes hors de votre base reviennent instantanément.","Extrêmement utile pour les jeux chronométrés et les astuces de TP instantané en Warzone.",1],
+ [1,"Reserve Mobilisation","avoid","Instantly gain 50–250 max-tier soldiers (cannot exceed drillground capacity). Cooldown 23.5 hrs.","About 1,750 free units per week. Not impactful.","Gagnez instantanément 50 à 250 soldats de rang maximal (sans dépasser la capacité du terrain d'entraînement). Recharge 23,5 h.","Environ 1 750 unités gratuites par semaine. Peu d'impact.",0],
+ [5,"Drill Ground Maintenance","war","Drillground capacity +2–10%. Excess soldiers remain if capacity drops.","+3–4k capacity boost.","Capacité du terrain d'entraînement +2 à 10 %. Les soldats en excès restent si la capacité baisse.","+3 à 4k de capacité.",5],
+ [5,"Hospital Maintenance","war","Hospital capacity +2–10%. If capacity drops, excess wounded soldiers are lost.","+800–1,200 capacity boost.","Capacité de l'hôpital +2 à 10 %. Si la capacité baisse, les blessés en excès sont perdus.","+800 à 1 200 de capacité.",5],
+ [10,"War Frenzy","war","While in War Frenzy, DMG +1–5%.","+5% free damage during War Frenzy.","Pendant la Frénésie de guerre, DÉG +1 à 5 %.","+5 % de dégâts gratuits pendant la Frénésie de guerre.",5],
+ [10,"Field Emergency Care","useless","Heal up to 1,000 untreated soldiers in the hospital. Cooldown 72.5 hrs.","Alliance help already handles healing efficiently.","Soigne jusqu'à 1 000 soldats non traités à l'hôpital. Recharge 72,5 h.","L'aide de l'alliance gère déjà les soins efficacement.",0],
+ [15,"Press the Advantage","avoid","When attacking a burning base, enemy soldier death rate +3–5%.","The effect is minimal. Not worth investing.","En attaquant une base en feu, taux de mortalité des soldats ennemis +3 à 5 %.","Effet minime. Ça ne vaut pas l'investissement.",0],
+ [15,"Battle Prep Drill","avoid","Soldier training speed +25%.","Faster training gives faster Mission Readiness points, but the overall impact is low.","Vitesse d'entraînement des soldats +25 %.","Un entraînement plus rapide donne plus vite des points Mission Readiness, mais l'impact global est faible.",0],
+ [20,"Scorched Land March","war","During Capitol Conquest, march speed in Scorched Land +25–50%.","Excellent for Capitol fights and Warzone operations.","Pendant la Conquête du Capitole, vitesse de marche en Terre brûlée +25 à 50 %.","Excellent pour les combats du Capitole et les opérations en Warzone.",5],
+ [20,"Sustain Through War","useless","Daily plunder resource limit increased by 10–50%.","Feels like an Engineer-type skill. Poor benefit in war.","Limite quotidienne de ressources pillées augmentée de 10 à 50 %.","Ressemble à une compétence d'Ingénieur. Peu utile en guerre.",0],
+ [23,"Battlefield Morale","war","Troop morale +2–10%.","Hidden powerhouse: the morale boost is extremely strong.","Moral des troupes +2 à 10 %.","Une force cachée : le bonus de moral est extrêmement puissant.",3],
+ [25,"Swift Reinforcement","useless","When reinforcing an ally base, march speed +10–50%.","Moving with TP is usually faster. Not needed.","En renfort chez un allié, vitesse de marche +10 à 50 %.","Se déplacer par TP est généralement plus rapide. Inutile.",0],
+ [30,"Rally Charge","excellent","When joining or launching a rally, squad DMG +1–5% (does not stack).","Not for everyone, but essential for rally leaders.","En rejoignant ou en lançant un rassemblement, DÉG de l'escouade +1 à 5 % (non cumulable).","Pas pour tout le monde, mais essentiel pour les chefs de rassemblement.",5],
+ [30,"Stealth","avoid","Your personal information is hidden in intel and battle reports. Lasts 30 min. Cooldown 47.5 hrs.","Fun skill that masks your info temporarily.","Vos informations personnelles sont cachées dans les rapports de renseignement et de combat. Dure 30 min. Recharge 47,5 h.","Compétence amusante qui masque vos infos temporairement.",0],
+ [35,"Fire Support","useless","When reinforcing an ally base, attacker soldier death rate +1–5%.","Minimal effect. Not worth it.","En renfort chez un allié, taux de mortalité des soldats attaquants +1 à 5 %.","Effet minime. Ça n'en vaut pas la peine.",0],
+ [35,"Reinforcement Boost","avoid","When reinforcing an ally base, all defending heroes gain +1–5% ATK, DEF and HP (does not stack).","+5% free stats in ally defence. Situational.","En renfort chez un allié, tous les héros en défense gagnent +1 à 5 % d'ATQ, DÉF et PV (non cumulable).","+5 % de stats gratuites en défense alliée. Situationnel.",0],
+ [40,"Regressed","excellent","In battle, a portion of the enemy's wounded soldiers are regressed, reducing their HP by 1,000 per day.","Fun and situational. Useful in PvP.","En combat, une partie des soldats blessés de l'ennemi régresse, ce qui réduit leurs PV de 1 000 par jour.","Amusant et situationnel. Utile en PvP.",1],
+ [40,"Charge Banner","war","Place a war flag on empty ground. Allied bases within range gain +2% ATK. Lasts 35 min. Cooldown 71.5 hrs.","One of the best: a strong attack buff under the banner.","Placez un drapeau de guerre sur un terrain vide. Les bases alliées à portée gagnent +2 % d'ATQ. Dure 35 min. Recharge 71,5 h.","L'une des meilleures : un fort bonus d'attaque sous la bannière.",5],
+ [45,"Base Fortification","war","Heroes defending within the wall gain +1–5% ATK, DEF and HP.","Great +5% personal stat bonus in base defense.","Les héros qui défendent derrière le mur gagnent +1 à 5 % d'ATQ, DÉF et PV.","Excellent bonus personnel de +5 % en défense de base.",5],
+ [45,"Rally Defense","avoid","When launching a rally for World PvP battles, death rate of all rallied soldiers −3–5%.","Minor effect. Not worth the skill points.","En lançant un rassemblement pour les batailles PvP mondiales, taux de mortalité de tous les soldats rassemblés −3 à 5 %.","Effet mineur. Ne vaut pas les points de compétence.",0],
+ [50,"Assault","war","When attacking a base, heroes gain +1–5% ATK, DEF and HP.","+5% siege boost. Free power-up.","En attaquant une base, les héros gagnent +1 à 5 % d'ATQ, DÉF et PV.","+5 % en siège. Gain de puissance gratuit.",5],
+ [50,"Anti-Infantry Mine","avoid","Place on empty ground. When triggered, kills 50–250 soldiers in the target's drillground. Lasts 24 hrs.","A 250-unit loss per mine is negligible.","À placer sur un terrain vide. Une fois déclenchée, tue 50 à 250 soldats sur le terrain d'entraînement de la cible. Dure 24 h.","Une perte de 250 unités par mine est négligeable.",0]
+];
+const SETS = {engineer:ENG, warleader:WAR};
+const PRIO = {
+  excellent:{en:"Excellent",fr:"Excellent"},
+  war:{en:"Vital for war",fr:"Vital en guerre"},
+  good:{en:"Good",fr:"Bon"},
+  useless:{en:"Useless",fr:"Inutile"},
+  avoid:{en:"Avoid",fr:"À éviter"}
+};
+const L = {
+  en:{lvl:"Level",skill:"Skill",prio:"Priority",desc:"Description",use:"Usefulness",target:"Target",all:"All",back:"← All English tutorials",list:"#english-tutorials",read:"Read tutorial",filter:"Show priority",
+      intro:"The {c} earns 1 skill point per level, from level 1 to 50. Use this table to decide where to spend each point. Target is the skill level we recommend reaching; 0 means skip it."},
+  fr:{lvl:"Niveau",skill:"Compétence",prio:"Priorité",desc:"Description",use:"Utilité",target:"Objectif",all:"Toutes",back:"← Tous les tutoriels en français",list:"#french-tutorials",read:"Lire le tutoriel",filter:"Afficher la priorité",
+      intro:"{c} gagne 1 point de compétence par niveau, du niveau 1 au 50. Utilisez ce tableau pour choisir où dépenser chaque point. L'objectif est le niveau de compétence conseillé ; 0 signifie à ignorer. Les noms des compétences sont en anglais, comme dans la version anglaise du jeu."}
+};
+const TUTS = [
+  {id:"engineer-skill-choices", lang:"en", t:"Engineer - Skill Choices", tag:"Skills", d:"Which Engineer skills to prioritise from level 1 to 50, and which ones to skip.", body:"skills", set:"engineer", c:"Engineer"},
+  {id:"engineer-skill-choices-fr", lang:"fr", t:"Ingénieur - Choix des compétences", tag:"Compétences", d:"Quelles compétences de l'Ingénieur privilégier du niveau 1 au 50, et lesquelles ignorer.", body:"skills", set:"engineer", c:"L'Ingénieur"},
+  {id:"war-leader-skill-choices", lang:"en", t:"War Leader - Skill Choices", tag:"Skills", d:"Which War Leader skills to prioritise from level 1 to 50 for war, and which ones to skip.", body:"skills", set:"warleader", c:"War Leader"},
+  {id:"war-leader-skill-choices-fr", lang:"fr", t:"Chef de guerre - Choix des compétences", tag:"Compétences", d:"Quelles compétences du Chef de guerre privilégier du niveau 1 au 50 pour la guerre, et lesquelles ignorer.", body:"skills", set:"warleader", c:"Le Chef de guerre"},
+  {id:"season-1-weeks-2-to-5", lang:"en", t:"Season 1 - Weeks 2 to 5", tag:"Season 1", d:"How to prepare your Alliance for the Warzone: Class skills, Radiated Land, hero progression, territory, war days and Clash of Eight Nations.", body:"article"},
+  {id:"season-1-weeks-2-to-5-fr", lang:"fr", t:"Saison 1 - Semaines 2 à 5", tag:"Saison 1", d:"Comment préparer votre alliance pour la Warzone : compétences de classe, Radiated Land, progression des héros, territoire, jours de guerre et Clash of Eight Nations.", body:"article"},
+  {id:"season-1-y-pathogen", lang:"en", t:"Season 1 - Y Pathogen (Infection and Cure Guide)", tag:"Season 1", d:"How infection works in Season 1, why it helps you, and the alliance rules for curing.", body:"guide"},
+  {id:"season-1-y-pathogen-fr", lang:"fr", t:"Saison 1 - Pathogène Y (Guide d'infection et de guérison)", tag:"Saison 1", d:"Comment fonctionne l'infection en Saison 1, pourquoi elle vous aide, et les règles de soin de l'alliance.", body:"guide"}
+];
+let CMS = {tuts:[], news:[], codes:[], codesUpdated:""};
+try { CMS = Object.assign(CMS, JSON.parse(document.getElementById('cms').textContent)); } catch (e) {}
+const CODES_UPDATED = CMS.codesUpdated || "";
+const CODES = (CMS.codes || []).filter(Boolean).map(String);
+const NEWS = CMS.news || [];
+for (const c of CMS.tuts || []) {
+  let id = String(c.slug || 'post'); while (TUTS.some(x=>x.id===id)) id += '-2';
+  TUTS.push({id, lang: c.lang==='fr' ? 'fr' : 'en', t: c.title || '', tag: c.tag || (c.lang==='fr' ? 'Guide' : 'Guide'), d: c.summary || '', body: 'html', html: c.html || ''});
+}
+// ===== end of content =====
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const card = x => `<a class="card" href="#${x.id}" data-k="${esc((x.t+' '+x.d+' '+x.tag).toLowerCase())}"><span class="tag">${esc(x.tag)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="more">${L[x.lang].read} →</span></a>`;
+const art = x => `<article><time>${esc(x.day)}<small>${esc(x.mon)}</small></time><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></article>`;
+const badge = (p,lg) => `<span class="pr ${p}">${PRIO[p][lg]}</span>`;
+
+// Season 1 pathogen guide
+const PATHO = {
+ en:{
+  banner:"Infection is a strategic Season 1 feature, not a threat.",
+  mechH:"Infection mechanics",
+  mech:["Infection does not cause direct damage or troop deaths.","Infection applies negative debuffs.","Teleporting removes your infection.","Earn points by being infected, infecting other players and curing allies.","Certain seasonal building upgrades require infection.","Special infected monsters can infect you regardless of Virus Resistance.","Pathogen storms periodically infect bases.","Troops can carry up to 25% of their base's infection stacks and spread them by defeating enemy troops."],
+  protoH:"Alliance cure protocol", proto:"Do not cure any player unless they request it.",
+  actH:"What to do",
+  act:[["Need a cure?","Select “Request ally cure”.","Request ally cure","req"],["Want to stay infected?","Enable “Disable ally cure”.","Disable ally cure","dis"],["Want to cure someone?","Use the “Cure Ally” function after they request it.","Cure Ally","cure"],["Remove infection quickly?","Teleport your base.","Teleport","tp"]],
+  benH:"The benefits of infection",
+  ben:["Earn Season 1 achievement points.","Unlock and upgrade specific seasonal buildings.","Earn points for infecting other players.","Earn points for curing allies."],
+  keyH:"Key rules to remember",
+  key:["Infection is a strategic tool for progression.","No troop deaths from infection.","It only applies negative debuffs (e.g. combat, gathering).","Use infection to meet upgrade and achievement goals.","Consider curing before major combat operations if the debuffs could hurt performance."],
+  refH:"Quick reference",
+  ref:[["Infection damage","None"],["Troop deaths","None"],["Effect","Negative debuffs"],["Remove infection","Teleport or cure"],["Earn points from","Being infected, infecting others, curing allies"],["Building upgrades","Some require infection"]],
+  end:"Keep infection when needed. Cure only on request. Coordinate with your alliance."
+ },
+ fr:{
+  banner:"L'infection est une fonctionnalité stratégique de la Saison 1, pas une menace.",
+  mechH:"Mécanismes d'infection",
+  mech:["L'infection ne cause directement aucun dégât ni aucune perte de troupes.","L'infection applique des malus temporaires.","La téléportation de votre base élimine l'infection.","Vous gagnez des points en étant infecté, en infectant d'autres joueurs et en soignant vos alliés.","Certaines améliorations de bâtiments saisonniers nécessitent d'être infecté.","Les monstres spéciaux infectés peuvent vous contaminer indépendamment de votre résistance au virus.","Les tempêtes du pathogène infectent périodiquement les bases.","Les troupes peuvent transporter jusqu'à 25 % des charges d'infection de leur base et les transmettre en battant les troupes ennemies."],
+  protoH:"Protocole de guérison de l'alliance", proto:"Ne soignez jamais un joueur sans sa demande.",
+  actH:"Que faire",
+  act:[["Besoin d'un soin ?","Sélectionnez « Request ally cure ».","Request ally cure","req"],["Vous voulez rester infecté ?","Activez « Disable ally cure ».","Disable ally cure","dis"],["Vous voulez soigner quelqu'un ?","Utilisez la fonction « Cure Ally » après sa demande.","Cure Ally","cure"],["Retirer l'infection rapidement ?","Téléportez votre base.","Téléportation","tp"]],
+  benH:"Les avantages de l'infection",
+  ben:["Gagnez des points de succès de la Saison 1.","Débloquez et améliorez certains bâtiments saisonniers.","Gagnez des points en infectant d'autres joueurs.","Gagnez des points en soignant vos alliés."],
+  keyH:"Règles clés à retenir",
+  key:["L'infection est un outil stratégique de progression.","L'infection ne tue aucune troupe.","Elle applique seulement des malus (par ex. combat, récolte).","Utilisez l'infection pour atteindre vos objectifs d'amélioration et de succès.","Pensez à vous soigner avant les grandes opérations de combat si les malus peuvent nuire à vos performances."],
+  refH:"Aide-mémoire",
+  ref:[["Dégâts de l'infection","Aucun"],["Pertes de troupes","Aucune"],["Effet","Malus"],["Retirer l'infection","Téléportation ou soin"],["Gagner des points en","Étant infecté, en infectant d'autres joueurs, en soignant des alliés"],["Améliorations de bâtiments","Certaines nécessitent l'infection"]],
+  end:"Gardez l'infection quand elle est utile. Soignez seulement sur demande. Coordonnez-vous avec votre alliance.",
+  note:"Les noms des boutons sont en anglais, comme dans la version anglaise du jeu."
+ }
+};
+const ICO = {
+  req:'<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 10-4.5M18 14v6M15 17h6"/>',
+  dis:'<rect x="4" y="4" width="16" height="16" rx="2"/>',
+  cure:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11zM12 9v6M9 12h6"/>',
+  tp:'<path d="M5 12h12M13 6l6 6-6 6"/><path d="M3 6v12"/>'
+};
+const guide = lg => {
+  const g = PATHO[lg];
+  const ul = a => `<ul class="ticks">${a.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
+  return `<p class="banner">${esc(g.banner)}</p>
+  ${g.note?`<p class="lead">${esc(g.note)}</p>`:''}
+  <div class="gsec"><h3>${esc(g.mechH)}</h3><ul class="arrows">${g.mech.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>
+  <div class="proto" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><h3>${esc(g.protoH)}</h3><p>${esc(g.proto)}</p></div></div>
+  <h3 class="gh">${esc(g.actH)}</h3>
+  <div class="acts">${g.act.map(([q,a,btn,ic])=>`<div class="act"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[ic]}</svg><h4>${esc(q)}</h4><p>${esc(a)}</p><span class="gbtn ${ic}">${esc(btn)}</span></div>`).join('')}</div>
+  <div class="two"><div class="gsec"><h3>${esc(g.benH)}</h3>${ul(g.ben)}</div><div class="gsec"><h3>${esc(g.keyH)}</h3>${ul(g.key)}</div></div>
+  <p class="endline">${esc(g.end)}</p>`;
+};
+// Season 1 - Weeks 2 to 5 article. Blocks: ['p',text] ['h',subheading] ['ul',[items]] ['img',file,caption] ['key',takeaway] ['tbl',[[a,b],...]]
+const W25 = {
+ en:{
+  sub:"A practical guide to preparing for the Warzone. Built from confirmed Season 1 experience, in-game information and Alliance battle lessons.",
+  toc:"Chapters",
+  ch:[
+   {h:"Introduction", b:[
+    ['p',"Week 1 is largely about learning how Season 1 works. Weeks 2–5 are different."],
+    ['p',"This is where stronger objectives start appearing, Alliances begin looking beyond their own server and organisation becomes increasingly important. Early in the season, a few strong players can sometimes carry an objective. That becomes much less reliable as the season progresses."],
+    ['p',"Wednesday and Saturday become major Alliance activity days. The important server windows on those days are when you need your players available, positioned and ready to follow the plan."],
+    ['p',"By Weeks 4 and 5, simply showing up is not enough. Players need to understand their role, choose the right Class and skills, be ready before the objective opens and work towards the same result."],
+    ['img','w25-season.jpg',"Radiated Land: Season 1 overview."],
+    ['key',"The further into the season you go, the more numbers and organisation matter."]]},
+   {h:"Chapter 1 — The season starts to change", b:[
+    ['p',"Week 2 can feel relatively quiet. Objectives are still being learned, competition may be limited and a smaller number of active players can sometimes make a big difference."],
+    ['p',"That changes each week. As more Alliances understand the map, more players become stronger and the valuable objectives become contested, the battles become harder to win through individual power alone."],
+    ['p',"Wednesday and Saturday should be treated as major Alliance activity days. There are three server time windows on those days:"],
+    ['ul',["04:00–05:00","12:00–13:00","20:00–21:00"]],
+    ['p',"Your Alliance needs to plan around them rather than hoping people will simply be online when something happens."],
+    ['h',"Your Peace Period"],
+    ['p',"Your Alliance chooses which game time window to use as its Peace Period. During that window, your Alliance's Cities and Strongholds cannot be declared war on or captured. If you cannot be online for every major window, choose a Peace Period when your Alliance is least active, or a window where your Alliance is mainly focused on defence. The aim is to protect your availability when the Alliance actually needs you."],
+    ['img','w25-peace.jpg',"The Alliance Peace Period setting. Each Alliance chooses its own window."],
+    ['p',"The important change is not just that stronger content opens. It is that the same objectives start attracting more organised opposition. A few players showing up late will not reliably win those fights."],
+    ['key',"Early season can reward power. Later season rewards power + numbers + organisation."]]},
+   {h:"Chapter 2 — Play your Class for the Alliance", b:[
+    ['p',"Choosing the right Class and, more importantly, the right skills becomes increasingly important as the season progresses."],
+    ['p',"There are broadly three types of Class skills. Some improve your own account progression, such as construction or research. Others improve personal progression and rewards, such as gaining more experience. The most important for Season 1 are the skills that directly support Alliance objectives, City captures and the seasonal mechanics."],
+    ['p',"Those skills are designed around the way Season 1 is actually played. They may not always be the biggest personal boost, but they can have a much bigger impact on the Alliance when everyone is building towards the same objective."],
+    ['p',"Engineers are particularly important because they contribute significantly to City damage. If your Alliance is short on Engineers, consider switching if you can. Your Class choice should increasingly be about what the Alliance needs from you, not only what gives your account the best personal benefit."],
+    ['img','w25-classhall.jpg',"Class Hall showing the seasonal Engineer and War Leader Classes."],
+    ['h',"Must-learn skills: Engineer"],
+    ['ul',["Demolition Specialist","Siege Banner","Pathogen Assault","Team Fast March","Healing Expert"]],
+    ['h',"Must-learn skills: War Leader"],
+    ['ul',["Rally Charge","Charge Banner","Pathogen Assault","War Frenzy","Battlefield Morale","Pathogen Boost","Healing Expert"]],
+    ['p',"Pathogen Assault should only be used on appropriate high-level Cities."],
+    ['p',"Check your skill tree before the major part of the season. If you have invested in skills that do not support the role you want to play, use the reset system to fix the tree rather than carrying the wrong setup into an important battle."],
+    ['key',"Engineers = City damage. Demolition Specialist is the most important skill. Your Alliance needs more Engineers."]]},
+   {h:"Chapter 3 — Radiated Land", b:[
+    ['p',"Clearing Radiation Sources adds another daily activity to Season 1, but it is not something you need to overthink."],
+    ['p',"Each day, a Giant Monster appears at a random City on each server. Players can travel to that City and attack it to contribute damage. The value is in taking part, rather than treating it like another major Alliance battle."],
+    ['p',"The other part of Radiated Land is Immune Protein. You can send a squad of Heroes as a truck to your own Capital or to other Capitals across the Warzone. These trucks contribute Immune Protein and help progress the Capital's radiation."],
+    ['img','w25-radiation.jpg',"Clear Radiation Sources: Warzone ranking and Monster Trail progress."],
+    ['p',"This is where it is worth looking beyond your own server. If another Capital needs Immune Protein, you can send trucks there and help their progress too. Your Alliance may be competing against other servers on the map, but not every part of Season 1 is about competing with them."],
+    ['key',"Season 1 isn't only about what you can take. Sometimes it's about what you can contribute."]]},
+   {h:"Chapter 4 — Hero progression", b:[
+    ['p',"As your Season 1 roster develops, the Heroes you originally invested in may not be the ones you want to keep investing in. Level Exchange gives you some flexibility, while Hero Promotion and Exclusive Weapons add another layer of progression."],
+    ['h',"Hero Promotion: Aria"],
+    ['p',"Aria is the only Hero currently available for promotion from Purple to UR. When you promote her, she keeps her current level. Any Skill Books or progression invested into her from 3 stars are returned, so you don't lose that investment."],
+    ['p',"Aria drops to 3 stars when she becomes UR, but upgrading her back from 3 to 5 stars uses Purple Hero Shards. You do not need UR shards to rebuild those stars."],
+    ['img','w25-aria.jpg',"Aria's Hero Promotion screen: Purple to UR."],
+    ['p',"Aria is definitely worth promoting to UR. The question is what you do with her after that. If you run a Warrior lineup, Aria can be a stronger option than Carter, depending on your lineup and investment."],
+    ['p',"Because the Skill Books are returned when Aria is promoted, you can reassess where they will have the biggest impact: reinvest them into Aria, or use them on another Hero with a bigger role in your lineup."],
+    ['key',"Promote Aria. Then decide where your resources will have the biggest impact."],
+    ['h',"Exclusive Weapons: Yana, Leah and Monroe"],
+    ['p',"Exclusive Weapons are a major part of Hero progression in Season 1. Yana, Leah and Monroe each have one, and the system works the same way for all three. Every weapon level adds Hero buffs, and the key milestones are Levels 1, 10, 20 and 30. The weapon also raises the skill cap above the normal Level 30, which makes the later levels especially valuable. At the milestones, the weapons strengthen existing skills, add faction-wide bonuses and change how the Hero performs in battle."],
+    ['h',"Yana — Assault lineup, Overload Charge"],
+    ['tbl',[["Level 1 — Electromagnetic Gun II","Auto Attack applies 1 stack of Overload Charge to the target. Max stacks = number of Assault Heroes in your team × 3."],["Level 10 — Skill progression","Raises Yana's skill cap above Level 30."],["Level 20 — Assault Vanguard","In battle, all allied Assault Heroes get +7.5% Life, Attack and Defense."],["Level 30 — Electromagnetic Judgment","Auto Attack also applies 1 stack of Overload Charge to a random back-row enemy, and Yana's skill deals +1% damage per stack against those enemies, up to 15%."]]],
+    ['img','w25-yana.jpg',"Yana: Level 1, Electromagnetic Gun II and Overload Charge."],
+    ['h',"Leah — Tactical lineup, Tactical Surge"],
+    ['tbl',[["Level 1 — Tactical progression","Starts Leah's enhanced Tactical progression and lets her skills go beyond the Level 30 cap."],["Level 10 — Skill progression","Raises Leah's skill cap above Level 30."],["Level 20 — Tactical Mastery","In battle, all allied Tactical Heroes get +7.5% Life, Attack and Defense."],["Level 30 — Explosive Start","At the start of battle, Leah unleashes her battle skill on 2 front-row enemies, dealing Attack Radiation damage. She gains 1 stack of Tactical Surge per Tactical Hero on your team."]]],
+    ['img','w25-leah.jpg',"Leah: Level 20, Tactical Mastery."],
+    ['h',"Monroe — Warrior lineup, Barrage Amplification"],
+    ['tbl',[["Level 1 — Tactical Sniper Rifle II","Monroe gains 1 stack of Barrage Amplification when her Auto Attack crits, up to the number of Warrior Heroes in your team."],["Level 10 — Skill progression","Raises Monroe's skill cap above Level 30."],["Level 20 — Warrior Vanguard","In battle, all allied Warrior Heroes get +7.5% Life, Attack and Defense."],["Level 30 — Annihilation Barrage","With 4 stacks of Barrage Amplification, Monroe launches a Devastating Rocket that deals an extra 5% Radiation Damage to 3 enemies around the impact point."],["Strong Reinforcement II","For every stack of Barrage Amplification, Monroe fires 1 extra rocket at random enemies."]]],
+    ['img','w25-monroe.jpg',"Monroe: Level 20, Warrior Vanguard."],
+    ['h',"Level Exchange"],
+    ['p',"Level Exchange lets you permanently swap the levels of two Heroes. Place both Heroes in the two slots and confirm."],
+    ['p',"It is useful when you have invested heavily in a Hero you no longer want as your main priority. The exchange is permanent, so double-check both Heroes before confirming."],
+    ['img','w25-levelexchange.jpg',"Level Exchange screen."]]},
+   {h:"Chapter 5 — From your server to the Warzone", b:[
+    ['p',"This is where Season 1 starts to feel very different. Once you move onto foreign servers, you're no longer just progressing through your own map. Other Alliances are fighting for the same territory and working towards their own objectives."],
+    ['p',"Strongholds and Outposts should be part of a plan. Taking territory just because it's available can leave your Alliance spread out, using troops and player time without getting closer to an important objective."],
+    ['p',"Positioning matters more as the season goes on. A good route puts you in a strong position for the next City. A bad route leaves you fighting for territory that doesn't really help. Every piece of territory you take can become another position to defend."],
+    ['h',"Key limits"],
+    ['ul',["Your Alliance can hold a maximum of 4 Cities across all foreign servers. Plan which Cities you want to finish the season holding.","On Wednesday and Saturday capture days, you can capture a maximum of 2 Strongholds.","On each foreign server you can initially hold 3 Strongholds. A Level 1–5 City adds 1 Stronghold slot; a Level 6 City adds 2.","A captured Stronghold gets 36 hours of protection; a captured City gets roughly 7 days.","You can only abandon one City or Stronghold at a time, and it takes 1 hour. Start before the capture window, not when the battle is starting."]],
+    ['p',"Before taking an Outpost or Stronghold, look beyond the next objective and work out which higher-level City that route eventually connects to. Plan around protection too: when it expires, when the next capture window opens and whether your Alliance will be available to defend."],
+    ['p',"Scout foreign servers before you commit: the strength and depth of active players, where the strongest squads are, which Cities are likely to be defended and whether your route is realistic. The best target is not always the weakest server. It is the server and route that gives your Alliance the best long-term position."],
+    ['p',"Supporting your Alliance is not only about attacking. Healing your Alliance members is just as important during a long foreign-server push, so make healing part of the plan."],
+    ['key',"Take the territory that helps you get where you want to go, and make sure you can hold it once you get there."]]},
+   {h:"Chapter 6 — When the war really starts", b:[
+    ['p',"The further you get into Season 1, the more important Wednesday and Saturday become. Being online is only part of it: you need to be prepared before the objective starts and know what your Alliance is trying to achieve."],
+    ['ul',["Teleport early.","Have your squads ready.","Make sure your Hospital has room.","Have your Toxin and Immunity sorted."]],
+    ['p',"Rally discipline matters. If your Alliance has specific rallies going out, join the correct one. Don't launch your own attack because something else looks tempting."],
+    ['p',"Not everyone needs to be a rally leader or have the biggest account. Reinforcing, defending, joining rallies, infecting targets and supporting the main attack all contribute to the result. You can have some of the strongest players in the Warzone, but if only a handful are online, the Alliance will struggle against an organised opponent."],
+    ['p',"The objective is what matters. Kills, damage and individual achievements are great, but they don't win the City."],
+    ['key',"The goal isn't to have the best individual players. It's to have the best organised Alliance."]]},
+   {h:"Chapter 7 — Clash of Eight Nations", b:[
+    ['p',"Clash of Eight Nations is where the wider Warzone competition starts to matter. The event is played over three rounds, with matchups set by the Warzone Influence rankings. The ranking used is taken at 00:00 on Thursday of Season Week 4, so your Influence leading into the event matters. Don't wait until the Clash starts to think about it."],
+    ['img','w25-clash.jpg',"Clash of Eight Nations matchups. Warzone Influence Ranking sets the order."],
+    ['h',"Influence per victory"],
+    ['tbl',[["1 victory","250,000 Influence"],["2 victories","500,000 Influence"],["3 victories","1,500,000 Influence"]]],
+    ['p',"Alliances in a winning Warzone with more than 1,000,000 Influence can also receive rewards after each round."],
+    ['img','w25-clashrules.jpg',"In-game Clash of Eight Nations rules and Influence rewards."],
+    ['p',"This isn't just another side event. By this point everything connects: the territory you capture, the objectives you win and the Influence you build all decide where your Warzone sits."],
+    ['key',"Every win starts to matter beyond the battle you're fighting."]]},
+   {h:"Chapter 8 — Don't waste the middle of the season", b:[
+    ['p',"By Weeks 4 and 5, small mistakes become expensive. Arriving late can mean missing your chance to get into position. Burning troops unnecessarily leaves you weaker for the next fight. Taking territory without a plan creates more problems than it solves."],
+    ['p',"The biggest mistake is still the simplest one: not showing up. You don't need to be the strongest player to make a difference, but if the numbers aren't there when the objective starts, even the strongest players will struggle."],
+    ['ul',["Use your Class and skills to support the Alliance.","Follow the rally plan.","Be ready before Wednesday and Saturday objectives begin.","Know whether you're attacking or defending.","Don't waste troops chasing kills that don't help the objective."]],
+    ['p',"The Alliances that succeed in this part of Season 1 aren't necessarily the ones with the biggest accounts. They're the ones that prepare, show up, communicate and work together. Week 2 might be forgiving. Weeks 4 and 5 won't."],
+    ['key',"The further you get into Season 1, the more important it becomes to win as an Alliance, not as an individual player."]]}
+  ]
+ },
+ fr:{
+  sub:"Un guide pratique pour se préparer à la Warzone. Basé sur l'expérience confirmée de la Saison 1, les informations du jeu et les leçons des batailles d'alliance.",
+  toc:"Chapitres",
+  ch:[
+   {h:"Introduction", b:[
+    ['p',"La semaine 1 sert surtout à comprendre le fonctionnement de la Saison 1. Les semaines 2 à 5 sont différentes."],
+    ['p',"C'est là qu'apparaissent des objectifs plus difficiles, que les alliances commencent à regarder au-delà de leur propre serveur et que l'organisation devient de plus en plus importante. En début de saison, quelques joueurs forts peuvent parfois porter un objectif. C'est beaucoup moins fiable à mesure que la saison avance."],
+    ['p',"Le mercredi et le samedi deviennent les grands jours d'activité de l'alliance. Les créneaux serveur importants de ces jours-là sont les moments où vos joueurs doivent être disponibles, en position et prêts à suivre le plan."],
+    ['p',"Aux semaines 4 et 5, il ne suffit plus d'être présent. Les joueurs doivent comprendre leur rôle, choisir la bonne classe et les bonnes compétences, être prêts avant l'ouverture de l'objectif et viser le même résultat."],
+    ['img','w25-season.jpg',"Radiated Land : vue d'ensemble de la Saison 1."],
+    ['key',"Plus la saison avance, plus le nombre et l'organisation comptent."]]},
+   {h:"Chapitre 1 — La saison commence à changer", b:[
+    ['p',"La semaine 2 peut sembler assez calme. Les objectifs sont encore en cours d'apprentissage, la concurrence peut être limitée et un petit nombre de joueurs actifs peut parfois faire une grande différence."],
+    ['p',"Cela change chaque semaine. À mesure que davantage d'alliances comprennent la carte, que les joueurs se renforcent et que les objectifs importants sont disputés, il devient plus difficile de gagner grâce à la seule puissance individuelle."],
+    ['p',"Le mercredi et le samedi doivent être considérés comme les grands jours d'activité de l'alliance. Ces jours-là, il y a trois créneaux horaires serveur :"],
+    ['ul',["04:00–05:00","12:00–13:00","20:00–21:00"]],
+    ['p',"Votre alliance doit s'organiser autour de ces créneaux plutôt que d'espérer que les joueurs seront en ligne au bon moment."],
+    ['h',"Votre période de paix"],
+    ['p',"Votre alliance choisit le créneau horaire du jeu qui sert de période de paix. Pendant ce créneau, on ne peut pas déclarer la guerre aux villes et aux bastions de votre alliance, ni les capturer. Si vous ne pouvez pas être en ligne à tous les grands créneaux, choisissez une période de paix au moment où votre alliance est la moins active, ou sur un créneau où elle se concentre surtout sur la défense. Le but est de protéger votre disponibilité quand l'alliance a vraiment besoin de vous."],
+    ['img','w25-peace.jpg',"Le réglage de la période de paix de l'alliance. Chaque alliance choisit son créneau."],
+    ['p',"Le vrai changement, ce n'est pas seulement l'arrivée de contenus plus difficiles. C'est que les mêmes objectifs attirent une opposition mieux organisée. Quelques joueurs qui arrivent en retard ne gagneront pas ces combats de façon fiable."],
+    ['key',"En début de saison, la puissance peut suffire. Plus tard, il faut puissance + nombre + organisation."]]},
+   {h:"Chapitre 2 — Jouez votre classe pour l'alliance", b:[
+    ['p',"Choisir la bonne classe et, surtout, les bonnes compétences devient de plus en plus important au fil de la saison."],
+    ['p',"Il existe en gros trois types de compétences de classe. Certaines améliorent la progression de votre compte, comme la construction ou la recherche. D'autres améliorent votre progression et vos récompenses personnelles, comme le gain d'expérience. Les plus importantes en Saison 1 sont celles qui soutiennent directement les objectifs de l'alliance, la capture des villes et les mécaniques saisonnières."],
+    ['p',"Ces compétences sont pensées pour la façon dont la Saison 1 se joue vraiment. Elles ne donnent pas toujours le plus gros bonus personnel, mais elles peuvent avoir un impact bien plus fort sur l'alliance quand tout le monde vise le même objectif."],
+    ['p',"Les Ingénieurs sont particulièrement importants, car ils contribuent fortement aux dégâts sur les villes. Si votre alliance manque d'Ingénieurs, pensez à changer de classe si vous le pouvez. Votre choix de classe doit de plus en plus dépendre de ce dont l'alliance a besoin, et pas seulement de ce qui profite le plus à votre compte."],
+    ['img','w25-classhall.jpg',"Le Class Hall avec les classes saisonnières Engineer et War Leader."],
+    ['h',"Compétences indispensables : Ingénieur"],
+    ['ul',["Demolition Specialist","Siege Banner","Pathogen Assault","Team Fast March","Healing Expert"]],
+    ['h',"Compétences indispensables : Chef de guerre"],
+    ['ul',["Rally Charge","Charge Banner","Pathogen Assault","War Frenzy","Battlefield Morale","Pathogen Boost","Healing Expert"]],
+    ['p',"Pathogen Assault ne doit être utilisé que sur des villes de haut niveau adaptées."],
+    ['p',"Vérifiez votre arbre de compétences avant la partie importante de la saison. Si vous avez investi dans des compétences qui ne correspondent pas au rôle que vous voulez jouer, utilisez le système de réinitialisation pour corriger l'arbre plutôt que d'arriver à une bataille importante avec la mauvaise configuration."],
+    ['key',"Ingénieurs = dégâts sur les villes. Demolition Specialist est la compétence la plus importante. Votre alliance a besoin de plus d'Ingénieurs."]]},
+   {h:"Chapitre 3 — Radiated Land", b:[
+    ['p',"Nettoyer les sources de radiation ajoute une activité quotidienne à la Saison 1, mais inutile de trop y réfléchir."],
+    ['p',"Chaque jour, un monstre géant apparaît dans une ville au hasard sur chaque serveur. Les joueurs peuvent s'y rendre et l'attaquer pour contribuer aux dégâts. L'intérêt est de participer, pas d'en faire une nouvelle grande bataille d'alliance."],
+    ['p',"L'autre partie de Radiated Land, c'est l'Immune Protein. Vous pouvez envoyer une escouade de héros sous forme de camion vers votre propre capitale ou vers d'autres capitales de la Warzone. Ces camions apportent de l'Immune Protein et font progresser la radiation de la capitale."],
+    ['img','w25-radiation.jpg',"Clear Radiation Sources : classement de la Warzone et progression du Monster Trail."],
+    ['p',"C'est là qu'il vaut la peine de regarder au-delà de votre serveur. Si une autre capitale a besoin d'Immune Protein, vous pouvez y envoyer des camions et l'aider à progresser. Votre alliance est peut-être en concurrence avec d'autres serveurs, mais toute la Saison 1 n'est pas une compétition contre eux."],
+    ['key',"La Saison 1 ne se résume pas à ce que vous pouvez prendre. Parfois, c'est ce que vous pouvez apporter."]]},
+   {h:"Chapitre 4 — Progression des héros", b:[
+    ['p',"À mesure que votre équipe de la Saison 1 évolue, les héros dans lesquels vous avez investi au départ ne sont peut-être plus ceux dans lesquels vous voulez continuer à investir. Level Exchange vous donne de la souplesse, tandis que la promotion des héros et les armes exclusives ajoutent une autre couche de progression."],
+    ['h',"Promotion de héros : Aria"],
+    ['p',"Aria est actuellement le seul héros qui peut être promu de Violet à UR. Quand vous la promouvez, elle garde son niveau actuel. Les Skill Books et la progression investis à partir de 3 étoiles vous sont rendus, donc vous ne perdez pas cet investissement."],
+    ['p',"Aria redescend à 3 étoiles en devenant UR, mais la remonter de 3 à 5 étoiles utilise des fragments de héros violets. Vous n'avez pas besoin de fragments UR pour reconstruire ces étoiles."],
+    ['img','w25-aria.jpg',"L'écran de promotion d'Aria : de Violet à UR."],
+    ['p',"Promouvoir Aria en UR en vaut vraiment la peine. La question, c'est ce que vous en faites ensuite. Avec une équipe Warrior, Aria peut être un meilleur choix que Carter, selon votre composition et votre investissement."],
+    ['p',"Comme les Skill Books sont rendus lors de la promotion, vous pouvez réfléchir à l'endroit où ils auront le plus d'impact : les réinvestir dans Aria, ou les utiliser sur un autre héros qui a un rôle plus important dans votre équipe."],
+    ['key',"Promouvez Aria. Ensuite, décidez où vos ressources auront le plus d'impact."],
+    ['h',"Armes exclusives : Yana, Leah et Monroe"],
+    ['p',"Les armes exclusives sont une partie majeure de la progression des héros en Saison 1. Yana, Leah et Monroe ont chacune la leur, et le système fonctionne de la même façon pour les trois. Chaque niveau d'arme ajoute des bonus au héros, et les paliers clés sont les niveaux 1, 10, 20 et 30. L'arme relève aussi le plafond des compétences au-delà du niveau 30 habituel, ce qui rend les derniers niveaux particulièrement précieux. Aux paliers, les armes renforcent les compétences existantes, ajoutent des bonus de faction et changent la façon dont le héros se bat."],
+    ['h',"Yana — équipe Assault, Overload Charge"],
+    ['tbl',[["Niveau 1 — Electromagnetic Gun II","L'attaque automatique applique 1 charge d'Overload Charge à la cible. Charges max = nombre de héros Assault dans votre équipe × 3."],["Niveau 10 — Progression des compétences","Relève le plafond des compétences de Yana au-delà du niveau 30."],["Niveau 20 — Assault Vanguard","En combat, tous les héros Assault alliés gagnent +7,5 % de PV, d'attaque et de défense."],["Niveau 30 — Electromagnetic Judgment","L'attaque automatique applique aussi 1 charge d'Overload Charge à un ennemi aléatoire de la rangée arrière, et la compétence de Yana inflige +1 % de dégâts par charge contre ces ennemis, jusqu'à 15 %."]]],
+    ['img','w25-yana.jpg',"Yana : niveau 1, Electromagnetic Gun II et Overload Charge."],
+    ['h',"Leah — équipe Tactical, Tactical Surge"],
+    ['tbl',[["Niveau 1 — Progression tactique","Lance la progression tactique améliorée de Leah et permet à ses compétences de dépasser le plafond du niveau 30."],["Niveau 10 — Progression des compétences","Relève le plafond des compétences de Leah au-delà du niveau 30."],["Niveau 20 — Tactical Mastery","En combat, tous les héros Tactical alliés gagnent +7,5 % de PV, d'attaque et de défense."],["Niveau 30 — Explosive Start","Au début du combat, Leah déclenche sa compétence de combat sur 2 ennemis de la rangée avant et inflige des dégâts de radiation d'attaque. Elle gagne 1 charge de Tactical Surge par héros Tactical dans votre équipe."]]],
+    ['img','w25-leah.jpg',"Leah : niveau 20, Tactical Mastery."],
+    ['h',"Monroe — équipe Warrior, Barrage Amplification"],
+    ['tbl',[["Niveau 1 — Tactical Sniper Rifle II","Monroe gagne 1 charge de Barrage Amplification quand son attaque automatique est critique, jusqu'au nombre de héros Warrior dans votre équipe."],["Niveau 10 — Progression des compétences","Relève le plafond des compétences de Monroe au-delà du niveau 30."],["Niveau 20 — Warrior Vanguard","En combat, tous les héros Warrior alliés gagnent +7,5 % de PV, d'attaque et de défense."],["Niveau 30 — Annihilation Barrage","Avec 4 charges de Barrage Amplification, Monroe lance une Devastating Rocket qui inflige 5 % de dégâts de radiation en plus à 3 ennemis autour du point d'impact."],["Strong Reinforcement II","Pour chaque charge de Barrage Amplification, Monroe tire 1 roquette de plus sur des ennemis aléatoires."]]],
+    ['img','w25-monroe.jpg',"Monroe : niveau 20, Warrior Vanguard."],
+    ['h',"Level Exchange"],
+    ['p',"Level Exchange permet d'échanger définitivement les niveaux de deux héros. Placez les deux héros dans les deux emplacements et confirmez."],
+    ['p',"C'est utile si vous avez beaucoup investi dans un héros qui n'est plus votre priorité. L'échange est définitif, alors vérifiez bien les deux héros avant de confirmer."],
+    ['img','w25-levelexchange.jpg',"L'écran Level Exchange."]]},
+   {h:"Chapitre 5 — De votre serveur à la Warzone", b:[
+    ['p',"C'est là que la Saison 1 devient vraiment différente. Une fois sur les serveurs étrangers, vous ne progressez plus seulement sur votre propre carte. D'autres alliances se battent pour le même territoire et poursuivent leurs propres objectifs."],
+    ['p',"Les bastions et les avant-postes doivent faire partie d'un plan. Prendre un territoire juste parce qu'il est disponible peut disperser votre alliance et consommer des troupes et du temps sans vous rapprocher d'un objectif important."],
+    ['p',"Le placement compte de plus en plus au fil de la saison. Un bon itinéraire vous place en position de force pour la ville suivante. Un mauvais vous fait combattre pour un territoire qui ne sert pas vraiment. Chaque territoire pris peut devenir une position de plus à défendre."],
+    ['h',"Limites importantes"],
+    ['ul',["Votre alliance peut tenir au maximum 4 villes sur l'ensemble des serveurs étrangers. Choisissez les villes que vous voulez tenir en fin de saison.","Les jours de capture du mercredi et du samedi, vous pouvez capturer au maximum 2 bastions.","Sur chaque serveur étranger, vous pouvez tenir 3 bastions au départ. Une ville de niveau 1 à 5 ajoute 1 emplacement de bastion ; une ville de niveau 6 en ajoute 2.","Un bastion capturé reçoit 36 heures de protection ; une ville capturée environ 7 jours.","Vous ne pouvez abandonner qu'une ville ou un bastion à la fois, et cela prend 1 heure. Commencez avant le créneau de capture, pas au début de la bataille."]],
+    ['p',"Avant de prendre un avant-poste ou un bastion, regardez plus loin que l'objectif suivant et identifiez la ville de plus haut niveau à laquelle cet itinéraire mène. Prévoyez aussi la protection : quand elle expire, quand s'ouvre le prochain créneau de capture et si votre alliance sera disponible pour défendre."],
+    ['p',"Repérez les serveurs étrangers avant de vous engager : la force et le nombre de joueurs actifs, la position des escouades les plus fortes, les villes susceptibles d'être défendues et le réalisme de votre itinéraire. La meilleure cible n'est pas toujours le serveur le plus faible. C'est le serveur et l'itinéraire qui donnent à votre alliance la meilleure position à long terme."],
+    ['p',"Soutenir votre alliance, ce n'est pas seulement attaquer. Soigner les membres de votre alliance est tout aussi important pendant une longue poussée sur un serveur étranger, alors intégrez les soins au plan."],
+    ['key',"Prenez le territoire qui vous mène là où vous voulez aller, et assurez-vous de pouvoir le tenir une fois arrivé."]]},
+   {h:"Chapitre 6 — Quand la guerre commence vraiment", b:[
+    ['p',"Plus vous avancez dans la Saison 1, plus le mercredi et le samedi deviennent importants. Être en ligne ne suffit pas : vous devez être prêt avant le début de l'objectif et savoir ce que votre alliance cherche à accomplir."],
+    ['ul',["Téléportez-vous tôt.","Préparez vos escouades.","Vérifiez que votre hôpital a de la place.","Réglez votre Toxin et votre Immunity."]],
+    ['p',"La discipline des rassemblements compte. Si votre alliance lance des rassemblements précis, rejoignez le bon. Ne lancez pas votre propre attaque parce qu'autre chose vous tente."],
+    ['p',"Tout le monde n'a pas besoin d'être chef de rassemblement ou d'avoir le plus gros compte. Renforcer, défendre, rejoindre des rassemblements, infecter des cibles et soutenir l'attaque principale contribuent tous au résultat. Vous pouvez avoir certains des joueurs les plus forts de la Warzone, mais si seulement quelques-uns sont en ligne, l'alliance aura du mal face à un adversaire organisé."],
+    ['p',"C'est l'objectif qui compte. Les éliminations, les dégâts et les exploits individuels, c'est bien, mais ça ne gagne pas la ville."],
+    ['key',"Le but n'est pas d'avoir les meilleurs joueurs individuels. C'est d'avoir l'alliance la mieux organisée."]]},
+   {h:"Chapitre 7 — Clash of Eight Nations", b:[
+    ['p',"Clash of Eight Nations, c'est là que la compétition à l'échelle de la Warzone commence à compter. L'événement se joue en trois manches, et les affrontements sont déterminés par le classement d'influence de la Warzone. Le classement utilisé est pris à 00:00 le jeudi de la semaine 4 de la saison, donc votre influence avant l'événement compte. N'attendez pas le début du Clash pour y penser."],
+    ['img','w25-clash.jpg',"Les affrontements de Clash of Eight Nations. Le classement d'influence de la Warzone fixe l'ordre."],
+    ['h',"Influence par victoire"],
+    ['tbl',[["1 victoire","250 000 d'influence"],["2 victoires","500 000 d'influence"],["3 victoires","1 500 000 d'influence"]]],
+    ['p',"Les alliances d'une Warzone gagnante avec plus de 1 000 000 d'influence peuvent aussi recevoir des récompenses après chaque manche."],
+    ['img','w25-clashrules.jpg',"Les règles de Clash of Eight Nations et les récompenses d'influence dans le jeu."],
+    ['p',"Ce n'est pas un simple événement secondaire. À ce stade, tout est lié : le territoire capturé, les objectifs remportés et l'influence accumulée déterminent la place de votre Warzone."],
+    ['key',"Chaque victoire commence à compter au-delà de la bataille que vous menez."]]},
+   {h:"Chapitre 8 — Ne gâchez pas le milieu de la saison", b:[
+    ['p',"Aux semaines 4 et 5, les petites erreurs coûtent cher. Arriver en retard peut vous faire rater votre placement. Gaspiller des troupes vous affaiblit pour le combat suivant. Prendre un territoire sans plan crée plus de problèmes qu'il n'en résout."],
+    ['p',"La plus grosse erreur reste la plus simple : ne pas être là. Pas besoin d'être le joueur le plus fort pour faire la différence, mais si le nombre n'y est pas au début de l'objectif, même les meilleurs joueurs auront du mal."],
+    ['ul',["Utilisez votre classe et vos compétences pour soutenir l'alliance.","Suivez le plan des rassemblements.","Soyez prêt avant les objectifs du mercredi et du samedi.","Sachez si vous attaquez ou si vous défendez.","Ne gaspillez pas vos troupes à chercher des éliminations qui n'aident pas l'objectif."]],
+    ['p',"Les alliances qui réussissent cette partie de la Saison 1 ne sont pas forcément celles qui ont les plus gros comptes. Ce sont celles qui se préparent, sont présentes, communiquent et travaillent ensemble. La semaine 2 pardonne peut-être. Les semaines 4 et 5, non."],
+    ['key',"Plus vous avancez dans la Saison 1, plus il devient important de gagner en tant qu'alliance, et non en tant que joueur individuel."]]}
+  ],
+  note:"Les noms des compétences, des héros et des écrans sont en anglais, comme dans la version anglaise du jeu."
+ }
+};
+const hoist = bs => { const out = []; let start = 0; for (const x of bs) { if (x[0]==='img') { out.splice(start, 0, x); start = out.length; } else out.push(x); } return out; };
+const article = lg => {
+  const a = W25[lg];
+  const blk = ([t,x,y]) => t==='p'?`<p>${esc(x)}</p>`:t==='h'?`<h4>${esc(x)}</h4>`:t==='ul'?`<ul class="ticks">${x.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`
+    :t==='key'?`<p class="key">${esc(x)}</p>`
+    :t==='img'?`<figure><img src="img/${esc(x)}" alt="${esc(y)}" loading="lazy" width="460" height="1023"><figcaption>${esc(y)}</figcaption></figure>`
+    :t==='tbl'?`<div class="tbl"><table class="kv"><tbody>${x.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>`:'';
+  return `<p class="lead">${esc(a.sub)}</p>${a.note?`<p class="lead small">${esc(a.note)}</p>`:''}
+  <nav class="toc" aria-label="${esc(a.toc)}">${a.ch.map((c,i)=>`<button type="button" data-go="ch${i}">${esc(c.h.split(' — ')[0])}</button>`).join('')}</nav>
+  ${a.ch.map((c,i)=>`<section class="chap" id="ch${i}"><h3>${esc(c.h)}</h3>${hoist(c.b).map(blk).join('')}</section>`).join('')}`;
+};
+const skills = (lg, tut) => {
+  const l = L[lg], fr = lg==='fr', ENG = SETS[tut.set];
+  const chips = `<div class="chips" role="group" aria-label="${l.filter}"><button class="chip" aria-pressed="true" data-p="">${l.all}</button>${Object.keys(PRIO).map(p=>`<button class="chip" aria-pressed="false" data-p="${p}">${badge(p,lg)} <b>${ENG.filter(r=>r[2]===p).length}</b></button>`).join('')}</div>`;
+  const rows = ENG.map(r=>`<tr data-p="${r[2]}"><td class="n">${r[0]}</td><td class="sk">${esc(r[1])}</td><td>${badge(r[2],lg)}</td><td>${esc(fr?r[5]:r[3])}</td><td>${esc(fr?r[6]:r[4])}</td><td class="n tg">${r[7]}</td></tr>`).join('');
+  return `<p class="lead">${l.intro.replace('{c}', esc(tut.c))}</p>${chips}<div class="tbl"><table class="stack"><thead><tr><th>${l.lvl}</th><th>${l.skill}</th><th>${l.prio}</th><th>${l.desc}</th><th>${l.use}</th><th>${l.target}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+};
+
+for (const lg of ['en','fr']) {
+  const list = TUTS.filter(x=>x.lang===lg);
+  $('list-'+lg).innerHTML = list.map(card).join('');
+}
+$('news-all').innerHTML = NEWS.length ? NEWS.map(art).join('') : '<p class="hint">No news yet.</p>';
+$('news-home').innerHTML = NEWS.slice(0,2).map(art).join('');
+$('quick').innerHTML = [
+  ['#french-tutorials','French tutorials',`${TUTS.filter(x=>x.lang==='fr').length} guide${TUTS.filter(x=>x.lang==='fr').length>1?'s':''}`,'Guides for the French-speaking community'],
+  ['#english-tutorials','English tutorials',`${TUTS.filter(x=>x.lang==='en').length} guide${TUTS.filter(x=>x.lang==='en').length>1?'s':''}`,'Guides for English-speaking players'],
+  ['#gift-codes','Gift codes',`${CODES.length} active codes`,'Redeem codes with one-tap copy'],
+  ['#news','News',`${NEWS.length} posts`,'Events, updates and what\'s new']
+].map(([h,t,n,d])=>`<a href="${h}"><em>${n}</em><strong>${t}</strong><span>${d}</span></a>`).join('');
+
+$('gc-upd').textContent = `${CODES.length} active codes` + (CODES_UPDATED ? ` · last checked ${CODES_UPDATED}` : '');
+$('codes').innerHTML = CODES.map(c=>`<button class="code" type="button" data-c="${esc(c)}"><span>${esc(c)}</span><em>Copy</em></button>`).join('');
+const copy = async (txt, el, label) => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+    const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select();
+    try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
+  }
+  el.classList.toggle('done', ok);
+  const em = el.querySelector('em') || el;
+  em.textContent = ok ? 'Copied!' : 'Select & copy';
+  setTimeout(()=>{ em.textContent = label; el.classList.remove('done'); }, 1800);
+};
+$('codes').addEventListener('click', e => { const b = e.target.closest('.code'); if (b) copy(b.dataset.c, b, 'Copy'); });
+const filt = (inp, list, empty) => {
+  const i = $(inp), l = $(list), e = $(empty);
+  i.addEventListener('input', () => {
+    const q = i.value.trim().toLowerCase(); let n = 0;
+    for (const c of l.children) { const ok = !q || c.dataset.k.includes(q); c.style.display = ok ? '' : 'none'; if (ok) n++; }
+    e.style.display = n ? 'none' : 'block';
+  });
+};
+filt('q-fr','list-fr','empty-fr'); filt('q-en','list-en','empty-en');
+
+$('tut').addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { document.getElementById(g.dataset.go)?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return; }
+  const b = e.target.closest('.chip'); if (!b) return;
+  const p = b.dataset.p;
+  document.querySelectorAll('#tut .chip').forEach(c=>c.setAttribute('aria-pressed', c===b ? 'true' : 'false'));
+  document.querySelectorAll('#tut tbody tr').forEach(r=>{ r.hidden = !!p && r.dataset.p !== p; });
+});
+
+const views = [...document.querySelectorAll('section[data-view]')];
+const show = () => {
+  const h = location.hash.slice(1);
+  const tut = TUTS.find(x=>x.id===h);
+  let v = tut ? 'tutorial' : (views.some(s=>s.dataset.view===h && h!=='tutorial') ? h : 'home');
+  if (tut) {
+    const l = L[tut.lang];
+    $('tut').lang = tut.lang;
+    $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span><h2>${esc(tut.t)}</h2>${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
+    document.title = tut.t + ' · Krownicles';
+  } else document.title = 'Krownicles';
+  const nav = tut ? L[tut.lang].list : '#'+v;
+  views.forEach(s=>s.classList.toggle('on', s.dataset.view===v));
+  document.querySelectorAll('#nav a, #tabbar a').forEach(a=>{ if(a.getAttribute('href')===nav) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0,0);
+};
+addEventListener('hashchange', show); show();
+}
+</script>
+</body>
+</html>
