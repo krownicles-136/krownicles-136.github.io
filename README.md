@@ -14,6 +14,6 @@ The site updates by itself about a minute after you save.
 
 - Tutorials: pick the language (English or French tab), write a title, a short summary and the content. Images can be added in the editor.
 - News: title, date and a short text. The newest appears first.
-- Gift codes: one code per line in the list; remove codes that expired.
+- Gift codes: add each code with its status (Active or Expired) and, optionally, its rewards. When a code expires, just change its status to Expired.
 
 The Engineer, War Leader, Y Pathogen and Weeks 2 to 5 guides are built into `index.html`.

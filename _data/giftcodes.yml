@@ -1,19 +1,108 @@
 updated: December 16, 2026
 codes:
-  - DC125KZMS
-  - DC120KHNW
-  - DC115KRFQ
-  - DC110KYXB
-  - ZRTHNK26
-  - DC105KGLT
-  - ZRDKGL10
-  - VK130KQHJH
-  - DC100KPVNF
-  - WFD2026ZR
-  - DC75KJDR
-  - ZRTSML09
-  - DC65KZPW
-  - ZRRVJ4YD
-  - DC45KIGS
-  - 26CHOCO
-  - ZRRUSG26
+  - code: "DC125KZMS"
+    status: active
+  - code: "DC120KHNW"
+    status: active
+  - code: "DC115KRFQ"
+    status: active
+  - code: "DC110KYXB"
+    status: active
+  - code: "DC105KGLT"
+    status: active
+  - code: "26CHOCO"
+    status: active
+    rewards: "200 Diamonds, 1-minute Speedup ×15, 50 Energy ×1"
+  - code: "LOUNGE619"
+    status: active
+  - code: "WELCOME26"
+    status: active
+  - code: "ZRKBRN12"
+    status: active
+  - code: "ZRTHNK26"
+    status: active
+  - code: "ZRDKGL10"
+    status: active
+  - code: "ZR26ALLY"
+    status: active
+  - code: "ZR26PLAY"
+    status: active
+  - code: "ZRDAD26"
+    status: active
+  - code: "ZRR2NX6Q"
+    status: active
+  - code: "ZRR6666"
+    status: active
+  - code: "ZRR999"
+    status: active
+  - code: "ZRRC7WES"
+    status: active
+  - code: "ZRRFT9BM"
+    status: active
+  - code: "ZRRKR617"
+    status: active
+  - code: "ZRRLW2AC"
+    status: active
+  - code: "ZRRVJ4YD"
+    status: active
+  - code: "ZRSURV26"
+    status: active
+  - code: "DC45KIGS"
+    status: expired
+    rewards: "700 Diamonds, 30 Resource Chests, 30 1-minute Speedups, 5 Survivor Recruitment Tickets, 2 Energy Units"
+  - code: "DC50KURM"
+    status: expired
+  - code: "DC55KQEU"
+    status: expired
+  - code: "DC60KHAX"
+    status: expired
+  - code: "DC65KZPW"
+    status: expired
+  - code: "DC70KMFT"
+    status: expired
+  - code: "DC100KPVNF"
+    status: expired
+  - code: "DC95KSDJH"
+    status: expired
+  - code: "DC90KVSM"
+    status: expired
+  - code: "DC75KJDR"
+    status: expired
+  - code: "DC80KVSN"
+    status: expired
+  - code: "DC85KBRTY"
+    status: expired
+  - code: "VK130KQHJH"
+    status: expired
+  - code: "VK90KPJD"
+    status: expired
+  - code: "VK100KLYS"
+    status: expired
+  - code: "VK110KQBR"
+    status: expired
+  - code: "VK120KDRF"
+    status: expired
+  - code: "26SCHOOL"
+    status: expired
+  - code: "OKTOBER26"
+    status: expired
+  - code: "ZRR100S"
+    status: expired
+  - code: "ZRYOUTH26"
+    status: expired
+    rewards: "200 Diamonds, 50 Energy ×1, 1-minute Speedup ×15"
+  - code: "ZRRUSG26"
+    status: expired
+    rewards: "200 Diamonds, 10 Resource Chests, 1-minute Speedup ×30"
+  - code: "ZRR0ZWEN"
+    status: expired
+  - code: "ZRR2026"
+    status: expired
+  - code: "ZRR2573Q"
+    status: expired
+  - code: "ZRTSML09"
+    status: expired
+  - code: "ZRR4XTW7"
+    status: expired
+  - code: "ZRR2PDVQ"
+    status: expired

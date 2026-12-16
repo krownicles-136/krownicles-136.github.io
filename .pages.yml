@@ -71,5 +71,22 @@ content:
         type: string
       - name: codes
         label: Codes
-        type: string
+        type: object
         list: true
+        fields:
+          - name: code
+            label: Code
+            type: string
+            required: true
+          - name: status
+            label: Status
+            type: select
+            required: true
+            default: active
+            options:
+              values:
+                - { value: active, label: Active }
+                - { value: expired, label: Expired }
+          - name: rewards
+            label: Rewards (optional)
+            type: string

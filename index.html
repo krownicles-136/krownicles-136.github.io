@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Krownicles</title>
-<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes with one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, and an illustrated Season 1 weeks 2 to 5 strategy guide. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
+<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, and an illustrated Season 1 weeks 2 to 5 strategy guide. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -117,12 +117,19 @@ td.sk{font-weight:600;white-space:nowrap}
 .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * max(4vw,16px));padding-inline:max(4vw,16px);scrollbar-width:none}
 .chip{flex:none}
 }
-.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
-.code{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:0 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer;font:inherit;text-align:start}
-.code span{font:600 19px/1 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.04em}
-.code em{font-style:normal;font-size:14px;font-weight:600;color:#fff;background:var(--red);padding:6px 12px;border-radius:6px;flex:none}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;align-items:start}
+.code{display:flex;flex-direction:column;gap:8px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .code:hover{border-color:#9b5cff}
-.code.done{border-color:#2b7a3b}.code.done em{background:#2b7a3b}
+.crow{display:flex;align-items:center;gap:10px}
+.crow b{flex:1;font:600 18px/1.2 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.04em;overflow-wrap:anywhere}
+.st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;flex:none}
+.st.active{background:#16361f;color:#6ee38d}.st.expired{background:#3d1a12;color:#ff9a6b}
+.cbtn{flex:none;min-height:40px;min-width:64px;padding:0 12px;border:0;border-radius:6px;background:var(--red);color:#fff;font:600 14px Barlow,sans-serif;cursor:pointer}
+.cbtn.done{background:#2b7a3b}
+.code.expired{opacity:.72}.code.expired b{text-decoration:line-through;text-decoration-color:rgba(255,154,107,.6)}
+.code.expired .cbtn{background:#3a3448}
+.rw{margin:0;font-size:14px;color:var(--mute)}
+.gchips{margin-bottom:16px}
 .btn.done{background:#2b7a3b}
 button.btn{border:0;font:600 16px Barlow,sans-serif;cursor:pointer}
 .hint{color:var(--mute);font-size:14px;margin:18px 0 0}
@@ -385,9 +392,11 @@ footer .wrap{flex-direction:column}
 <section data-view="gift-codes">
   <div class="band">
     <div class="wrap">
-      <div class="head"><div><h2>Gift codes</h2><p>Active redeem codes for Z Route: Redemption. Copy one code at a time, then paste it in the game's redeem screen.</p></div></div>
+      <div class="head"><div><h2>Gift codes</h2><p>Redeem codes for Z Route: Redemption. Copy one code at a time, then paste it in the game's redeem screen.</p></div></div>
       <p class="note" id="gc-upd"></p>
+      <div class="chips gchips" id="gc-filter" role="group" aria-label="Filter codes"></div>
       <div class="codes" id="codes"></div>
+      <p class="empty" id="gc-empty">No codes here.</p>
       <p class="hint">A code not working? It may have expired or already been used on your account.</p>
     </div>
   </div>
@@ -505,7 +514,7 @@ const TUTS = [
 let CMS = {tuts:[], news:[], codes:[], codesUpdated:""};
 try { CMS = Object.assign(CMS, JSON.parse(document.getElementById('cms').textContent)); } catch (e) {}
 const CODES_UPDATED = CMS.codesUpdated || "";
-const CODES = (CMS.codes || []).filter(Boolean).map(String);
+const CODES = (CMS.codes || []).filter(Boolean).map(c => typeof c === "string" ? {code:c, status:"active", rewards:""} : {code:String(c.code||""), status:c.status==="expired"?"expired":"active", rewards:String(c.rewards||"")}).filter(c=>c.code).sort((a,b)=>(a.status==="expired")-(b.status==="expired"));
 const NEWS = CMS.news || [];
 for (const c of CMS.tuts || []) {
   let id = String(c.slug || 'post'); while (TUTS.some(x=>x.id===id)) id += '-2';
@@ -806,8 +815,18 @@ $('quick').innerHTML = [
   ['#news','News',`${NEWS.length} posts`,'Events, updates and what\'s new']
 ].map(([h,t,n,d])=>`<a href="${h}"><em>${n}</em><strong>${t}</strong><span>${d}</span></a>`).join('');
 
-$('gc-upd').textContent = `${CODES.length} active codes` + (CODES_UPDATED ? ` · last checked ${CODES_UPDATED}` : '');
-$('codes').innerHTML = CODES.map(c=>`<button class="code" type="button" data-c="${esc(c)}"><span>${esc(c)}</span><em>Copy</em></button>`).join('');
+const nAct = CODES.filter(c=>c.status==="active").length, nExp = CODES.length - nAct;
+$('gc-upd').textContent = `${nAct} active · ${nExp} expired` + (CODES_UPDATED ? ` · last checked ${CODES_UPDATED}` : '');
+$('codes').innerHTML = CODES.map(c=>`<div class="code ${c.status}" data-s="${c.status}"><div class="crow"><b>${esc(c.code)}</b><span class="st ${c.status}">${c.status==="active"?"Active":"Expired"}</span><button class="cbtn" type="button" data-c="${esc(c.code)}" aria-label="Copy ${esc(c.code)}">Copy</button></div>${c.rewards?`<p class="rw">Rewards: ${esc(c.rewards)}</p>`:''}</div>`).join('');
+let gcf = 'all'; try { gcf = localStorage.getItem('gc-filter') || 'all'; } catch (e) {}
+const gcRender = () => {
+  $('gc-filter').innerHTML = [['all','All',CODES.length],['active','Active',nAct],['expired','Expired',nExp]].map(([k,l,n])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${gcf===k}">${l} <b>${n}</b></button>`).join('');
+  let shown = 0;
+  for (const el of $('codes').children) { const ok = gcf==='all' || el.dataset.s===gcf; el.hidden = !ok; if (ok) shown++; }
+  $('gc-empty').style.display = shown ? 'none' : 'block';
+};
+$('gc-filter').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; gcf = b.dataset.f; try { localStorage.setItem('gc-filter', gcf); } catch (e2) {} gcRender(); });
+gcRender();
 const copy = async (txt, el, label) => {
   let ok = false;
   try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
@@ -819,7 +838,7 @@ const copy = async (txt, el, label) => {
   em.textContent = ok ? 'Copied!' : 'Select & copy';
   setTimeout(()=>{ em.textContent = label; el.classList.remove('done'); }, 1800);
 };
-$('codes').addEventListener('click', e => { const b = e.target.closest('.code'); if (b) copy(b.dataset.c, b, 'Copy'); });
+$('codes').addEventListener('click', e => { const b = e.target.closest('.cbtn'); if (b) copy(b.dataset.c, b, 'Copy'); });
 const filt = (inp, list, empty) => {
   const i = $(inp), l = $(list), e = $(empty);
   i.addEventListener('input', () => {
