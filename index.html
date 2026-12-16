@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Krownicles</title>
-<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, and an illustrated Season 1 weeks 2 to 5 strategy guide. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
+<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide and Season 1 top 10 tips. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -508,6 +508,8 @@ const TUTS = [
   {id:"war-leader-skill-choices-fr", lang:"fr", t:"Chef de guerre - Choix des compétences", tag:"Compétences", d:"Quelles compétences du Chef de guerre privilégier du niveau 1 au 50 pour la guerre, et lesquelles ignorer.", body:"skills", set:"warleader", c:"Le Chef de guerre"},
   {id:"season-1-weeks-2-to-5", lang:"en", t:"Season 1 - Weeks 2 to 5", tag:"Season 1", d:"How to prepare your Alliance for the Warzone: Class skills, Radiated Land, hero progression, territory, war days and Clash of Eight Nations.", body:"article"},
   {id:"season-1-weeks-2-to-5-fr", lang:"fr", t:"Saison 1 - Semaines 2 à 5", tag:"Saison 1", d:"Comment préparer votre alliance pour la Warzone : compétences de classe, Radiated Land, progression des héros, territoire, jours de guerre et Clash of Eight Nations.", body:"article"},
+  {id:"season-1-top-10-tips", lang:"en", t:"Season 1 - Top 10 Tips", tag:"Season 1", d:"Ten practical tips for players and Alliance leaders starting Season 1: City planning, Refineries, Classes, Strongholds, Outposts, scouting and more.", body:"article", art:"top10"},
+  {id:"season-1-top-10-tips-fr", lang:"fr", t:"Saison 1 - Top 10 des conseils", tag:"Saison 1", d:"Dix conseils pratiques pour les joueurs et les chefs d'alliance qui débutent la Saison 1 : villes, raffineries, classes, bastions, avant-postes, repérage et plus.", body:"article", art:"top10"},
   {id:"season-1-y-pathogen", lang:"en", t:"Season 1 - Y Pathogen (Infection and Cure Guide)", tag:"Season 1", d:"How infection works in Season 1, why it helps you, and the alliance rules for curing.", body:"guide"},
   {id:"season-1-y-pathogen-fr", lang:"fr", t:"Saison 1 - Pathogène Y (Guide d'infection et de guérison)", tag:"Saison 1", d:"Comment fonctionne l'infection en Saison 1, pourquoi elle vous aide, et les règles de soin de l'alliance.", body:"guide"}
 ];
@@ -784,9 +786,141 @@ const W25 = {
   note:"Les noms des compétences, des héros et des écrans sont en anglais, comme dans la version anglaise du jeu."
  }
 };
+const T10 = {
+ en:{
+  sub:"A practical guide for players and Alliance leaders starting Season 1 for the first time.",
+  toc:"Tips",
+  ch:[
+   {h:"Tip 1 — Plan your home server Cities before the season starts", b:[
+    ['p',"The Season 1 map has basically the same layout as your current server map, with two major differences: your Alliance can only hold 4 Cities in total instead of 6, and Military Strongholds now sit between Cities, creating the connected path you need to move across the map. You must own an adjacent Stronghold before you can declare on a City, so where you start and which direction you move really matters."],
+    ['p',"If you are one of the stronger Alliances on your server, organise City allocations before the season begins. Decide the 4 Cities each Alliance ultimately wants to hold, then start with the highest-level City you want and work backwards through the Strongholds needed to reach it. Higher-level Cities give more Influence, so your final route matters far more than grabbing whatever is closest."],
+    ['p',"One of the biggest mistakes is having every major Alliance start on the same side of the map. Spread Alliances around the server so everyone has a clear route to their allocated Cities without blocking each other or fighting over the same Strongholds."]]},
+   {h:"Tip 2 — Protein Refineries and Virus Lab", b:[
+    ['p',"Season 1 introduces 5 new buildings. Some are fairly self-explanatory when they unlock, like the Emergency Center and the Hero building, and the game introduces them well. The two you really need to understand from the start are the Protein Refineries and the Virus Lab, because they drive your progression through Season 1."],
+    ['h',"Two new resources"],
+    ['tbl',[["Uranium Crystal","Used to build and upgrade your Protein Refineries."],["Immune Protein","Produced by your Protein Refineries, then used to build and upgrade your Virus Lab."]]],
+    ['p',"The system works like this: Uranium Crystal → Protein Refineries → Immune Protein → Virus Lab → Virus Resistance."],
+    ['p',"Virus Resistance becomes more and more important as the season goes on. Higher-level seasonal enemies, Strongholds and Cities require more Resistance, so falling behind can stop you from taking part when your Alliance reaches stronger objectives."],
+    ['h',"How to upgrade"],
+    ['ul',["Your biggest early priority is getting all 5 Protein Refineries producing as much as possible, as quickly as possible.","Upgrade them evenly instead of pushing one much higher than the others: all 5 to Level 10, then all 5 to Level 11, then Level 12, and so on.","Don't hold these upgrades for Construction Day or Mission Readiness. The points are almost nothing compared with having the extra production running earlier.","Keep the Refineries upgrading and use the Immune Protein to keep your Virus Lab and Virus Resistance moving."]]]},
+   {h:"Tip 3 — The Class system", b:[
+    ['p',"Season 1 introduces the Class Hall, where you choose between two Classes: Engineer and War Leader. You earn Class EXP during the season, level up your Class and receive Skill Points to unlock different bonuses."],
+    ['p',"There is no right or wrong Class. Both are useful; they suit different priorities and different stages of the season. You don't need to panic about making the perfect choice on day one."],
+    ['p',"During the season you receive a few Class Reset Certificates and Skill Point Reset items, and both can also be bought in the in-game shops. So you can change your Class or rebuild your Skill Points later if your priorities change. The author of this guide has already changed Class three times this season, so don't treat your first choice as permanent."],
+    ['p',"What matters more is understanding what Engineer and War Leader actually give you, then picking the one that best fits what you are trying to achieve at that point in the season. See our Engineer and War Leader skill guides for the details."]]},
+   {h:"Tip 4 — Know the season schedule", b:[
+    ['p',"Season 1 unlocks gradually, so don't stress about understanding everything on Day 1. The game introduces most features as they become relevant, but Alliance leadership should always look ahead and prepare players for what comes next."],
+    ['p',"The most important thing is knowing when your next Stronghold, Outpost or City objective opens, and making sure players know where to be beforehand. As the season goes on, you will be attacking and defending objectives across several servers, so organisation matters more and more."],
+    ['p',"Use Alliance markers with countdown timers all the time. Put them on upcoming Strongholds, Outposts and Cities and update them whenever the plan changes. It's one of the easiest ways to keep the whole Alliance on the same page without expecting everyone to remember dates and times from old notices."],
+    ['p',"The season is much easier when players only need to know three things:"],
+    ['ul',["What are we doing next?","Where are we going?","When does it start?"]]]},
+   {h:"Tip 5 — Understand home server Strongholds and Cities", b:[
+    ['p',"Strongholds are the new territory between Cities, creating the path your Alliance uses to move across the map. You can't simply attack any City you want: your Alliance needs to own a connected Stronghold next to that City before declaring on it."],
+    ['ul',["At the start, an Alliance can hold 3 Strongholds without owning a City.","You can capture a maximum of 2 new Strongholds per day.","Every City you capture increases how many Strongholds your Alliance can hold, so you can keep building your route towards higher-level Cities.","With your final 4 Cities, you can normally hold 7 Strongholds in total, or 8 if one of those Cities is Level 6."]],
+    ['p',"This is why planning your route (Tip 1) matters. Don't waste Stronghold slots on random territory that leads nowhere useful. Every Stronghold should connect you to your next City, protect an important route or set you up for a later objective."],
+    ['p',"Abandoning a Stronghold or City takes 1 hour. If you are already at your limit and need room for your next capture, start abandoning the old one at least an hour beforehand. Don't wait until the objective opens to realise you have no space."],
+    ['p',"Think of Strongholds as the roads between your Cities. The Cities are the reward; the Strongholds are what get you there."]]},
+   {h:"Tip 6 — Foreign Outposts and territory", b:[
+    ['p',"Foreign Outposts are how your Alliance gets a foothold on another server. You receive 1 new Foreign Outpost each week from Week 3 to Week 6, for a maximum of 4 across the season. Where you place them matters, because they decide which foreign territory and Cities you can realistically work towards."],
+    ['p',"Before placing one, scout the server and choose the spot based on the Cities you eventually want to hold, not just the easiest Stronghold that day. Once placed, the Outpost has a 5-minute protection period while your Alliance starts building it."],
+    ['p',"During those 5 minutes, get players around the Outpost immediately. Surround it so enemies can't teleport into the spaces beside it, and have your strongest available players building and protecting it. Meanwhile, other squads can start on the nearby Stronghold."],
+    ['p',"Protecting the Outpost is the priority. If it is destroyed once, it loses 50% of its health. If it is destroyed again, you are locked out for 24 hours, which can ruin that day's invasion plan."],
+    ['h',"Key rules on foreign servers"],
+    ['tbl',[["Strongholds per capture day","Maximum 2 on Wednesday and Saturday."],["Stronghold limit","3 per foreign server at first. A Level 1–5 City adds 1 slot; a Level 6 City adds 2."],["Capture windows","Server time 04:00–05:00, 12:00–13:00 and 20:00–21:00. Pick your window before the day starts."],["Protection after capture","Stronghold: 36 hours. City: about 7 days."],["Abandon timer","1 hour. Start at least an hour before capturing the replacement."],["Cities at season end","Maximum 4 foreign Cities in total, across all foreign servers."]]],
+    ['p',"Check when protection expires, when the next capture window opens and whether you'll actually be available to defend. Every Outpost and Stronghold route should help you reach one of the Cities you want to finish the season holding."]]},
+   {h:"Tip 7 — Scout every server before you invade", b:[
+    ['p',"Don't wait until your Foreign Outpost is ready to decide where to go. As soon as the other servers become visible, start scouting: which Alliances are strong, where their strongest players are, which Cities they are likely to defend and which parts of the map may be easier to settle on."],
+    ['p',"Don't judge an Alliance only by its total Alliance Power. Look at the strength and depth of its active players, especially its strongest squads, because those are who you will really be fighting around Outposts, Strongholds and Cities."],
+    ['p',"Look beyond the first Stronghold. Work out which higher-level Cities that landing spot eventually connects to, and whether the route is realistic for your Alliance. An easy Outpost is not much use if it leaves you stuck in a part of the map with nothing valuable to hold at the end."],
+    ['p',"Diplomacy matters too. Talk to Alliances on other servers, find out who they are fighting and, where possible, build relationships before you arrive. Two Alliances attacking the same enemy from different directions can make both invasions much easier."],
+    ['p',"Your goal isn't to find the weakest server. It's to find the best long-term matchup and route for your Alliance."]]},
+   {h:"Tip 8 — Alliance Contribution, Loot and Influence", b:[
+    ['p',"Season 1 tracks Alliance Contribution across Clearance, Capture, Kills and Infection, but finishing high on the leaderboard does not automatically give rewards. Alliance Loot from qualifying City captures has to be distributed manually by an R4 or R5."],
+    ['p',"First-capture rewards are fairly small, so don't feel you need to capture every available City just for the reward. Unnecessary Cities can waste Stronghold slots, troops and time that your real route needs."],
+    ['p',"Most importantly, Influence does not accumulate across the season. What matters is the Cities your Alliance is actually holding at the end. Plan around your final 4 Cities instead of trying to collect everything along the way."]]},
+   {h:"Tip 9 — Understand Toxin, Immunity and green bombs", b:[
+    ['p',"Season 1 introduces Toxin and Immunity. Fighting seasonal enemies and some PvP activity can raise your Toxin, while being treated by Alliance members reduces infection and builds Immunity. At higher Toxin levels you get debuffs, so check it before important battles, not once you're already fighting."],
+    ['p',"Alliance members can cure each other, so share your coordinates when you need treatment and help cure others when you can. This is especially important for rally leaders and stronger players before a major Stronghold or City fight. See our Y Pathogen guide for the Alliance cure rules."],
+    ['h',"Green bombs"],
+    ['p',"Later in the season, Toxin can also be used as a weapon. At 100 Toxin you become a “green bomb” and get a short countdown before exploding. With coordination, players can build themselves close to 100, wait for leadership to call a target, then trigger the final stacks and teleport into an enemy group before the timer runs out."],
+    ['p',"It sounds ridiculous the first time you see it, but coordinated green bombs can be extremely effective at disrupting enemy positions and pushing players away from an objective. Practise it before relying on it in an important battle."]]},
+   {h:"Tip 10 — Play for the end of the season", b:[
+    ['p',"Season 1 is a long campaign, and the biggest mistake is treating every battle as if it must be won. Higher-level Cities give more Influence, and your final ranking and rewards are based on the territory your Alliance holds when the season ends."],
+    ['p',"Work backwards from the Cities you realistically want to finish with, and protect the routes that matter. Sometimes abandoning a lower-value City, avoiding a bad fight or saving troops for another day is the better decision."],
+    ['p',"As the final weeks approach, stop thinking about what you can capture and start thinking about what you can capture, defend and still be holding at settlement."],
+    ['key',"The Alliance with the best plan at the end will usually beat the Alliance that simply fought the most along the way."]]}
+  ]
+ },
+ fr:{
+  sub:"Un guide pratique pour les joueurs et les chefs d'alliance qui commencent la Saison 1 pour la première fois.",
+  toc:"Conseils",
+  note:"Les noms des bâtiments, ressources et objets sont en anglais, comme dans la version anglaise du jeu.",
+  ch:[
+   {h:"Conseil 1 — Planifiez les villes de votre serveur avant le début de la saison", b:[
+    ['p',"La carte de la Saison 1 a pratiquement la même disposition que la carte de votre serveur actuel, avec deux grandes différences : votre alliance ne peut tenir que 4 villes au total au lieu de 6, et des bastions militaires (Military Strongholds) se trouvent désormais entre les villes et forment le chemin dont vous avez besoin pour traverser la carte. Vous devez posséder un bastion adjacent avant de pouvoir déclarer la guerre à une ville, donc votre point de départ et votre direction comptent vraiment."],
+    ['p',"Si vous faites partie des alliances les plus fortes de votre serveur, organisez la répartition des villes avant le début de la saison. Décidez des 4 villes que chaque alliance veut tenir au final, puis partez de la ville de plus haut niveau que vous visez et remontez à travers les bastions nécessaires pour l'atteindre. Les villes de plus haut niveau donnent plus d'influence, donc votre itinéraire final compte bien plus que de prendre ce qui est le plus proche."],
+    ['p',"L'une des plus grosses erreurs est de faire partir toutes les grandes alliances du même côté de la carte. Répartissez les alliances sur le serveur pour que chacune ait un chemin clair vers ses villes, sans se bloquer ni se disputer les mêmes bastions."]]},
+   {h:"Conseil 2 — Protein Refineries et Virus Lab", b:[
+    ['p',"La Saison 1 introduit 5 nouveaux bâtiments. Certains s'expliquent d'eux-mêmes quand ils se débloquent, comme l'Emergency Center et le bâtiment des héros, et le jeu les présente bien. Les deux qu'il faut vraiment comprendre dès le début sont les Protein Refineries et le Virus Lab, car ce sont eux qui font avancer votre progression pendant la Saison 1."],
+    ['h',"Deux nouvelles ressources"],
+    ['tbl',[["Uranium Crystal","Sert à construire et améliorer vos Protein Refineries."],["Immune Protein","Produite par vos Protein Refineries, puis utilisée pour construire et améliorer votre Virus Lab."]]],
+    ['p',"Le système fonctionne ainsi : Uranium Crystal → Protein Refineries → Immune Protein → Virus Lab → Virus Resistance (résistance au virus)."],
+    ['p',"La résistance au virus devient de plus en plus importante au fil de la saison. Les ennemis saisonniers, les bastions et les villes de plus haut niveau demandent plus de résistance, donc prendre du retard peut vous empêcher de participer quand votre alliance attaque des objectifs plus difficiles."],
+    ['h',"Comment améliorer"],
+    ['ul',["Votre plus grande priorité au début : faire produire les 5 Protein Refineries au maximum, le plus vite possible.","Améliorez-les de façon égale au lieu d'en monter une beaucoup plus que les autres : les 5 au niveau 10, puis les 5 au niveau 11, puis au niveau 12, et ainsi de suite.","Ne gardez pas ces améliorations pour le Construction Day ou Mission Readiness. Les points obtenus ne valent presque rien comparés à une production supplémentaire lancée plus tôt.","Continuez à améliorer les raffineries et utilisez l'Immune Protein pour faire avancer votre Virus Lab et votre résistance au virus."]]]},
+   {h:"Conseil 3 — Le système de classes", b:[
+    ['p',"La Saison 1 introduit le Class Hall, où vous choisissez entre deux classes : Engineer (Ingénieur) et War Leader (Chef de guerre). Vous gagnez de l'EXP de classe pendant la saison, faites monter votre classe de niveau et recevez des points de compétence pour débloquer différents bonus."],
+    ['p',"Il n'y a pas de bonne ou de mauvaise classe. Les deux sont utiles ; elles correspondent simplement à des priorités et à des moments différents de la saison. Pas besoin de paniquer pour faire le choix parfait dès le premier jour."],
+    ['p',"Pendant la saison, vous recevez quelques Class Reset Certificates et objets de réinitialisation des points de compétence, et les deux s'achètent aussi dans les boutiques du jeu. Vous pouvez donc changer de classe ou redistribuer vos points plus tard si vos priorités changent. L'auteur de ce guide a déjà changé de classe trois fois cette saison, alors ne considérez pas votre premier choix comme définitif."],
+    ['p',"Le plus important est de comprendre ce qu'apportent vraiment l'Ingénieur et le Chef de guerre, puis de choisir celle qui correspond le mieux à votre objectif à ce moment de la saison. Consultez nos guides des compétences de l'Ingénieur et du Chef de guerre pour les détails."]]},
+   {h:"Conseil 4 — Connaissez le calendrier de la saison", b:[
+    ['p',"La Saison 1 se débloque progressivement, donc inutile de stresser pour tout comprendre le premier jour. Le jeu présente la plupart des fonctionnalités au moment où elles deviennent utiles, mais les chefs d'alliance doivent toujours anticiper et préparer les joueurs à la suite."],
+    ['p',"Le plus important est de savoir quand s'ouvre le prochain objectif (bastion, avant-poste ou ville) et de s'assurer que les joueurs savent où être avant. Au fil de la saison, vous attaquerez et défendrez des objectifs sur plusieurs serveurs, donc l'organisation compte de plus en plus."],
+    ['p',"Utilisez en permanence les marqueurs d'alliance avec compte à rebours. Placez-les sur les prochains bastions, avant-postes et villes, et mettez-les à jour dès que le plan change. C'est l'un des moyens les plus simples de garder toute l'alliance sur la même longueur d'onde sans compter sur la mémoire des anciennes annonces."],
+    ['p',"La saison est beaucoup plus simple quand les joueurs n'ont besoin de savoir que trois choses :"],
+    ['ul',["Que fait-on ensuite ?","Où va-t-on ?","Quand est-ce que ça commence ?"]]]},
+   {h:"Conseil 5 — Comprenez les bastions et les villes de votre serveur", b:[
+    ['p',"Les bastions sont le nouveau territoire situé entre les villes ; ils forment le chemin que votre alliance utilise pour traverser la carte. Vous ne pouvez pas attaquer n'importe quelle ville : votre alliance doit posséder un bastion connecté à côté de cette ville avant de lui déclarer la guerre."],
+    ['ul',["Au départ, une alliance peut tenir 3 bastions sans posséder de ville.","Vous pouvez capturer au maximum 2 nouveaux bastions par jour.","Chaque ville capturée augmente le nombre de bastions que votre alliance peut tenir, ce qui permet de continuer votre route vers des villes de plus haut niveau.","Avec vos 4 villes finales, vous pouvez normalement tenir 7 bastions au total, ou 8 si l'une de ces villes est de niveau 6."]],
+    ['p',"C'est pour cela que planifier votre itinéraire (conseil 1) est important. Ne gaspillez pas d'emplacements de bastion sur un territoire qui ne mène nulle part. Chaque bastion doit vous relier à votre prochaine ville, protéger un itinéraire important ou vous placer pour un objectif futur."],
+    ['p',"Abandonner un bastion ou une ville prend 1 heure. Si vous êtes déjà à votre limite et avez besoin de place pour la prochaine capture, commencez à abandonner l'ancien au moins une heure avant. N'attendez pas l'ouverture de l'objectif pour vous rendre compte que vous n'avez plus de place."],
+    ['p',"Voyez les bastions comme les routes entre vos villes. Les villes sont la récompense ; les bastions sont ce qui vous permet d'y arriver."]]},
+   {h:"Conseil 6 — Avant-postes étrangers et territoire", b:[
+    ['p',"Les avant-postes étrangers (Foreign Outposts) permettent à votre alliance de s'implanter sur un autre serveur. Vous recevez 1 nouvel avant-poste étranger chaque semaine de la semaine 3 à la semaine 6, soit 4 au maximum sur la saison. Leur emplacement compte, car il détermine les territoires et les villes étrangères que vous pourrez réellement viser."],
+    ['p',"Avant d'en placer un, repérez le serveur et choisissez l'emplacement en fonction des villes que vous voulez tenir au final, pas seulement du bastion le plus facile du jour. Une fois placé, l'avant-poste a une protection de 5 minutes pendant que votre alliance commence à le construire."],
+    ['p',"Pendant ces 5 minutes, placez immédiatement des joueurs autour de l'avant-poste. Encerclez-le pour que les ennemis ne puissent pas se téléporter juste à côté, et faites construire et protéger l'avant-poste par vos joueurs les plus forts disponibles. En même temps, d'autres escouades peuvent commencer à attaquer le bastion voisin."],
+    ['p',"Protéger l'avant-poste est la priorité. S'il est détruit une première fois, il perd 50 % de ses points de vie. S'il est détruit une seconde fois, vous êtes bloqué pendant 24 heures, ce qui peut ruiner le plan d'invasion de la journée."],
+    ['h',"Règles clés sur les serveurs étrangers"],
+    ['tbl',[["Bastions par jour de capture","2 au maximum le mercredi et le samedi."],["Limite de bastions","3 par serveur étranger au départ. Une ville de niveau 1 à 5 ajoute 1 emplacement ; une ville de niveau 6 en ajoute 2."],["Créneaux de capture","Heure du serveur 04:00–05:00, 12:00–13:00 et 20:00–21:00. Choisissez votre créneau avant le début de la journée."],["Protection après capture","Bastion : 36 heures. Ville : environ 7 jours."],["Délai d'abandon","1 heure. Commencez au moins une heure avant de capturer le remplaçant."],["Villes en fin de saison","4 villes étrangères au maximum, sur l'ensemble des serveurs étrangers."]]],
+    ['p',"Vérifiez quand la protection expire, quand s'ouvre le prochain créneau de capture et si vous serez vraiment disponible pour défendre. Chaque avant-poste et chaque itinéraire de bastions doit vous aider à atteindre l'une des villes que vous voulez tenir en fin de saison."]]},
+   {h:"Conseil 7 — Repérez chaque serveur avant d'envahir", b:[
+    ['p',"N'attendez pas que votre avant-poste étranger soit prêt pour décider où aller. Dès que les autres serveurs deviennent visibles, commencez à les repérer : quelles alliances sont fortes, où sont leurs meilleurs joueurs, quelles villes elles vont probablement défendre et quelles zones de la carte seront plus faciles pour vous installer."],
+    ['p',"Ne jugez pas une alliance uniquement sur sa puissance totale. Regardez la force et le nombre de ses joueurs actifs, surtout ses escouades les plus fortes, car ce sont eux que vous affronterez vraiment autour des avant-postes, des bastions et des villes."],
+    ['p',"Regardez plus loin que le premier bastion. Identifiez les villes de plus haut niveau auxquelles ce point d'arrivée mène, et si cet itinéraire est réaliste pour votre alliance. Un avant-poste facile ne sert pas à grand-chose s'il vous coince dans une zone de la carte sans rien de valable à tenir à la fin."],
+    ['p',"La diplomatie compte aussi. Parlez aux alliances des autres serveurs, découvrez contre qui elles se battent et, si possible, créez des liens avant d'arriver. Deux alliances qui attaquent le même ennemi par deux côtés peuvent rendre les deux invasions bien plus faciles."],
+    ['p',"Votre objectif n'est pas de trouver le serveur le plus faible. C'est de trouver le meilleur affrontement et le meilleur itinéraire à long terme pour votre alliance."]]},
+   {h:"Conseil 8 — Contribution, butin et influence de l'alliance", b:[
+    ['p',"La Saison 1 suit la contribution de l'alliance dans quatre catégories (Clearance, Capture, Kills et Infection), mais finir haut dans le classement ne donne pas automatiquement de récompenses. Le butin d'alliance obtenu grâce aux captures de villes éligibles doit être distribué manuellement par un R4 ou un R5."],
+    ['p',"Les récompenses de première capture sont assez faibles, donc ne vous sentez pas obligé de capturer chaque ville disponible juste pour la récompense. Les villes inutiles peuvent gaspiller des emplacements de bastion, des troupes et du temps dont votre vrai itinéraire a besoin."],
+    ['p',"Surtout, l'influence ne s'accumule pas au fil de la saison. Ce qui compte, ce sont les villes que votre alliance tient réellement à la fin. Organisez-vous autour de vos 4 villes finales au lieu d'essayer de tout prendre en chemin."]]},
+   {h:"Conseil 9 — Comprenez la toxine, l'immunité et les bombes vertes", b:[
+    ['p',"La Saison 1 introduit la toxine (Toxin) et l'immunité (Immunity). Combattre les ennemis saisonniers et certaines activités PvP peuvent augmenter votre toxine, tandis qu'être soigné par les membres de l'alliance réduit l'infection et renforce l'immunité. À un niveau de toxine élevé, vous recevez des malus, donc vérifiez-la avant les batailles importantes, pas une fois le combat commencé."],
+    ['p',"Les membres de l'alliance peuvent se soigner entre eux, alors partagez vos coordonnées quand vous avez besoin d'un soin et aidez les autres quand vous le pouvez. C'est particulièrement important pour les chefs de rassemblement et les joueurs les plus forts avant un grand combat pour un bastion ou une ville. Consultez notre guide Pathogène Y pour les règles de soin de l'alliance."],
+    ['h',"Les bombes vertes"],
+    ['p',"Plus tard dans la saison, la toxine peut aussi servir d'arme. À 100 de toxine, vous devenez une « bombe verte » et un court compte à rebours démarre avant l'explosion. Avec de la coordination, les joueurs peuvent monter près de 100, attendre que les chefs désignent une cible, puis déclencher les dernières charges et se téléporter au milieu d'un groupe ennemi avant la fin du compte à rebours."],
+    ['p',"Ça paraît absurde la première fois, mais des bombes vertes coordonnées peuvent être extrêmement efficaces pour désorganiser les positions ennemies et éloigner des joueurs d'un objectif. Entraînez-vous avant de compter dessus dans une bataille importante."]]},
+   {h:"Conseil 10 — Jouez pour la fin de la saison", b:[
+    ['p',"La Saison 1 est une longue campagne, et la plus grosse erreur est de traiter chaque bataille comme si elle devait absolument être gagnée. Les villes de plus haut niveau donnent plus d'influence, et votre classement final et vos récompenses dépendent du territoire que votre alliance tient à la fin de la saison."],
+    ['p',"Partez des villes que vous voulez réalistement tenir à la fin, et protégez les itinéraires qui comptent. Parfois, abandonner une ville de moindre valeur, éviter un mauvais combat ou garder ses troupes pour un autre jour est la meilleure décision."],
+    ['p',"À l'approche des dernières semaines, arrêtez de penser à ce que vous pouvez capturer, et pensez à ce que vous pouvez capturer, défendre et encore tenir au décompte final."],
+    ['key',"L'alliance qui a le meilleur plan à la fin bat généralement celle qui s'est simplement le plus battue en chemin."]]}
+  ]
+ }
+};
+const ARTS = {w25: W25, top10: T10};
 const hoist = bs => { const out = []; let start = 0; for (const x of bs) { if (x[0]==='img') { out.splice(start, 0, x); start = out.length; } else out.push(x); } return out; };
-const article = lg => {
-  const a = W25[lg];
+const article = (lg, key) => {
+  const a = ARTS[key || 'w25'][lg];
   const blk = ([t,x,y]) => t==='p'?`<p>${esc(x)}</p>`:t==='h'?`<h4>${esc(x)}</h4>`:t==='ul'?`<ul class="ticks">${x.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`
     :t==='key'?`<p class="key">${esc(x)}</p>`
     :t==='img'?`<figure><img src="img/${esc(x)}" alt="${esc(y)}" loading="lazy" width="460" height="1023"><figcaption>${esc(y)}</figcaption></figure>`
@@ -865,7 +999,7 @@ const show = () => {
   if (tut) {
     const l = L[tut.lang];
     $('tut').lang = tut.lang;
-    $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span><h2>${esc(tut.t)}</h2>${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
+    $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span><h2>${esc(tut.t)}</h2>${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang, tut.art):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
     document.title = tut.t + ' · Krownicles';
   } else document.title = 'Krownicles';
   const nav = tut ? L[tut.lang].list : '#'+v;
