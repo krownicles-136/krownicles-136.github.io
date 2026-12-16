@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Krownicles</title>
-<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide Season 1 top 10 tips and War Leader and Engineer guides to earning skill points, and an illustrated Alliance capture path infographic. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
+<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide Season 1 top 10 tips and War Leader and Engineer guides to earning skill points, an illustrated Alliance capture path infographic, and a hero recruit simulator with pull buttons, pity and wish counters and odds tables. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -207,12 +207,47 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 .news article{grid-template-columns:minmax(0,1fr)}.news time{text-align:start}
 footer .wrap{flex-direction:column}
 }
-.tabbar{display:none;position:fixed;inset:auto 0 0 0;z-index:9;grid-template-columns:repeat(5,1fr);background:rgba(12,10,18,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar{display:none;position:fixed;inset:auto 0 0 0;z-index:9;grid-template-columns:repeat(6,1fr);background:rgba(12,10,18,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;text-decoration:none;color:var(--mute);font:600 12px Barlow,sans-serif}
 .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a[aria-current=page]{color:#fff;background:transparent}
 .tabbar a[aria-current=page] svg{stroke:#b98cff;filter:drop-shadow(0 0 6px rgba(155,92,255,.7))}
 @media(prefers-reduced-motion:no-preference){.quick a,.btn{transition:border-color .2s,filter .2s}.btn:hover{filter:brightness(1.1)}}
+.sim{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:16px}
+.sim .chips{display:flex;flex-wrap:wrap;gap:8px}
+.sim label{font-weight:600;margin-bottom:-8px}
+.sim label small{color:var(--mute);font-weight:400;margin-left:6px}
+.sim select{min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 16px Barlow,sans-serif;padding:0 12px;max-width:340px}
+.sim .pulls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sim .pulls .btn{justify-content:center;padding:0 10px;text-align:center;line-height:1.15}
+.sim .pulls .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stats div.hot{border-color:#e8b04a66}
+.stats b{display:block;font:700 26px/1.1 Barlow,sans-serif;color:#fff}
+.stats span{color:var(--mute);font-size:14px}
+.bar{height:8px;border-radius:99px;background:#241c33;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#c39bff);transition:width .25s}
+.bar.w i{background:linear-gradient(90deg,#b07a1f,#e8b04a)}
+.sim .lbl{margin:0 0 6px;color:var(--mute);font-size:15px}.sim .lbl b{color:var(--ink)}
+.rq{display:inline-block;font:700 12px/1 Barlow,sans-serif;padding:4px 7px;border-radius:5px;color:#0b0910;letter-spacing:.03em}
+.rq.UR{background:#e8b04a}.rq.SSR{background:#a26bff;color:#fff}.rq.SR{background:#4c8dff;color:#fff}.rq.R{background:#46a35e;color:#fff}.rq.W{background:#fff}
+.last{display:flex;flex-wrap:wrap;gap:6px;min-height:20px}
+.last span{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:14px}
+.last span.UR{border-color:#e8b04a;box-shadow:0 0 10px #e8b04a55}.last span.g{outline:2px solid #e8b04a}
+.got{width:100%;border-collapse:collapse;font-size:15px}
+.got th,.got td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.got td:last-child,.got th:last-child{text-align:right}
+.got th{color:var(--mute);font-weight:600}
+.shards{display:flex;flex-wrap:wrap;gap:8px}
+.shards span{background:#2b2111;border:1px solid #e8b04a77;border-radius:8px;padding:6px 10px;font-weight:600}
+.odds details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.odds summary{cursor:pointer;font-weight:700}
+.odds summary em{font-style:normal;color:var(--mute);font-weight:400;margin-left:8px}
+.odds .scroll{max-height:340px;overflow:auto;margin-top:10px}
+.simnote{border-left:3px solid #e8b04a;background:#1d1710;padding:12px 14px;border-radius:6px;margin:0 0 18px}
+.rules{padding-left:20px;color:var(--ink)}.rules li{margin:6px 0}
+@media(max-width:600px){.sim .pulls{grid-template-columns:repeat(2,1fr)}.stats b{font-size:21px}.stats span{font-size:13px}.stats div{padding:10px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -245,6 +280,7 @@ footer .wrap{flex-direction:column}
       <a href="#english-tutorials">English tutorials</a>
       <a href="#gift-codes">Gift codes</a>
       <a href="#news">News</a>
+      <a href="#simulator">Simulator</a>
     </nav>
   </div>
 </header>
@@ -419,6 +455,46 @@ footer .wrap{flex-direction:column}
     </div>
   </div>
 </section>
+<section data-view="simulator">
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><div><h2>Hero Recruit Simulator</h2><p>Pull 1, 10 or 100 at a time with the game's published odds, pity counter and wish counter. Nothing here touches your account.</p></div></div>
+      <p class="simnote"><strong>Just for fun.</strong> Pulls here are random and can differ from the game, so don't use them for real decisions.</p>
+      <div class="sim">
+        <div class="chips" id="sim-banners" role="tablist" aria-label="Banner"></div>
+        <label for="sim-wish">Wish hero <small>claimable at 200 pulls</small></label>
+        <select id="sim-wish"></select>
+        <div class="pulls">
+          <button class="btn" type="button" data-n="1">Pull ×1</button>
+          <button class="btn" type="button" data-n="10">Pull ×10</button>
+          <button class="btn" type="button" data-n="100" id="sim-100" disabled>×100 after 100 pulls</button>
+          <button class="btn alt" type="button" id="sim-reset">Reset</button>
+        </div>
+        <div class="stats">
+          <div><b id="st-pulls">0</b><span id="st-pulls-l">pulls · 0 Recruit Cards</span></div>
+          <div class="hot"><b id="st-pity">90</b><span>UR guaranteed in this many pulls</span></div>
+          <div><b id="st-ur">0</b><span id="st-ur-l">UR results · 0 guarantee hits</span></div>
+        </div>
+        <div><p class="lbl">Pity</p><div class="bar"><i id="bar-pity"></i></div></div>
+        <div><p class="lbl">Wish counter <b id="st-wish">0 / 200</b> <span id="st-wish-h"></span></p><div class="bar w"><i id="bar-wish"></i></div></div>
+        <div><p class="lbl" id="last-l">Press a pull button to start.</p><div class="last" id="sim-last"></div></div>
+        <div><h3>What you got so far</h3><div class="shards" id="sim-shards"></div><div id="sim-got"><p class="hint">Nothing yet. Everything you pull adds up here.</p></div></div>
+      </div>
+
+      <h3 style="margin-top:34px">How this banner works</h3>
+      <ul class="rules">
+        <li>Your first UR is guaranteed by pull <b>90</b>. After that, a UR is guaranteed every <b>50</b> pulls. Pulling a UR on your own also resets the counter.</li>
+        <li>Pick a <b>wish hero</b>: after <b>200</b> pulls you can claim that hero, then the wish counter starts again.</li>
+        <li>One pull costs 1 Recruit Card. A 10-pull is just ten single pulls. Each banner gives 1 free pull every 72 hours.</li>
+        <li>The ×100 button unlocks after your first 100 pulls.</li>
+      </ul>
+
+      <h3 style="margin-top:28px">Odds</h3>
+      <div class="odds" id="sim-odds"></div>
+      <p class="hint">Odds and banner rules come from the recruit tables published by <a href="https://zrouteguide.com/simulation/Hero/" rel="noopener">Z Route Guide</a>. The real game rolls on the server, so your real pulls can differ.</p>
+    </div>
+  </div>
+</section>
 <section data-view="tutorial">
   <div class="band">
     <div class="wrap" id="tut"></div>
@@ -432,6 +508,7 @@ footer .wrap{flex-direction:column}
   <a href="#english-tutorials"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M19 19v2H6"/><path d="M9 7h6M9 10h4"/></svg>English</a>
   <a href="#gift-codes"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg>Codes</a>
   <a href="#news"><svg viewBox="0 0 24 24"><path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg>News</a>
+  <a href="#simulator"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/></svg>Sim</a>
 </nav>
 <footer>
   <div class="wrap">
@@ -992,7 +1069,8 @@ $('quick').innerHTML = [
   ['#french-tutorials','French tutorials',`${TUTS.filter(x=>x.lang==='fr').length} guide${TUTS.filter(x=>x.lang==='fr').length>1?'s':''}`,'Guides for the French-speaking community'],
   ['#english-tutorials','English tutorials',`${TUTS.filter(x=>x.lang==='en').length} guide${TUTS.filter(x=>x.lang==='en').length>1?'s':''}`,'Guides for English-speaking players'],
   ['#gift-codes','Gift codes',`${CODES.filter(c=>c.status==="active").length} active codes`,'Redeem codes with one-tap copy'],
-  ['#news','News',`${NEWS.length} posts`,'Events, updates and what\'s new']
+  ['#news','News',`${NEWS.length} posts`,'Events, updates and what\'s new'],
+  ['#simulator','Simulator','Hero recruit','Pull, pity and wish counters, just for fun']
 ].map(([h,t,n,d])=>`<a href="${h}"><em>${n}</em><strong>${t}</strong><span>${d}</span></a>`).join('');
 
 const nAct = CODES.filter(c=>c.status==="active").length, nExp = CODES.length - nAct;
@@ -1036,6 +1114,96 @@ $('tut').addEventListener('click', e => {
   document.querySelectorAll('#tut .chip').forEach(c=>c.setAttribute('aria-pressed', c===b ? 'true' : 'false'));
   document.querySelectorAll('#tut tbody tr').forEach(r=>{ r.hidden = !!p && r.dataset.p !== p; });
 });
+
+// ===== Hero recruit simulator =====
+{
+const SSRH = ["Zara","Lee Yu","Rachel","Logan","Aria","Toxina","Jack","Conan","Taylor","Celeste","Kim Mina"], SRH = ["Jamal","Jackson","Hank"];
+const pool = (ur, ssr10, ssr1, ssrGear, sr10, sr1, heroExp) => [
+  ...ur,
+  ...SSRH.map(h=>["SSR",h+" Shard ×10",ssr10,h,10]), ...SSRH.map(h=>["SSR",h+" Shard",ssr1,h,1]), ["SSR","SSR Gear Chest",ssrGear],
+  ...SRH.map(h=>["SR",h+" Shard ×10",sr10,h,10]), ...SRH.map(h=>["SR",h+" Shard",sr1,h,1]),
+  ["SR","Skill EXP Book ×50",20],["SR","Skill EXP Book ×250",5],["SR","SR Gear Chest",8],["SR","Hero EXP ×10,000",heroExp],["SR","Hero EXP ×50,000",2.5],
+  ["R","Refined Stone ×30",20],["R","Refined Stone ×150",5]
+];
+const urs = (list, w10, w1) => [...list.map(h=>["UR",h+" Shard ×10",w10,h,10]), ...list.map(h=>["UR",h+" Shard",w1,h,1])];
+const FIVE = ["Bekka","Leah","Victor","Yana","Monroe","Arnold","Carter"];
+const BANNERS = [
+  {name:"Standard", heroes:["Arnold"], main:pool(urs(["Arnold"],0.9,1.8),0.3735,0.717,1.3,0.7333,1.4,17.1), guar:[["UR","Arnold Shard ×10",1,"Arnold",10]]},
+  {name:"Carter", heroes:["Carter","Arnold"], main:pool(urs(["Arnold","Carter"],0.5,1),0.3636,0.7273,1,0.6667,1.3333,17.5), guar:["Arnold","Carter"].map(h=>["UR",h+" Shard ×10",1,h,10])},
+  {name:"Bekka · Leah · Victor · Yana · Monroe", heroes:FIVE, main:pool(urs(FIVE,0.1428,0.2857),0.3636,0.7273,1,0.6667,1.3333,17.5), guar:FIVE.map(h=>["UR",h+" Shard ×10",1,h,10])}
+];
+const ORDER = {W:0,UR:1,SSR:2,SR:3,R:4};
+const roll = p => { const tot = p.reduce((s,o)=>s+o[2],0); let r = Math.random()*tot; for (const o of p) { r -= o[2]; if (r < 0) return o; } return p[p.length-1]; };
+let bi = 0, S;
+const fresh = () => ({pulls:0, c:0, ur:0, hits:0, wish:0, got:new Map(), shards:new Map(), last:[]});
+const fmt = n => n.toLocaleString('en-US');
+const pct = n => (Math.round(n*1000)/1000)+'%';
+const pull1 = b => {
+  S.pulls++;
+  let o, g = false;
+  if (S.pulls <= 90) { if (S.pulls === 90) { o = roll(b.guar); g = true; } else o = roll(b.main); }
+  else if (S.c >= 49) { o = roll(b.guar); g = true; }
+  else o = roll(b.main);
+  if (S.pulls >= 90) S.c = (g || o[0]==="UR") ? 0 : S.c + 1;
+  if (g) S.hits++;
+  if (o[0]==="UR") S.ur++;
+  const k = o[1]; S.got.set(k, {q:o[0], n:(S.got.get(k)?.n||0)+1});
+  if (o[0]==="UR" && o[3]) S.shards.set(o[3], (S.shards.get(o[3])||0) + o[4]);
+  S.last.push({q:o[0], t:o[1], g});
+  S.wish++;
+  const w = $('sim-wish').value;
+  if (S.wish >= 200) { S.wish = 0; if (w) { const k2 = "Wish claimed: "+w; S.got.set(k2, {q:"W", n:(S.got.get(k2)?.n||0)+1}); S.last.push({q:"W", t:"Wish: "+w, g:true}); } }
+};
+const render = () => {
+  const b = BANNERS[bi];
+  $('st-pulls').textContent = fmt(S.pulls);
+  $('st-pulls-l').textContent = `pulls · ${fmt(S.pulls)} Recruit Card${S.pulls===1?'':'s'}`;
+  const left = S.pulls < 90 ? 90 - S.pulls : 50 - S.c;
+  const span = S.pulls < 90 ? 90 : 50;
+  $('st-pity').textContent = left;
+  $('bar-pity').style.width = ((span-left)/span*100)+'%';
+  $('st-ur').textContent = fmt(S.ur);
+  $('st-ur-l').textContent = `UR result${S.ur===1?'':'s'} · ${S.hits} guarantee hit${S.hits===1?'':'s'}`;
+  const w = $('sim-wish').value;
+  $('st-wish').textContent = `${S.wish} / 200`;
+  $('st-wish-h').textContent = w ? `for ${w}` : '(no wish hero picked)';
+  $('bar-wish').style.width = (S.wish/200*100)+'%';
+  $('sim-100').disabled = S.pulls < 100;
+  $('sim-100').textContent = S.pulls < 100 ? '×100 after 100 pulls' : 'Pull ×100';
+  const last = S.last.slice();
+  $('last-l').textContent = S.pulls ? `Last pull (${last.filter(x=>x.q!=="W").length})` : 'Press a pull button to start.';
+  $('sim-last').innerHTML = last.sort((a,b)=>ORDER[a.q]-ORDER[b.q]).map(x=>`<span class="${x.q}${x.g?' g':''}"><i class="rq ${x.q}">${x.q==="W"?"WISH":x.q}</i>${esc(x.t)}</span>`).join('');
+  $('sim-shards').innerHTML = [...S.shards].map(([h,n])=>`<span>${esc(h)}: ${fmt(n)} UR shards</span>`).join('');
+  const rows = [...S.got].sort((a,b)=>ORDER[a[1].q]-ORDER[b[1].q] || b[1].n-a[1].n);
+  $('sim-got').innerHTML = rows.length ? `<table class="got"><thead><tr><th>Quality</th><th>Item</th><th>Count</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><td><i class="rq ${v.q}">${v.q==="W"?"WISH":v.q}</i></td><td>${esc(k)}</td><td>${fmt(v.n)}</td></tr>`).join('')}</tbody></table>` : '<p class="hint">Nothing yet. Everything you pull adds up here.</p>';
+};
+const setBanner = i => {
+  bi = i; S = fresh();
+  const b = BANNERS[bi];
+  $('sim-banners').innerHTML = BANNERS.map((x,j)=>`<button class="chip" type="button" role="tab" data-b="${j}" aria-selected="${j===bi}" aria-pressed="${j===bi}">${esc(x.name)}</button>`).join('');
+  $('sim-wish').innerHTML = `<option value="">No wish hero</option>` + b.heroes.map(h=>`<option${h===b.heroes[0]?' selected':''}>${esc(h)}</option>`).join('');
+  render();
+};
+$('sim-banners').addEventListener('click', e => { const c = e.target.closest('[data-b]'); if (c) setBanner(+c.dataset.b); });
+document.querySelector('.sim .pulls').addEventListener('click', e => {
+  const c = e.target.closest('[data-n]'); if (!c || c.disabled) return;
+  S.last = []; const b = BANNERS[bi];
+  for (let k = 0; k < +c.dataset.n; k++) pull1(b);
+  render();
+});
+$('sim-reset').addEventListener('click', () => setBanner(bi));
+$('sim-wish').addEventListener('change', render);
+$('sim-odds').innerHTML = BANNERS.map((b,j)=>{
+  const tot = b.main.reduce((s,o)=>s+o[2],0);
+  const byQ = ["UR","SSR","SR","R"].map(q=>{ const l = b.main.filter(o=>o[0]===q); return [q, l.reduce((s,o)=>s+o[2],0)/tot*100, l.length]; });
+  const gt = b.guar.reduce((s,o)=>s+o[2],0);
+  return `<details${j===0?' open':''}><summary>${esc(b.name)}<em>${b.main.length} outcomes</em></summary>
+  <table class="got"><thead><tr><th>Quality</th><th>Outcomes</th><th>Chance</th></tr></thead><tbody>${byQ.map(([q,p,n])=>`<tr><td><i class="rq ${q}">${q}</i></td><td>${n}</td><td>${pct(p)}</td></tr>`).join('')}</tbody></table>
+  <p class="lbl" style="margin-top:14px"><b>Guarantee pull</b></p><table class="got"><tbody>${b.guar.map(o=>`<tr><td><i class="rq UR">UR</i></td><td>${esc(o[1])}</td><td>${pct(o[2]/gt*100)}</td></tr>`).join('')}</tbody></table>
+  <p class="lbl" style="margin-top:14px"><b>Every outcome</b></p><div class="scroll"><table class="got"><tbody>${b.main.map(o=>`<tr><td><i class="rq ${o[0]}">${o[0]}</i></td><td>${esc(o[1])}</td><td>${pct(o[2]/tot*100)}</td></tr>`).join('')}</tbody></table></div></details>`;
+}).join('');
+setBanner(0);
+}
 
 const views = [...document.querySelectorAll('section[data-view]')];
 const show = () => {
