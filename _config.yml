@@ -5,6 +5,8 @@ collections:
     output: false
   news:
     output: false
+  updates:
+    output: false
 exclude:
   - README.md
 timezone: America/Sao_Paulo

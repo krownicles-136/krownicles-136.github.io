@@ -61,6 +61,28 @@ content:
       - name: body
         label: Text
         type: text
+  - name: updates
+    label: Game updates
+    type: collection
+    path: _updates
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title (e.g. Update 2026-12-16)
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm"
+      - name: body
+        label: Patch notes
+        type: rich-text
   - name: giftcodes
     label: Gift codes
     type: file
