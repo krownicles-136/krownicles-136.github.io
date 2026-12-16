@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Krownicles</title>
-<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide Season 1 top 10 tips and War Leader and Engineer guides to earning skill points, an illustrated Alliance capture path infographic, and a hero recruit simulator with recruit buttons, pity and wish counters and odds tables. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
+<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has tabs for French tutorials, English tutorials, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide Season 1 top 10 tips and War Leader and Engineer guides to earning skill points, an illustrated Alliance capture path infographic, and a hero recruit simulator with recruit buttons, a pity counter and odds tables. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -458,11 +458,9 @@ footer .wrap{flex-direction:column}
 <section data-view="simulator">
   <div class="band">
     <div class="wrap">
-      <div class="head"><div><h2>Hero Recruit Simulator</h2><p>Recruit 1, 10 or 100 at a time with the game's published odds, pity counter and wish counter. Nothing here touches your account.</p></div></div>
+      <div class="head"><div><h2>Hero Recruit Simulator</h2><p>Recruit 1, 10 or 100 at a time with the game's published odds and pity counter. Nothing here touches your account.</p></div></div>
       <p class="simnote"><strong>Just for fun.</strong> Recruits here are random and can differ from the game, so don't use them for real decisions.</p>
       <div class="sim">
-        <label for="sim-wish">Wish hero <small>claimable at 200 recruits</small></label>
-        <select id="sim-wish"></select>
         <div class="pulls">
           <button class="btn" type="button" data-n="1">Recruit ×1</button>
           <button class="btn" type="button" data-n="10">Recruit ×10</button>
@@ -475,18 +473,10 @@ footer .wrap{flex-direction:column}
           <div><b id="st-ur">0</b><span id="st-ur-l">UR results · 0 guarantee hits</span></div>
         </div>
         <div><p class="lbl">Pity</p><div class="bar"><i id="bar-pity"></i></div></div>
-        <div><p class="lbl">Wish counter <b id="st-wish">0 / 200</b> <span id="st-wish-h"></span></p><div class="bar w"><i id="bar-wish"></i></div></div>
         <div><p class="lbl" id="last-l">Press a recruit button to start.</p><div class="last" id="sim-last"></div></div>
         <div><h3>What you got so far</h3><div class="shards" id="sim-shards"></div><div id="sim-got"><p class="hint">Nothing yet. Everything you recruit adds up here.</p></div></div>
       </div>
 
-      <h3 style="margin-top:34px">How this banner works</h3>
-      <ul class="rules">
-        <li>Your first UR is guaranteed by recruit <b>90</b>. After that, a UR is guaranteed every <b>50</b> recruits. Getting a UR on your own also resets the counter.</li>
-        <li>Pick a <b>wish hero</b>: after <b>200</b> recruits you can claim that hero, then the wish counter starts again.</li>
-        <li>One recruit costs 1 Recruit Card. A ×10 recruit is just ten single recruits. You get 1 free recruit every 72 hours.</li>
-        <li>The ×100 button unlocks after your first 100 recruits.</li>
-      </ul>
 
       <h3 style="margin-top:28px">Odds</h3>
       <div class="odds" id="sim-odds"></div>
@@ -1069,7 +1059,7 @@ $('quick').innerHTML = [
   ['#english-tutorials','English tutorials',`${TUTS.filter(x=>x.lang==='en').length} guide${TUTS.filter(x=>x.lang==='en').length>1?'s':''}`,'Guides for English-speaking players'],
   ['#gift-codes','Gift codes',`${CODES.filter(c=>c.status==="active").length} active codes`,'Redeem codes with one-tap copy'],
   ['#news','News',`${NEWS.length} posts`,'Events, updates and what\'s new'],
-  ['#simulator','Simulator','Hero recruit','Recruit with pity and wish counters, just for fun']
+  ['#simulator','Simulator','Hero recruit','Recruit heroes with a pity counter, just for fun']
 ].map(([h,t,n,d])=>`<a href="${h}"><em>${n}</em><strong>${t}</strong><span>${d}</span></a>`).join('');
 
 const nAct = CODES.filter(c=>c.status==="active").length, nExp = CODES.length - nAct;
@@ -1132,7 +1122,7 @@ const BANNERS = [
 const ORDER = {W:0,UR:1,SSR:2,SR:3,R:4};
 const roll = p => { const tot = p.reduce((s,o)=>s+o[2],0); let r = Math.random()*tot; for (const o of p) { r -= o[2]; if (r < 0) return o; } return p[p.length-1]; };
 let bi = 0, S;
-const fresh = () => ({pulls:0, c:0, ur:0, hits:0, wish:0, got:new Map(), shards:new Map(), last:[]});
+const fresh = () => ({pulls:0, c:0, ur:0, hits:0, got:new Map(), shards:new Map(), last:[]});
 const fmt = n => n.toLocaleString('en-US');
 const pct = n => (Math.round(n*1000)/1000)+'%';
 const pull1 = b => {
@@ -1147,9 +1137,6 @@ const pull1 = b => {
   const k = o[1]; S.got.set(k, {q:o[0], n:(S.got.get(k)?.n||0)+1});
   if (o[0]==="UR" && o[3]) S.shards.set(o[3], (S.shards.get(o[3])||0) + o[4]);
   S.last.push({q:o[0], t:o[1], g});
-  S.wish++;
-  const w = $('sim-wish').value;
-  if (S.wish >= 200) { S.wish = 0; if (w) { const k2 = "Wish claimed: "+w; S.got.set(k2, {q:"W", n:(S.got.get(k2)?.n||0)+1}); S.last.push({q:"W", t:"Wish: "+w, g:true}); } }
 };
 const render = () => {
   const b = BANNERS[bi];
@@ -1161,10 +1148,6 @@ const render = () => {
   $('bar-pity').style.width = ((span-left)/span*100)+'%';
   $('st-ur').textContent = fmt(S.ur);
   $('st-ur-l').textContent = `UR result${S.ur===1?'':'s'} · ${S.hits} guarantee hit${S.hits===1?'':'s'}`;
-  const w = $('sim-wish').value;
-  $('st-wish').textContent = `${S.wish} / 200`;
-  $('st-wish-h').textContent = w ? `for ${w}` : '(no wish hero picked)';
-  $('bar-wish').style.width = (S.wish/200*100)+'%';
   $('sim-100').disabled = S.pulls < 100;
   $('sim-100').textContent = S.pulls < 100 ? '×100 after 100 recruits' : 'Recruit ×100';
   const last = S.last.slice();
@@ -1177,7 +1160,6 @@ const render = () => {
 const setBanner = i => {
   bi = i; S = fresh();
   const b = BANNERS[bi];
-  $('sim-wish').innerHTML = `<option value="">No wish hero</option>` + b.heroes.map(h=>`<option${h===b.heroes[0]?' selected':''}>${esc(h)}</option>`).join('');
   render();
 };
 document.querySelector('.sim .pulls').addEventListener('click', e => {
@@ -1187,7 +1169,6 @@ document.querySelector('.sim .pulls').addEventListener('click', e => {
   render();
 });
 $('sim-reset').addEventListener('click', () => setBanner(bi));
-$('sim-wish').addEventListener('change', render);
 $('sim-odds').innerHTML = BANNERS.map((b,j)=>{
   const tot = b.main.reduce((s,o)=>s+o[2],0);
   const byQ = ["UR","SSR","SR","R"].map(q=>{ const l = b.main.filter(o=>o[0]===q); return [q, l.reduce((s,o)=>s+o[2],0)/tot*100, l.length]; });
