@@ -1,4 +1,5 @@
 # Times are in server time. server_utc_offset is the server's offset from UTC in hours (0 = UTC).
+# note_fr is the optional French text shown when the site is in French.
 # Reset is 23:00 Brasilia = 02:00 UTC.
 server_utc_offset: 0
 events:
@@ -7,9 +8,11 @@ events:
     time: "02:00"
     duration_hours: 0
     note: New daily tasks, Season Quests and a new Radar exploration quest.
+    note_fr: Nouvelles tâches quotidiennes, quêtes de Saison et une nouvelle quête d'exploration Radar.
   - name: Raid Battle
     repeat: weekly
     days: [Sat]
     time: "02:00"
     duration_hours: 24
     note: Runs all Saturday, from the Saturday reset until the next reset.
+    note_fr: Dure tout le samedi, du reset du samedi jusqu'au reset suivant.

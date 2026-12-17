@@ -33,7 +33,7 @@ img,svg{max-width:100%}
 header{position:sticky;top:0;z-index:5;background:rgba(9,8,12,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px/1 Cinzel,Georgia,serif}
-.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #7c3aed;box-shadow:0 0 12px rgba(124,58,237,.6)}
+.logo img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #7c3aed;box-shadow:0 0 12px rgba(124,58,237,.6)}
 nav{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}
 nav a{flex:none;text-decoration:none;padding:10px 14px;min-height:44px;display:flex;align-items:center;border-radius:6px;color:var(--mute);font-weight:600}
 nav a:hover{color:var(--ink);background:var(--panel)}
@@ -271,7 +271,7 @@ footer .wrap{flex-direction:column}
 .code[hidden]{display:none}
 .madeby{font-size:12px;color:var(--mute);opacity:.65;white-space:nowrap;letter-spacing:.02em}
 @media(max-width:600px){.madeby{margin-inline-start:auto;font-size:11px}}
-@media(min-width:601px) and (max-width:1250px){header .wrap{position:relative}.madeby{position:absolute;right:max(4vw,16px);bottom:2px;font-size:11px}}
+@media(min-width:601px){header .wrap{position:relative}.madeby{position:absolute;right:max(4vw,16px);bottom:2px;font-size:11px}}
 @media(min-width:901px) and (max-width:1250px){nav a{padding:10px 8px;font-size:15px}#sbtn kbd{display:none}header .wrap{gap:10px}}
 @media(min-width:601px) and (max-width:900px){.madeby{top:22px;bottom:auto}}
 .ups{display:grid;gap:18px}
@@ -327,6 +327,11 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
 .ev .when{font-size:14px;color:var(--mute)}
 .ev p{margin:0;font-size:14.5px;color:var(--mute)}
 .ev .livetag{font:700 11px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#16361f;color:#6ee38d;padding:4px 8px;border-radius:99px}
+.hact{display:flex;align-items:center;gap:8px;flex:none}
+@media(min-width:601px) and (max-width:900px){header .wrap{flex-wrap:wrap;row-gap:0;padding-top:6px}header #nav{order:3;width:100%;display:flex;justify-content:center;padding-bottom:6px}header .madeby{position:static;margin-left:auto;top:auto;bottom:auto}}
+#lsw{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none;background:var(--panel)}
+#lsw button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;min-height:38px;padding:0 9px;border:0;background:none;color:var(--mute);cursor:pointer}
+#lsw button[aria-pressed="true"]{background:var(--accent,#7b4dff);color:#fff}
 #sbtn{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer;font:inherit}
 #sbtn:hover{color:var(--ink);border-color:#7c3aed}
 #sbtn svg,.sin svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
@@ -334,6 +339,8 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
 @media(max-width:900px){#sbtn kbd{display:none}#sbtn{padding:0 10px}}
 @media(max-width:600px){header .wrap{flex-wrap:nowrap;gap:10px}#sbtn{min-height:40px;min-width:40px;padding:0;justify-content:center;flex:none}.madeby{white-space:normal;text-align:right;line-height:1.25;font-size:10.5px;max-width:84px}}
 @media(max-width:390px){.logo{font-size:20px;gap:8px}.logo img{width:38px;height:38px}}
+@media(max-width:440px){.logo{font-size:19px;gap:7px}.logo img{width:34px;height:34px}#lsw button{padding:0 7px;min-height:36px}#sbtn{padding:0 9px}.madeby{font-size:10px}}
+.quick.latest strong{font-size:19px;line-height:1.2}.quick.latest strong .st{margin-left:8px;vertical-align:middle}
 @media(min-width:601px) and (max-width:1250px){#sbtn{margin-inline-start:0}}
 #srch{position:fixed;inset:0;z-index:40;background:rgba(5,4,8,.82);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:min(12vh,90px) 12px 12px}
 #srch[hidden]{display:none}
@@ -438,7 +445,8 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
       <a href="#about">About</a>
     </nav>
     <span class="madeby">Made by: NamelessK1ng</span>
-    <button type="button" id="sbtn" aria-label="Search the site" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><kbd>/</kbd></button>
+    <div class="hact"><div id="lsw" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div>
+    <button type="button" id="sbtn" aria-label="Search the site" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><kbd>/</kbd></button></div>
   </div>
 </header>
 
@@ -559,6 +567,8 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
     <div class="wrap">
       <div class="head"><div><h2 id="ev-h">Upcoming</h2><p id="ev-tz">Times shown in your local time.</p></div></div>
       <div class="evs" id="evs"></div>
+      <div class="head" style="margin-top:34px"><div><h2>Latest tutorials</h2><p>The newest guides on the site.</p></div><a class="btn alt" href="#tutorials">See all tutorials</a></div>
+      <div class="quick latest" id="latest"></div>
       <div class="head" style="margin-top:34px"><div><h2>Start here</h2><p>Pick the section you need.</p></div></div>
       <div class="quick" id="quick"></div>
     </div>
@@ -825,6 +835,20 @@ for (const c of CMS.tuts || []) {
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
+// ===== language (EN / FR) for the whole site =====
+const LANG = (() => { let v = null; try { v = localStorage.getItem('site-lang'); if (!v) { const t = localStorage.getItem('tut-lang'); v = t === 'fr' || /^fr/i.test(navigator.language || '') ? 'fr' : 'en'; } } catch (e) {} return v === 'fr' ? 'fr' : 'en'; })();
+const FRD = {"Home": "Accueil", "Tutorials": "Tutoriels", "Gift codes": "Codes cadeaux", "Codes": "Codes", "News": "Actualités", "Updates": "Mises à jour", "Simulator": "Simulateur", "Sim": "Sim", "About": "À propos", "Made by: NamelessK1ng": "Créé par : NamelessK1ng", "Tips and guides for Z Route: Redemption. Tutorials in French and English, for the players of the Krow Alliance.": "Astuces et guides pour Z Route: Redemption. Tutoriels en français et en anglais, pour les joueurs de l'Alliance Krow.", "Start here": "Par où commencer", "Pick the section you need.": "Choisissez la section qu'il vous faut.", "Latest news": "Dernières actualités", "See all news": "Toutes les actualités", "Latest tutorials": "Derniers tutoriels", "The newest guides on the site.": "Les guides les plus récents du site.", "See all tutorials": "Tous les tutoriels", "Choose your language.": "Choisissez votre langue.", "Guides for English-speaking players": "Guides pour les joueurs anglophones", "← Choose language": "← Choisir la langue", "French tutorials": "Tutoriels en français", "Step-by-step guides for French-speaking players.": "Des guides pas à pas pour les joueurs francophones.", "English tutorials": "Tutoriels en anglais", "Step-by-step guides to get started and grow stronger.": "Des guides pas à pas (en anglais) pour bien démarrer et progresser.", "Expand all": "Tout ouvrir", "Collapse all": "Tout fermer", "No tutorial found.": "Aucun tutoriel trouvé.", "Search French tutorials…": "Rechercher dans les tutoriels en français…", "Search English tutorials…": "Rechercher dans les tutoriels en anglais…", "Redeem codes for Z Route: Redemption. Copy one code at a time, then paste it in the game's redeem screen.": "Codes à échanger dans Z Route: Redemption. Copiez un code à la fois, puis collez-le dans l'écran d'échange du jeu.", "No codes here.": "Aucun code ici.", "A code not working? It may have expired or already been used on your account.": "Un code ne marche pas ? Il a peut-être expiré ou a déjà été utilisé sur votre compte.", "Filter codes": "Filtrer les codes", "Patch notes for each game version, newest first.": "Les notes de mise à jour de chaque version du jeu, des plus récentes aux plus anciennes (en anglais).", "Updates, events and what's new in the game.": "Mises à jour, événements et nouveautés du jeu (en anglais).", "Pick a recruit simulator to play with. Nothing here touches your account.": "Choisissez un simulateur de recrutement. Rien ici ne touche à votre compte.", "Recruit Card": "Recruit Card", "Hero Recruit Simulator": "Simulateur de recrutement de héros", "Recruit with the 7 UR heroes. First UR guaranteed by recruit 90, then every 50.": "Recrutez avec les 7 héros UR. Premier UR garanti au 90e recrutement, puis tous les 50.", "S1: Legend Returns Simulator": "Simulateur S1 : Legend Returns", "Season 1 hero return with Silas and Dirk. UR guaranteed every 50 recruits.": "Retour de héros de la Saison 1 avec Silas et Dirk. UR garanti tous les 50 recrutements.", "About the alliance": "À propos de l'alliance", "We build more than power: a strong, lasting crew where every member matters. We grow together, stand by each other and leave no one behind.": "Nous construisons plus que de la puissance : une équipe solide et durable où chaque membre compte. Nous progressons ensemble, nous nous soutenons et nous ne laissons personne derrière.", "Members": "Membres", "Server": "Serveur", "Server ranking": "Classement du serveur", "Alliance power": "Puissance de l'alliance", "Language": "Langue", "English": "Anglais", "Leadership": "Direction", "Leader": "Chef", "R4 officers": "Officiers R4", "Alliance members": "Membres de l'alliance", "The Requiem banner: a white zombie hand rising from the ground on a gold flag": "La bannière Requiem : une main de zombie blanche sortant du sol sur un drapeau doré", "Back to top": "Retour en haut", "Search the site": "Rechercher sur le site", "Search": "Recherche", "Close search": "Fermer la recherche", "Search tutorials, codes, news, updates...": "Rechercher tutoriels, codes, actualités, mises à jour...", "Image viewer": "Visionneuse d'images", "Tap the image to zoom": "Touchez l'image pour zoomer", "Close": "Fermer", "Sections": "Sections", "Krownicles is an unofficial fan site, not affiliated with Z Route: Redemption or its developers.": "Krownicles est un site de fans non officiel, sans lien avec Z Route: Redemption ni ses développeurs.", "Z Route: Redemption is a trademark of its respective owners.": "Z Route: Redemption est une marque de ses propriétaires respectifs.", "Krow Alliance crow logo": "Logo corbeau de l'Alliance Krow", "guides": "guides", "In English and French": "En anglais et en français", "active codes": "codes actifs", "Redeem codes with one-tap copy": "Codes à copier en un geste", "posts": "articles", "Events, updates and what's new": "Événements, mises à jour et nouveautés", "patch notes": "notes de mise à jour", "patch note": "note de mise à jour", "Game version updates and fixes": "Mises à jour et correctifs du jeu", "About us": "À propos", "Who we are and our leadership": "Qui nous sommes et notre direction", "2 simulators": "2 simulateurs", "Hero recruit and S1: Legend Returns, just for fun": "Recrutement de héros et S1 : Legend Returns, juste pour le fun", "active": "actifs", "expired": "expirés", "last checked": "vérifié le", "All": "Tous", "Active codes": "Actifs", "Expired codes": "Expirés", "Active": "Actif", "Expired": "Expiré", "New": "Nouveau", "Copy": "Copier", "Copied!": "Copié !", "Select & copy": "Sélectionnez et copiez", "No updates yet.": "Pas encore de mises à jour.", "No news yet.": "Pas encore d'actualités.", "← All simulators": "← Tous les simulateurs", "Recruit 1, 10 or 100 at a time with the game's published odds and pity counter. Nothing here touches your account.": "Recrutez par 1, 10 ou 100 avec les probabilités publiées du jeu et le compteur de garantie. Rien ici ne touche à votre compte.", "Just for fun.": "Juste pour le fun.", "Recruits here are random and can differ from the game, so don't use them for real decisions.": "Les recrutements ici sont aléatoires et peuvent différer du jeu : ne vous en servez pas pour de vraies décisions.", "Recruit ×1": "Recruter ×1", "Recruit ×10": "Recruter ×10", "Recruit ×100": "Recruter ×100", "×100 after 100 recruits": "×100 après 100 recrutements", "Reset": "Réinitialiser", "UR guaranteed in this many recruits": "Recrutements restants avant l'UR garanti", "Pity": "Garantie", "What you got so far": "Vos gains jusqu'ici", "Odds": "Probabilités", "outcomes": "résultats", "Quality": "Qualité", "Outcomes": "Résultats", "Chance": "Chance", "Guaranteed recruit": "Recrutement garanti", "Every outcome": "Tous les résultats", "Item": "Objet", "Count": "Nombre", "Odds and recruit rules come from the recruit tables published by": "Les probabilités et les règles viennent des tables de recrutement publiées par", "The real game rolls on the server, so your real recruits can differ.": "Le vrai jeu tire au sort sur le serveur, vos vrais recrutements peuvent donc différer.", "recruit": "recrutement", "recruits": "recrutements", "UR result": "résultat UR", "UR results": "résultats UR", "guarantee hit": "garantie atteinte", "guarantee hits": "garanties atteintes", "Last recruit": "Dernier recrutement", "Press a recruit button to start.": "Appuyez sur un bouton de recrutement pour commencer.", "UR shards": "fragments UR", "Nothing yet. Everything you recruit adds up here.": "Rien pour l'instant. Tout ce que vous recrutez s'additionne ici.", "Pages": "Pages", "Active code, tap to copy it on the Gift codes page": "Code actif, touchez pour le copier sur la page Codes cadeaux", "Expired code": "Code expiré", "Recruit Card: 7 UR heroes, first UR by recruit 90, then every 50.": "Recruit Card : 7 héros UR, premier UR au 90e recrutement, puis tous les 50.", "Hero Return Recruitment Ticket with Silas, Dirk and Aria.": "Hero Return Recruitment Ticket avec Silas, Dirk et Aria.", "About [KROW] Requiem": "À propos de [KROW] Requiem", "Alliance stats, server 136, leadership and R4 officers.": "Statistiques de l'alliance, serveur 136, direction et officiers R4.", "All active and expired codes.": "Tous les codes actifs et expirés.", "Game updates": "Mises à jour du jeu", "Patch notes and version updates.": "Notes de mise à jour et nouvelles versions.", "Type to search tutorials (English and French), gift codes, news and game updates.": "Tapez pour chercher dans les tutoriels (anglais et français), les codes cadeaux, les actualités et les mises à jour.", "No results for": "Aucun résultat pour", "Upcoming": "À venir", "Times shown in your local time.": "Heures affichées dans votre fuseau horaire.", "Live now": "En cours", "ends in": "se termine dans", "Until": "Jusqu'à", "No upcoming events.": "Aucun événement à venir.", "Share": "Partager", "Link copied!": "Lien copié !"};
+const T = s => LANG === 'fr' && FRD[s] != null ? FRD[s] : s;
+document.documentElement.lang = LANG;
+if (LANG === 'fr') { const SH = {'#tutorials':'Tutos','#news':'Actus','#updates':'Patchs','#about':'Alliance'}; document.querySelectorAll('#tabbar a').forEach(a => { const t = SH[a.getAttribute('href')]; if (t) a.lastChild.nodeValue = t; }); const SN = {'#gift-codes':'Codes','#news':'Actus'}; document.querySelectorAll('#nav a').forEach(a => { const t = SN[a.getAttribute('href')]; if (t) a.textContent = t; }); }
+if (LANG === 'fr') {
+  // translate the static page text once, before anything is rendered
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest('script,style,svg,#tut') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const ns = []; while (w.nextNode()) ns.push(w.currentNode);
+  for (const n of ns) { const k = n.nodeValue.trim(); if (k && FRD[k] != null) n.nodeValue = n.nodeValue.replace(k, FRD[k]); }
+  document.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(el => { for (const a of ['placeholder','aria-label','alt']) { const v = el.getAttribute(a); if (v && FRD[v] != null) el.setAttribute(a, FRD[v]); } });
+}
+document.querySelectorAll('#lsw [data-lang]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.addEventListener('click', () => { if (b.dataset.lang === LANG) return; try { localStorage.setItem('site-lang', b.dataset.lang); localStorage.setItem('tut-lang', b.dataset.lang); } catch (e) {} location.reload(); }); });
 const card = x => `<a class="card" href="#${x.id}" data-k="${esc((x.t+' '+x.d+' '+x.tag).toLowerCase())}"><span class="tag">${esc(x.tag)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="more">${L[x.lang].read} →</span></a>`;
 const art = x => `<article><time>${esc(x.day)}<small>${esc(x.mon)}</small></time><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></article>`;
 const badge = (p,lg) => `<span class="pr ${p}">${PRIO[p][lg]}</span>`;
@@ -1318,25 +1342,27 @@ for (const lg of ['en','fr']) {
   }).join('');
   $('list-'+lg).innerHTML = html;
 }
-$('ups').innerHTML = UPS.length ? UPS.map((u,i)=>`<article class="up" id="up${i}"><div class="uph"><h3>${esc(u.t)}</h3><time>${esc(u.date)}</time></div><div class="prose">${u.html}</div></article>`).join('') : '<p class="hint">No updates yet.</p>';
-$('news-all').innerHTML = NEWS.length ? NEWS.map((x,i)=>art(x).replace('<article>',`<article id="nw${i}">`)).join('') : '<p class="hint">No news yet.</p>';
+$('ups').innerHTML = UPS.length ? UPS.map((u,i)=>`<article class="up" id="up${i}"><div class="uph"><h3>${esc(u.t)}</h3><time>${esc(u.date)}</time></div><div class="prose">${u.html}</div></article>`).join('') : `<p class="hint">${T('No updates yet.')}</p>`;
+$('news-all').innerHTML = NEWS.length ? NEWS.map((x,i)=>art(x).replace('<article>',`<article id="nw${i}">`)).join('') : `<p class="hint">${T('No news yet.')}</p>`;
 $('news-home').innerHTML = NEWS.slice(0,2).map(art).join('');
-$('n-en').textContent = TUTS.filter(x=>x.lang==='en').length+' guides'; $('n-fr').textContent = TUTS.filter(x=>x.lang==='fr').length+' tutoriels';
+$('n-en').textContent = TUTS.filter(x=>x.lang==='en').length+' '+T('guides'); $('n-fr').textContent = TUTS.filter(x=>x.lang==='fr').length+' tutoriels';
 $('quick').innerHTML = [
-  ['#tutorials','Tutorials',`${TUTS.length} guides`,'In English and French'],
-  ['#gift-codes','Gift codes',`${CODES.filter(c=>c.status==="active").length} active codes`,'Redeem codes with one-tap copy'],
-  ['#news','News',`${NEWS.length} posts`,'Events, updates and what\'s new'],
-  ['#updates','Updates',`${UPS.length} patch note${UPS.length===1?'':'s'}`,'Game version updates and fixes'],
+  ['#tutorials','Tutorials',`${TUTS.length} ${T('guides')}`,'In English and French'],
+  ['#gift-codes','Gift codes',`${CODES.filter(c=>c.status==="active").length} ${T('active codes')}`,'Redeem codes with one-tap copy'],
+  ['#news','News',`${NEWS.length} ${T('posts')}`,'Events, updates and what\'s new'],
+  ['#updates','Updates',`${UPS.length} ${T(UPS.length===1?'patch note':'patch notes')}`,'Game version updates and fixes'],
   ['#about','About us','[KROW] Requiem','Who we are and our leadership'],
   ['#simulator','Simulator','2 simulators','Hero recruit and S1: Legend Returns, just for fun']
-].map(([h,t,n,d])=>`<a href="${h}"><em>${n}</em><strong>${t}</strong><span>${d}</span></a>`).join('');
+].map(([h,t,n,d])=>`<a href="${h}"><em>${T(n)}</em><strong>${T(t)}</strong><span>${T(d)}</span></a>`).join('');
+// latest tutorials in the site language
+$('latest').innerHTML = TUTS.filter(t=>t.lang===LANG).slice(0,3).map(t=>`<a href="#${t.id}"><em>${esc(t.tag)}</em><strong>${esc(t.t)}${newTag(t)}</strong><span>${esc(t.d)}</span></a>`).join('');
 
 const nAct = CODES.filter(c=>c.status==="active").length, nExp = CODES.length - nAct;
-$('gc-upd').textContent = `${nAct} active · ${nExp} expired` + (CODES_UPDATED ? ` · last checked ${CODES_UPDATED}` : '');
-$('codes').innerHTML = CODES.map(c=>`<div id="gc-${esc(c.code)}" class="code ${c.status}${isNew(c)?" isnew":""}" data-s="${c.status}"><div class="crow"><b>${esc(c.code)}</b>${isNew(c)?'<span class="st new">New</span>':''}<span class="st ${c.status}">${c.status==="active"?"Active":"Expired"}</span>${c.status==="active"?`<button class="cbtn" type="button" data-c="${esc(c.code)}" aria-label="Copy ${esc(c.code)}">Copy</button>`:""}</div></div>`).join('');
+$('gc-upd').textContent = `${nAct} ${T('active')} · ${nExp} ${T('expired')}` + (CODES_UPDATED ? ` · ${T('last checked')} ${LANG==='fr' && !isNaN(Date.parse(CODES_UPDATED)) ? new Date(Date.parse(CODES_UPDATED)).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}) : CODES_UPDATED}` : '');
+$('codes').innerHTML = CODES.map(c=>`<div id="gc-${esc(c.code)}" class="code ${c.status}${isNew(c)?" isnew":""}" data-s="${c.status}"><div class="crow"><b>${esc(c.code)}</b>${isNew(c)?`<span class="st new">${T('New')}</span>`:''}<span class="st ${c.status}">${T(c.status==="active"?"Active":"Expired")}</span>${c.status==="active"?`<button class="cbtn" type="button" data-c="${esc(c.code)}" aria-label="${T('Copy')} ${esc(c.code)}">${T('Copy')}</button>`:""}</div></div>`).join('');
 let gcf = 'all'; try { gcf = localStorage.getItem('gc-filter') || 'all'; } catch (e) {}
 const gcRender = () => {
-  $('gc-filter').innerHTML = [['all','All',CODES.length],['active','Active',nAct],['expired','Expired',nExp]].map(([k,l,n])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${gcf===k}">${l} <b>${n}</b></button>`).join('');
+  $('gc-filter').innerHTML = [['all','All',CODES.length],['active','Active codes',nAct],['expired','Expired codes',nExp]].map(([k,l,n])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${gcf===k}">${LANG==='fr'?T(l):l.replace(' codes','')} <b>${n}</b></button>`).join('');
   let shown = 0;
   for (const el of $('codes').children) { const ok = gcf==='all' || el.dataset.s===gcf; el.hidden = !ok; if (ok) shown++; }
   $('gc-empty').style.display = shown ? 'none' : 'block';
@@ -1351,10 +1377,10 @@ const copy = async (txt, el, label) => {
   }
   el.classList.toggle('done', ok);
   const em = el.querySelector('em') || el;
-  em.textContent = ok ? 'Copied!' : 'Select & copy';
+  em.textContent = T(ok ? 'Copied!' : 'Select & copy');
   setTimeout(()=>{ em.textContent = label; el.classList.remove('done'); }, 1800);
 };
-$('codes').addEventListener('click', e => { const b = e.target.closest('.cbtn'); if (b) copy(b.dataset.c, b, 'Copy'); });
+$('codes').addEventListener('click', e => { const b = e.target.closest('.cbtn'); if (b) copy(b.dataset.c, b, T('Copy')); });
 const filt = (inp, list, empty) => {
   const i = $(inp), l = $(list), e = $(empty);
   i.addEventListener('input', () => {
@@ -1406,36 +1432,36 @@ const ORDER = {UR:1,SSR:2,SR:3,R:4};
 const roll = p => { const tot = p.reduce((s,o)=>s+o[2],0); let r = Math.random()*tot; for (const o of p) { r -= o[2]; if (r < 0) return o; } return p[p.length-1]; };
 const fmt = n => n.toLocaleString('en-US');
 const pct = n => (Math.round(n*1000)/1000)+'%';
-const pl = (n,w) => `${w}${n===1?'':'s'}`;
+const pl = (n,w) => T(`${w}${n===1?'':'s'}`);
 for (const C of SIMS) {
   const root = $(C.el);
   const tot = C.main.reduce((s,o)=>s+o[2],0), gt = C.guar.reduce((s,o)=>s+o[2],0);
   const byQ = ["UR","SSR","SR","R"].map(q=>{ const l = C.main.filter(o=>o[0]===q); return [q, l.reduce((s,o)=>s+o[2],0)/tot*100, l.length]; });
-  root.innerHTML = `<a class="back" href="#simulator">← All simulators</a>
-  <div class="head"><div><h2>${esc(C.title)}</h2><p>Recruit 1, 10 or 100 at a time with the game's published odds and pity counter. Nothing here touches your account.</p></div></div>
-  <p class="simnote"><strong>Just for fun.</strong> Recruits here are random and can differ from the game, so don't use them for real decisions.</p>
+  root.innerHTML = `<a class="back" href="#simulator">${T('← All simulators')}</a>
+  <div class="head"><div><h2>${esc(T(C.title))}</h2><p>${T("Recruit 1, 10 or 100 at a time with the game's published odds and pity counter. Nothing here touches your account.")}</p></div></div>
+  <p class="simnote"><strong>${T('Just for fun.')}</strong> ${T("Recruits here are random and can differ from the game, so don't use them for real decisions.")}</p>
   <div class="sim">
     <div class="pulls">
-      <button class="btn" type="button" data-n="1">Recruit ×1</button>
-      <button class="btn" type="button" data-n="10">Recruit ×10</button>
-      <button class="btn" type="button" data-n="100" data-k="100" disabled>×100 after 100 recruits</button>
-      <button class="btn alt" type="button" data-k="reset">Reset</button>
+      <button class="btn" type="button" data-n="1">${T('Recruit ×1')}</button>
+      <button class="btn" type="button" data-n="10">${T('Recruit ×10')}</button>
+      <button class="btn" type="button" data-n="100" data-k="100" disabled>${T('×100 after 100 recruits')}</button>
+      <button class="btn alt" type="button" data-k="reset">${T('Reset')}</button>
     </div>
     <div class="stats">
       <div><b data-k="pulls">0</b><span data-k="pulls-l"></span></div>
-      <div class="hot"><b data-k="pity">${C.first}</b><span>UR guaranteed in this many recruits</span></div>
+      <div class="hot"><b data-k="pity">${C.first}</b><span>${T('UR guaranteed in this many recruits')}</span></div>
       <div><b data-k="ur">0</b><span data-k="ur-l"></span></div>
     </div>
-    <div><p class="lbl">Pity</p><div class="bar"><i data-k="bar"></i></div></div>
+    <div><p class="lbl">${T('Pity')}</p><div class="bar"><i data-k="bar"></i></div></div>
     <div><p class="lbl" data-k="last-l"></p><div class="last" data-k="last"></div></div>
-    <div><h3>What you got so far</h3><div class="shards" data-k="shards"></div><div data-k="got"></div></div>
+    <div><h3>${T('What you got so far')}</h3><div class="shards" data-k="shards"></div><div data-k="got"></div></div>
   </div>
-  <h3 style="margin-top:28px">Odds</h3>
-  <div class="odds"><details open><summary>${esc(C.title.replace(' Simulator',''))}<em>${C.main.length} outcomes</em></summary>
-  <table class="got"><thead><tr><th>Quality</th><th>Outcomes</th><th>Chance</th></tr></thead><tbody>${byQ.map(([q,p,n])=>`<tr><td><i class="rq ${q}">${q}</i></td><td>${n}</td><td>${pct(p)}</td></tr>`).join('')}</tbody></table>
-  <p class="lbl" style="margin-top:14px"><b>Guaranteed recruit</b></p><table class="got"><tbody>${C.guar.map(o=>`<tr><td><i class="rq UR">UR</i></td><td>${esc(o[1])}</td><td>${pct(o[2]/gt*100)}</td></tr>`).join('')}</tbody></table>
-  <p class="lbl" style="margin-top:14px"><b>Every outcome</b></p><div class="scroll"><table class="got"><tbody>${C.main.map(o=>`<tr><td><i class="rq ${o[0]}">${o[0]}</i></td><td>${esc(o[1])}</td><td>${pct(o[2]/tot*100)}</td></tr>`).join('')}</tbody></table></div></details></div>
-  <p class="hint">Odds and recruit rules come from the recruit tables published by <a href="${C.src}" rel="noopener">Z Route Guide</a>. The real game rolls on the server, so your real recruits can differ.</p>`;
+  <h3 style="margin-top:28px">${T('Odds')}</h3>
+  <div class="odds"><details open><summary>${esc(C.title.replace(' Simulator',''))}<em>${C.main.length} ${T('outcomes')}</em></summary>
+  <table class="got"><thead><tr><th>${T('Quality')}</th><th>${T('Outcomes')}</th><th>${T('Chance')}</th></tr></thead><tbody>${byQ.map(([q,p,n])=>`<tr><td><i class="rq ${q}">${q}</i></td><td>${n}</td><td>${pct(p)}</td></tr>`).join('')}</tbody></table>
+  <p class="lbl" style="margin-top:14px"><b>${T('Guaranteed recruit')}</b></p><table class="got"><tbody>${C.guar.map(o=>`<tr><td><i class="rq UR">UR</i></td><td>${esc(o[1])}</td><td>${pct(o[2]/gt*100)}</td></tr>`).join('')}</tbody></table>
+  <p class="lbl" style="margin-top:14px"><b>${T('Every outcome')}</b></p><div class="scroll"><table class="got"><tbody>${C.main.map(o=>`<tr><td><i class="rq ${o[0]}">${o[0]}</i></td><td>${esc(o[1])}</td><td>${pct(o[2]/tot*100)}</td></tr>`).join('')}</tbody></table></div></details></div>
+  <p class="hint">${T('Odds and recruit rules come from the recruit tables published by')} <a href="${C.src}" rel="noopener">Z Route Guide</a>. ${T('The real game rolls on the server, so your real recruits can differ.')}</p>`;
   const k = n => root.querySelector(`[data-k="${n}"]`);
   let S;
   const reset = () => { S = {pulls:0, c:0, ur:0, hits:0, got:new Map(), shards:new Map(), last:[]}; render(); };
@@ -1461,12 +1487,12 @@ for (const C of SIMS) {
     k('ur').textContent = fmt(S.ur);
     k('ur-l').textContent = `${pl(S.ur,'UR result')} · ${S.hits} ${pl(S.hits,'guarantee hit')}`;
     k('100').disabled = S.pulls < 100;
-    k('100').textContent = S.pulls < 100 ? '×100 after 100 recruits' : 'Recruit ×100';
-    k('last-l').textContent = S.pulls ? `Last recruit (${S.last.length})` : 'Press a recruit button to start.';
+    k('100').textContent = T(S.pulls < 100 ? '×100 after 100 recruits' : 'Recruit ×100');
+    k('last-l').textContent = S.pulls ? `${T('Last recruit')} (${S.last.length})` : T('Press a recruit button to start.');
     k('last').innerHTML = S.last.slice().sort((a,b)=>ORDER[a.q]-ORDER[b.q]).map(x=>`<span class="${x.q}${x.g?' g':''}"><i class="rq ${x.q}">${x.q}</i>${esc(x.t)}</span>`).join('');
-    k('shards').innerHTML = [...S.shards].map(([h,n])=>`<span>${esc(h)}: ${fmt(n)} UR shards</span>`).join('');
+    k('shards').innerHTML = [...S.shards].map(([h,n])=>`<span>${esc(h)}: ${fmt(n)} ${T('UR shards')}</span>`).join('');
     const rows = [...S.got].sort((a,b)=>ORDER[a[1].q]-ORDER[b[1].q] || b[1].n-a[1].n);
-    k('got').innerHTML = rows.length ? `<table class="got"><thead><tr><th>Quality</th><th>Item</th><th>Count</th></tr></thead><tbody>${rows.map(([t,v])=>`<tr><td><i class="rq ${v.q}">${v.q}</i></td><td>${esc(t)}</td><td>${fmt(v.n)}</td></tr>`).join('')}</tbody></table>` : '<p class="hint">Nothing yet. Everything you recruit adds up here.</p>';
+    k('got').innerHTML = rows.length ? `<table class="got"><thead><tr><th>${T('Quality')}</th><th>${T('Item')}</th><th>${T('Count')}</th></tr></thead><tbody>${rows.map(([t,v])=>`<tr><td><i class="rq ${v.q}">${v.q}</i></td><td>${esc(t)}</td><td>${fmt(v.n)}</td></tr>`).join('')}</tbody></table>` : `<p class="hint">${T('Nothing yet. Everything you recruit adds up here.')}</p>`;
   };
   root.querySelector('.pulls').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
@@ -1512,9 +1538,7 @@ const views = [...document.querySelectorAll('section[data-view]')];
 const show = () => {
   const h = location.hash.slice(1);
   if (/^season-1-complete-strategy(-fr)?$/.test(h)) { location.replace('#'+h.replace('strategy','guide')); return; }
-  let pref = null; try { pref = localStorage.getItem('tut-lang'); } catch (e) {}
-  if (h === 'tutorials' && (pref === 'en' || pref === 'fr')) { location.replace(pref === 'fr' ? '#french-tutorials' : '#english-tutorials'); return; }
-  if (h === 'english-tutorials' || h === 'french-tutorials') { try { localStorage.setItem('tut-lang', h[0]==='f' ? 'fr' : 'en'); } catch (e) {} }
+  if (h === 'tutorials') { location.replace(LANG === 'fr' ? '#french-tutorials' : '#english-tutorials'); return; }
   const tut = TUTS.find(x=>x.id===h);
   let v = tut ? 'tutorial' : h === 'languages' ? 'tutorials' : (views.some(s=>s.dataset.view===h && h!=='tutorial') ? h : 'home');
   if (tut) {
@@ -1523,6 +1547,7 @@ const show = () => {
     $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span>${newTag(tut)}<div class="tuthead"><h2>${esc(tut.t)}</h2><button class="share" type="button" data-share="${esc(tut.id)}"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><em>${tut.lang==='fr'?'Partager':'Share'}</em></button></div>${tut.body==='html'?`<p class="zoomhint">${tut.lang==='fr'?'Touchez l\'image pour l\'agrandir.':'Tap the image to open it full size.'}</p>`:''}${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang, tut.art):tut.body==='upgrade'?upgrade(tut.lang):tut.body==='earn'?earn(tut.lang, tut):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
     document.title = tut.t + ' · Krownicles';
   } else document.title = 'Krownicles';
+  if (!tut) $('lb-h').textContent = T('Tap the image to zoom');
   const nav = (tut || v==='french-tutorials' || v==='english-tutorials') ? '#tutorials' : '#'+(v.startsWith('simulator') ? 'simulator' : v);
   views.forEach(s=>s.classList.toggle('on', s.dataset.view===v));
   document.querySelectorAll('#nav a, #tabbar a').forEach(a=>{ if(a.getAttribute('href')===nav) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
@@ -1551,14 +1576,14 @@ addEventListener('hashchange', show); show();
   };
   const fmt = ms => { let t = Math.max(0, Math.floor(ms/1000)); const d = Math.floor(t/86400); t %= 86400; const h = Math.floor(t/3600); t %= 3600; const m = Math.floor(t/60), s = t%60; const p = n => String(n).padStart(2,'0'); return d ? `${d}d ${p(h)}h ${p(m)}m` : `${p(h)}:${p(m)}:${p(s)}`; };
   // dates follow the language picked on the site (English by default), not the device language
-  const fr = () => { try { return localStorage.getItem('tut-lang') === 'fr'; } catch (e) { return false; } };
+  const fr = () => LANG === 'fr';
   const when = ms => new Date(ms).toLocaleString(fr() ? 'fr-FR' : 'en-US', {weekday:'short', hour:'2-digit', minute:'2-digit'});
   const draw = () => {
     const now = Date.now(), F = fr();
     $('ev-h').textContent = F ? 'À venir' : 'Upcoming';
     $('ev-tz').textContent = F ? 'Heures affichées dans votre fuseau horaire.' : 'Times shown in your local time.';
     const items = list.map(e => ({e, o: occ(e, now)})).filter(x => x.o).map(x => ({...x, live: now >= x.o.s})).sort((a,b) => (b.live - a.live) || (a.o.s - b.o.s));
-    $('evs').innerHTML = items.length ? items.map(({e,o,live}) => `<article class="ev${live?' live':''}"><h3>${esc(e.name)}${live?'<span class="livetag">'+(F?'En cours':'Live now')+'</span>':''}</h3><div class="cd">${live ? (F?'se termine dans ':'ends in ') + fmt(o.s + o.dur - now) : fmt(o.s - now)}</div><div class="when">${live ? (F?"Jusqu'à ":'Until ') + when(o.s + o.dur) : when(o.s)}</div>${e.note?`<p>${esc(e.note)}</p>`:''}</article>`).join('') : '<p class="hint">No upcoming events.</p>';
+    $('evs').innerHTML = items.length ? items.map(({e,o,live}) => `<article class="ev${live?' live':''}"><h3>${esc(LANG==='fr'&&e.name_fr||e.name)}${live?'<span class="livetag">'+(F?'En cours':'Live now')+'</span>':''}</h3><div class="cd">${live ? (F?'se termine dans ':'ends in ') + fmt(o.s + o.dur - now) : fmt(o.s - now)}</div><div class="when">${live ? (F?"Jusqu'à ":'Until ') + when(o.s + o.dur) : when(o.s)}</div>${(LANG==='fr'&&e.note_fr||e.note)?`<p>${esc(LANG==='fr'&&e.note_fr||e.note)}</p>`:''}</article>`).join('') : `<p class="hint">${T('No upcoming events.')}</p>`;
   };
   draw(); setInterval(() => { if (document.querySelector('[data-view=home]')?.classList.contains('on') && !document.hidden) draw(); }, 1000);
 }
@@ -1583,30 +1608,31 @@ addEventListener('hashchange', show); show();
   const fold = x => String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const strip = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
   const IDX = [
-    ...TUTS.map(t=>({g:'Tutorials', t:t.t, d:t.d, l:t.lang.toUpperCase(), h:'#'+t.id, k:[t.t,t.d,t.tag]})),
-    ...NEWS.map((n,i)=>({g:'News', t:n.t, d:n.d, l:`${n.mon} ${n.day}`, h:'#news', el:'nw'+i, k:[n.t,n.d]})),
-    ...UPS.map((u,i)=>({g:'Updates', t:u.t, d:strip(u.html).trim(), l:u.date, h:'#updates', el:'up'+i, k:[u.t,strip(u.html)]})),
-    ...CODES.map(c=>({g:'Gift codes', t:c.code, d:c.status==='active'?'Active code, tap to copy it on the Gift codes page':'Expired code', l:c.status==='active'?'Active':'Expired', cls:c.status==='active'?'act':'exp', h:'#gift-codes', el:'gc-'+c.code, code:c, k:[c.code, c.status]})),
-    {g:'Pages', t:'Hero Recruit Simulator', d:'Recruit Card: 7 UR heroes, first UR by recruit 90, then every 50.', h:'#simulator-hero', k:['hero recruit simulator recruit card gacha pull summon ur']},
-    {g:'Pages', t:'S1: Legend Returns Simulator', d:'Hero Return Recruitment Ticket with Silas, Dirk and Aria.', h:'#simulator-legend-returns', k:['legend returns simulator silas dirk aria season 1 hero return ticket']},
-    {g:'Pages', t:'About [KROW] Requiem', d:'Alliance stats, server 136, leadership and R4 officers.', h:'#about', k:['about alliance krow requiem server 136 ranking members leadership r5 r4 officers', document.querySelector('[data-view=about]')?.textContent||'']},
-    {g:'Pages', t:'Gift codes', d:'All active and expired codes.', h:'#gift-codes', k:['gift codes redeem coupon']},
-    {g:'Pages', t:'Game updates', d:'Patch notes and version updates.', h:'#updates', k:['updates patch notes version']},
+    ...TUTS.map(t=>({g:T('Tutorials'), lang:t.lang, t:t.t, d:t.d, l:t.lang.toUpperCase(), h:'#'+t.id, k:[t.t,t.d,t.tag]})),
+    ...NEWS.map((n,i)=>({g:T('News'), t:n.t, d:n.d, l:`${n.mon} ${n.day}`, h:'#news', el:'nw'+i, k:[n.t,n.d]})),
+    ...UPS.map((u,i)=>({g:T('Updates'), t:u.t, d:strip(u.html).trim(), l:u.date, h:'#updates', el:'up'+i, k:[u.t,strip(u.html)]})),
+    ...CODES.map(c=>({g:T('Gift codes'), t:c.code, d:T(c.status==='active'?'Active code, tap to copy it on the Gift codes page':'Expired code'), l:T(c.status==='active'?'Active':'Expired'), cls:c.status==='active'?'act':'exp', h:'#gift-codes', el:'gc-'+c.code, code:c, k:[c.code, c.status]})),
+    {g:T('Pages'), t:T('Hero Recruit Simulator'), d:T('Recruit Card: 7 UR heroes, first UR by recruit 90, then every 50.'), h:'#simulator-hero', k:['hero recruit simulator recruit card gacha pull summon ur']},
+    {g:T('Pages'), t:T('S1: Legend Returns Simulator'), d:T('Hero Return Recruitment Ticket with Silas, Dirk and Aria.'), h:'#simulator-legend-returns', k:['legend returns simulator silas dirk aria season 1 hero return ticket']},
+    {g:T('Pages'), t:T('About [KROW] Requiem'), d:T('Alliance stats, server 136, leadership and R4 officers.'), h:'#about', k:['about alliance krow requiem server 136 ranking members leadership r5 r4 officers', document.querySelector('[data-view=about]')?.textContent||'']},
+    {g:T('Pages'), t:T('Gift codes'), d:T('All active and expired codes.'), h:'#gift-codes', k:['gift codes redeem coupon']},
+    {g:T('Pages'), t:T('Game updates'), d:T('Patch notes and version updates.'), h:'#updates', k:['updates patch notes version']},
   ].map(x=>({...x, f:fold(x.k.join(' '))}));
   const box = $('srch'), q = $('sq'), res = $('sres');
   let hits = [], sel = 0, lastFocus = null;
   const mk = (txt, words) => { let h = esc(txt); for (const w of words) if (w.length > 1) h = h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'), '<mark>$1</mark>'); return h; };
   const render = () => {
     const raw = q.value.trim(), words = fold(raw).split(/\s+/).filter(Boolean);
-    if (!words.length) { hits = []; res.innerHTML = '<p>Type to search tutorials (English and French), gift codes, news and game updates.</p>'; return; }
+    if (!words.length) { hits = []; res.innerHTML = `<p>${T('Type to search tutorials (English and French), gift codes, news and game updates.')}</p>`; return; }
     hits = IDX.map(x=>{ if (!words.every(w=>x.f.includes(w))) return null; const ft = fold(x.t); let sc = words.reduce((a,w)=>a+(ft.startsWith(w)?3:ft.includes(w)?2:0),0); return {...x, sc}; }).filter(Boolean);
-    const order = ['Tutorials','Gift codes','News','Updates','Pages'];
-    hits.sort((a,b)=>order.indexOf(a.g)-order.indexOf(b.g) || b.sc-a.sc);
+    const order = ['Tutorials','Gift codes','News','Updates','Pages'].map(T);
+    const lm = x => x.lang && x.lang !== LANG ? 1 : 0;
+    hits.sort((a,b)=>order.indexOf(a.g)-order.indexOf(b.g) || lm(a)-lm(b) || b.sc-a.sc);
     hits = hits.slice(0, 40); sel = 0;
     const rw = raw.split(/\s+/).filter(Boolean);
     let html = '', g = '';
     hits.forEach((x,i)=>{ if (x.g!==g) { g = x.g; html += `<h4>${g}</h4>`; } html += `<a href="${x.h}" data-i="${i}" role="option"${i===0?' class="sel" aria-selected="true"':''}><div><b>${mk(x.t,rw)}</b><small>${mk(x.d.slice(0,160),rw)}</small></div>${x.l?`<span class="sl ${x.cls||''}">${esc(x.l)}</span>`:''}</a>`; });
-    res.innerHTML = html || `<p>No results for “${esc(raw)}”.</p>`;
+    res.innerHTML = html || `<p>${T('No results for')} “${esc(raw)}”.</p>`;
   };
   const open = () => { lastFocus = document.activeElement; box.hidden = false; document.body.style.overflow = 'hidden'; q.select(); q.focus(); render(); };
   const close = () => { box.hidden = true; document.body.style.overflow = ''; lastFocus?.focus?.(); };
