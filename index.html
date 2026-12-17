@@ -550,7 +550,7 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
 
   <div class="band">
     <div class="wrap">
-      <div class="head"><div><h2>Upcoming</h2><p id="ev-tz">Times shown in your local time.</p></div></div>
+      <div class="head"><div><h2 id="ev-h">Upcoming</h2><p id="ev-tz">Times shown in your local time.</p></div></div>
       <div class="evs" id="evs"></div>
       <div class="head" style="margin-top:34px"><div><h2>Start here</h2><p>Pick the section you need.</p></div></div>
       <div class="quick" id="quick"></div>
@@ -1539,11 +1539,15 @@ addEventListener('hashchange', show); show();
     return null;
   };
   const fmt = ms => { let t = Math.max(0, Math.floor(ms/1000)); const d = Math.floor(t/86400); t %= 86400; const h = Math.floor(t/3600); t %= 3600; const m = Math.floor(t/60), s = t%60; const p = n => String(n).padStart(2,'0'); return d ? `${d}d ${p(h)}h ${p(m)}m` : `${p(h)}:${p(m)}:${p(s)}`; };
-  const when = ms => new Date(ms).toLocaleString(undefined, {weekday:'short', hour:'2-digit', minute:'2-digit'});
+  // dates follow the language picked on the site (English by default), not the device language
+  const fr = () => { try { return localStorage.getItem('tut-lang') === 'fr'; } catch (e) { return false; } };
+  const when = ms => new Date(ms).toLocaleString(fr() ? 'fr-FR' : 'en-US', {weekday:'short', hour:'2-digit', minute:'2-digit'});
   const draw = () => {
-    const now = Date.now();
+    const now = Date.now(), F = fr();
+    $('ev-h').textContent = F ? 'À venir' : 'Upcoming';
+    $('ev-tz').textContent = F ? 'Heures affichées dans votre fuseau horaire.' : 'Times shown in your local time.';
     const items = list.map(e => ({e, o: occ(e, now)})).filter(x => x.o).map(x => ({...x, live: now >= x.o.s})).sort((a,b) => (b.live - a.live) || (a.o.s - b.o.s));
-    $('evs').innerHTML = items.length ? items.map(({e,o,live}) => `<article class="ev${live?' live':''}"><h3>${esc(e.name)}${live?'<span class="livetag">Live now</span>':''}</h3><div class="cd">${live ? 'ends in ' + fmt(o.s + o.dur - now) : fmt(o.s - now)}</div><div class="when">${live ? 'Until ' + when(o.s + o.dur) : when(o.s)}</div>${e.note?`<p>${esc(e.note)}</p>`:''}</article>`).join('') : '<p class="hint">No upcoming events.</p>';
+    $('evs').innerHTML = items.length ? items.map(({e,o,live}) => `<article class="ev${live?' live':''}"><h3>${esc(e.name)}${live?'<span class="livetag">'+(F?'En cours':'Live now')+'</span>':''}</h3><div class="cd">${live ? (F?'se termine dans ':'ends in ') + fmt(o.s + o.dur - now) : fmt(o.s - now)}</div><div class="when">${live ? (F?"Jusqu'à ":'Until ') + when(o.s + o.dur) : when(o.s)}</div>${e.note?`<p>${esc(e.note)}</p>`:''}</article>`).join('') : '<p class="hint">No upcoming events.</p>';
   };
   draw(); setInterval(() => { if (document.querySelector('[data-view=home]')?.classList.contains('on') && !document.hidden) draw(); }, 1000);
 }
