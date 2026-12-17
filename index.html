@@ -286,7 +286,7 @@ footer .wrap{flex-direction:column}
 .kicker{margin:0 0 4px;color:#e8b04a;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
 .aboutx h2{margin:0 0 12px}
 .motto{margin:0;padding:14px 18px;border-left:4px solid #9b5cff;background:var(--panel);border-radius:0 10px 10px 0;font-size:19px;line-height:1.5;font-style:italic;max-width:62ch}
-.astats{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:12px}
+.astats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.astats .mem,.astats .w2{grid-column:span 2}.astats .rank{border-color:#e8b04a88}.astats .rank b{color:#e8b04a}.astats em{font-style:normal;color:var(--mute);font-size:13px;line-height:1.3}
 .astats>div,.titles>div,.r5{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
 .astats span,.titles span,.r5 span{color:var(--mute);font-size:14px}
 .astats b{font-size:22px;color:#fff;overflow-wrap:anywhere}.astats b small{font-size:15px;color:var(--mute);font-weight:600}
@@ -300,7 +300,7 @@ footer .wrap{flex-direction:column}
 .titles b{font-size:18px;color:#fff;overflow-wrap:anywhere}.titles .vac b{color:var(--mute);font-weight:500;font-style:italic}
 .r4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
 .r4 li{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:600;overflow-wrap:anywhere}
-@media(max-width:600px){.aboutx{grid-template-columns:1fr;justify-items:center;text-align:center}.aboutx .krowflag{width:130px}.astats,.titles,.r4{grid-template-columns:repeat(2,minmax(0,1fr))}.astats .mem{grid-column:1/-1}.astats b{font-size:19px}.motto{text-align:left;font-size:17px}}
+@media(max-width:600px){.aboutx{grid-template-columns:1fr;justify-items:center;text-align:center}.aboutx .krowflag{width:130px}.astats,.titles,.r4{grid-template-columns:repeat(2,minmax(0,1fr))}.astats .mem{grid-column:1/-1}.astats .w2{grid-column:span 1}.astats b{font-size:19px}.motto{text-align:left;font-size:17px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -557,8 +557,10 @@ footer .wrap{flex-direction:column}
       </div>
       <div class="astats">
         <div class="mem"><span>Members</span><b>99 <small>/ 100</small></b><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="99" aria-label="Alliance members"><i style="width:99%"></i></div></div>
-        <div><span>Alliance power</span><b>4,574,276,364</b></div>
-        <div><span>Language</span><b>English</b></div>
+        <div><span>Server</span><b>#136</b></div>
+        <div class="rank"><span>Server ranking</span><b>#5</b><em>5th strongest alliance on server 136</em></div>
+        <div class="w2"><span>Alliance power</span><b>4,574,276,364</b></div>
+        <div class="w2"><span>Language</span><b>English</b></div>
       </div>
 
       <h3 class="ah">Leadership</h3>
