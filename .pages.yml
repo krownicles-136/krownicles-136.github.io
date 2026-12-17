@@ -109,3 +109,8 @@ content:
               values:
                 - { value: active, label: Active }
                 - { value: expired, label: Expired }
+          - name: added
+            label: Date added (shows a New badge for 7 days)
+            type: date
+            options:
+              format: yyyy-MM-dd
