@@ -6,6 +6,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Krownicles</title>
+<meta name="description" content="Tips and guides for Z Route: Redemption. Tutorials in French and English, gift codes, game updates and recruit simulators, for the players of the Krow Alliance.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Krownicles">
+<meta property="og:title" content="Krownicles · Z Route: Redemption guides">
+<meta property="og:description" content="Tips and guides for Z Route: Redemption. Tutorials in French and English, gift codes, game updates and recruit simulators, for the players of the Krow Alliance.">
+<meta property="og:url" content="https://krownicles-136.github.io/">
+<meta property="og:image" content="https://krownicles-136.github.io/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has a Tutorials tab where you pick English or French, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide Season 1 top 10 tips and War Leader and Engineer guides to earning skill points, an illustrated Alliance capture path infographic, a squad formation infographic, an Updates tab with game patch notes, and two recruit simulators (Hero recruit and S1: Legend Returns) with recruit buttons, a pity counter and odds tables. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -258,6 +269,18 @@ footer .wrap{flex-direction:column}
 .uph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .uph h3{margin:0;font-size:26px}.up time{color:var(--mute)}
 .up .prose h3{color:#c39bff;font-size:20px;margin:18px 0 8px}.up .prose ol{padding-left:22px}.up .prose li{margin:6px 0}
+#tut img{cursor:zoom-in}
+.tuthead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.share{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share.done{border-color:#46a35e;color:#8fe0a5}
+.zoomhint{color:var(--mute);font-size:14px;margin:8px 0 0}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(5,4,8,.96);display:none;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+#lb.on{display:block}
+#lb img{display:block;width:100%;max-width:1600px;height:auto;margin:0 auto;padding:64px 8px 24px;cursor:zoom-in}
+#lb.big img{width:auto;max-width:none;cursor:zoom-out}
+#lb button{position:fixed;top:12px;right:12px;z-index:51;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#17131f;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+#lb p{position:fixed;top:18px;left:12px;z-index:51;margin:0;color:var(--mute);font-size:14px;background:rgba(9,8,12,.85);padding:6px 10px;border-radius:6px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -438,7 +461,7 @@ footer .wrap{flex-direction:column}
 <section data-view="french-tutorials">
   <div class="band">
     <div class="wrap">
-      <a class="back" href="#tutorials">← Choose language</a>
+      <a class="back" href="#languages">← Choose language</a>
       <div class="head"><div><h2>French tutorials</h2><p>Step-by-step guides for French-speaking players.</p></div></div>
       <div class="search"><input id="q-fr" type="search" placeholder="Search French tutorials…" aria-label="Search French tutorials"></div>
       <div class="grid" id="list-fr"></div>
@@ -450,7 +473,7 @@ footer .wrap{flex-direction:column}
 <section data-view="english-tutorials">
   <div class="band">
     <div class="wrap">
-      <a class="back" href="#tutorials">← Choose language</a>
+      <a class="back" href="#languages">← Choose language</a>
       <div class="head"><div><h2>English tutorials</h2><p>Step-by-step guides to get started and grow stronger.</p></div></div>
       <div class="search"><input id="q-en" type="search" placeholder="Search English tutorials…" aria-label="Search English tutorials"></div>
       <div class="grid" id="list-en"></div>
@@ -515,6 +538,7 @@ footer .wrap{flex-direction:column}
   <a href="#updates"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 8v4l3 2"/></svg>Updates</a>
   <a href="#simulator"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/></svg>Sim</a>
 </nav>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><p id="lb-h">Tap the image to zoom</p><button type="button" id="lb-x" aria-label="Close">×</button><img id="lb-img" alt=""></div>
 <footer>
   <div class="wrap">
     <span>Krownicles is an unofficial fan site, not affiliated with Z Route: Redemption or its developers.</span>
@@ -1227,15 +1251,49 @@ for (const C of SIMS) {
 }
 }
 
+// share + lightbox
+$('tut').addEventListener('click', async e => {
+  const b = e.target.closest('[data-share]');
+  if (b) {
+    const t = TUTS.find(x=>x.id===b.dataset.share); const fr = t && t.lang==='fr';
+    const url = location.origin + '/t/' + b.dataset.share + '/';
+    if (navigator.share) { try { await navigator.share({title: t ? t.t : 'Krownicles', url}); } catch (e2) {} return; }
+    await copy(url, b, fr ? 'Partager' : 'Share');
+    const em = b.querySelector('em'); if (b.classList.contains('done')) em.textContent = fr ? 'Lien copié !' : 'Link copied!';
+    return;
+  }
+  const im = e.target.closest('img');
+  if (im) {
+    const fr = $('tut').lang === 'fr';
+    $('lb-img').src = im.currentSrc || im.src; $('lb-img').alt = im.alt;
+    $('lb-h').textContent = fr ? "Touchez l'image pour zoomer" : 'Tap the image to zoom';
+    $('lb-x').setAttribute('aria-label', fr ? 'Fermer' : 'Close');
+    $('lb').classList.remove('big'); $('lb').classList.add('on'); $('lb').scrollTop = 0; document.body.style.overflow = 'hidden'; $('lb-x').focus();
+  }
+});
+const lbClose = () => { $('lb').classList.remove('on'); document.body.style.overflow = ''; };
+$('lb-x').addEventListener('click', lbClose);
+$('lb').addEventListener('click', e => {
+  if (e.target.id !== 'lb-img') { if (e.target.id === 'lb') lbClose(); return; }
+  const lb = $('lb'), img = $('lb-img'); const r = img.getBoundingClientRect();
+  const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  lb.classList.toggle('big');
+  if (lb.classList.contains('big')) { lb.scrollLeft = img.offsetWidth * fx - lb.clientWidth / 2; lb.scrollTop = img.offsetHeight * fy - lb.clientHeight / 2; }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('lb').classList.contains('on')) lbClose(); });
+addEventListener('hashchange', lbClose);
 const views = [...document.querySelectorAll('section[data-view]')];
 const show = () => {
   const h = location.hash.slice(1);
+  let pref = null; try { pref = localStorage.getItem('tut-lang'); } catch (e) {}
+  if (h === 'tutorials' && (pref === 'en' || pref === 'fr')) { location.replace(pref === 'fr' ? '#french-tutorials' : '#english-tutorials'); return; }
+  if (h === 'english-tutorials' || h === 'french-tutorials') { try { localStorage.setItem('tut-lang', h[0]==='f' ? 'fr' : 'en'); } catch (e) {} }
   const tut = TUTS.find(x=>x.id===h);
-  let v = tut ? 'tutorial' : (views.some(s=>s.dataset.view===h && h!=='tutorial') ? h : 'home');
+  let v = tut ? 'tutorial' : h === 'languages' ? 'tutorials' : (views.some(s=>s.dataset.view===h && h!=='tutorial') ? h : 'home');
   if (tut) {
     const l = L[tut.lang];
     $('tut').lang = tut.lang;
-    $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span><h2>${esc(tut.t)}</h2>${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang, tut.art):tut.body==='earn'?earn(tut.lang, tut):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
+    $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span><div class="tuthead"><h2>${esc(tut.t)}</h2><button class="share" type="button" data-share="${esc(tut.id)}"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><em>${tut.lang==='fr'?'Partager':'Share'}</em></button></div>${tut.body==='html'?`<p class="zoomhint">${tut.lang==='fr'?'Touchez l\'image pour l\'agrandir.':'Tap the image to open it full size.'}</p>`:''}${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang, tut.art):tut.body==='earn'?earn(tut.lang, tut):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
     document.title = tut.t + ' · Krownicles';
   } else document.title = 'Krownicles';
   const nav = (tut || v==='french-tutorials' || v==='english-tutorials') ? '#tutorials' : '#'+(v.startsWith('simulator') ? 'simulator' : v);

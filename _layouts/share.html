@@ -1,0 +1,28 @@
+{%- assign target = page.target | default: page.slug -%}
+{%- assign img = page.image | default: "logo.png" -%}
+{%- assign desc = page.summary | default: page.description | default: site.description -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} · Krownicles</title>
+<meta name="description" content="{{ desc | strip_html | escape }}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Krownicles">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ desc | strip_html | escape }}">
+<meta property="og:url" content="{{ site.url }}/t/{{ target }}/">
+<meta property="og:image" content="{{ site.url }}/{{ img }}">
+<meta name="twitter:card" content="{% if page.image %}summary_large_image{% else %}summary{% endif %}">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="{{ site.url }}/logo.png">
+<link rel="canonical" href="{{ site.url }}/#{{ target }}">
+<meta http-equiv="refresh" content="0; url={{ site.url }}/#{{ target }}">
+<style>body{background:#09080c;color:#ece8f2;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#c39bff}</style>
+</head>
+<body>
+<p><a href="{{ site.url }}/#{{ target }}">Open “{{ page.title | escape }}” on Krownicles</a></p>
+<script>location.replace({{ site.url | append: "/#" | append: target | jsonify }});</script>
+</body>
+</html>

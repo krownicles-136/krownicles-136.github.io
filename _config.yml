@@ -1,8 +1,10 @@
 title: Krownicles
+url: https://krownicles-136.github.io
 description: "Tips and guides for Z Route: Redemption, for the players of the Krow Alliance."
 collections:
   tutorials:
-    output: false
+    output: true
+    permalink: /t/:slug/
   news:
     output: false
   updates:
@@ -10,3 +12,8 @@ collections:
 exclude:
   - README.md
 timezone: America/Sao_Paulo
+defaults:
+  - scope:
+      type: tutorials
+    values:
+      layout: share
