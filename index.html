@@ -301,6 +301,25 @@ footer .wrap{flex-direction:column}
 .r4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
 .r4 li{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:600;overflow-wrap:anywhere}
 @media(max-width:600px){.aboutx{grid-template-columns:1fr;justify-items:center;text-align:center}.aboutx .krowflag{width:130px}.astats,.titles,.r4{grid-template-columns:repeat(2,minmax(0,1fr))}.astats .mem{grid-column:1/-1}.astats .w2{grid-column:span 1}.astats b{font-size:19px}.motto{text-align:left;font-size:17px}}
+.acctools{display:flex;gap:8px;margin:-6px 0 14px;flex-wrap:wrap}
+.acc{display:grid;gap:10px}
+.acc details{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 18px;font:700 20px/1.2 Cinzel,Georgia,serif;color:#fff}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:10px;height:10px;border-right:2px solid #c39bff;border-bottom:2px solid #c39bff;transform:rotate(45deg);margin:-4px 2px 0 auto;transition:transform .2s;flex:none}
+.acc details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.acc summary em{font:600 13px/1 Barlow,sans-serif;font-style:normal;color:var(--mute);background:#241c33;border-radius:99px;padding:5px 9px}
+.acc details[open]>summary{border-bottom:1px solid var(--line)}
+.acc .catb{padding:10px 12px 12px;display:grid;gap:8px}
+.acc .sub{background:var(--bg2)}
+.acc .sub summary{min-height:48px;font:700 16px/1.2 Barlow,sans-serif;color:#e3d4ff;padding:0 14px}
+.acc .sub ul{padding:6px 8px 8px}
+.acc ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.acc li a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.acc li a:hover,.acc li a:focus-visible{background:#241c33}
+.acc li b{font-weight:600}
+.acc li small{color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){.acc summary::after{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -485,7 +504,8 @@ footer .wrap{flex-direction:column}
       <a class="back" href="#languages">← Choose language</a>
       <div class="head"><div><h2>French tutorials</h2><p>Step-by-step guides for French-speaking players.</p></div></div>
       <div class="search"><input id="q-fr" type="search" placeholder="Search French tutorials…" aria-label="Search French tutorials"></div>
-      <div class="grid" id="list-fr"></div>
+      <div class="acctools"><button type="button" class="chip" data-acc="open">Tout ouvrir</button><button type="button" class="chip" data-acc="close">Tout fermer</button></div>
+      <div class="acc" id="list-fr"></div>
       <p class="empty" id="empty-fr">No tutorial found.</p>
     </div>
   </div>
@@ -497,7 +517,8 @@ footer .wrap{flex-direction:column}
       <a class="back" href="#languages">← Choose language</a>
       <div class="head"><div><h2>English tutorials</h2><p>Step-by-step guides to get started and grow stronger.</p></div></div>
       <div class="search"><input id="q-en" type="search" placeholder="Search English tutorials…" aria-label="Search English tutorials"></div>
-      <div class="grid" id="list-en"></div>
+      <div class="acctools"><button type="button" class="chip" data-acc="open">Expand all</button><button type="button" class="chip" data-acc="close">Collapse all</button></div>
+      <div class="acc" id="list-en"></div>
       <p class="empty" id="empty-en">No tutorial found.</p>
     </div>
   </div>
@@ -1149,7 +1170,20 @@ const skills = (lg, tut) => {
 
 for (const lg of ['en','fr']) {
   const list = TUTS.filter(x=>x.lang===lg);
-  $('list-'+lg).innerHTML = list.map(card).join('');
+  // nested accordion: category (tag) > subcategory (shared title prefix) > tutorials
+  const cats = [];
+  for (const t of list) { let c = cats.find(c=>c.name===t.tag); if (!c) cats.push(c = {name:t.tag, items:[]}); c.items.push(t); }
+  const row = t => `<li data-k="${esc((t.t+' '+t.d+' '+t.tag).toLowerCase())}"><a href="#${t.id}"><b>${esc(t.t.includes(' - ') ? t.t.split(' - ').slice(1).join(' - ') : t.t)}</b><small>${esc(t.d)}</small></a></li>`;
+  const html = cats.map(c => {
+    const pre = t => t.t.includes(' - ') ? t.t.split(' - ')[0].trim() : '';
+    const counts = {}; c.items.forEach(t => { const k = pre(t); if (k && k.toLowerCase() !== c.name.toLowerCase()) counts[k] = (counts[k]||0)+1; });
+    const subs = []; const loose = [];
+    for (const t of c.items) { const k = pre(t); if (counts[k] >= 2) { let g = subs.find(g=>g.name===k); if (!g) subs.push(g = {name:k, items:[]}); g.items.push(t); } else loose.push(t); }
+    const subHtml = subs.map(g => `<details class="sub"><summary><span>${esc(g.name)}</span><em>${g.items.length}</em></summary><ul>${g.items.map(row).join('')}</ul></details>`).join('');
+    const looseHtml = loose.length ? `<ul>${loose.map(t=>`<li data-k="${esc((t.t+' '+t.d+' '+t.tag).toLowerCase())}"><a href="#${t.id}"><b>${esc(pre(t).toLowerCase()===c.name.toLowerCase() ? t.t.split(' - ').slice(1).join(' - ') : t.t)}</b><small>${esc(t.d)}</small></a></li>`).join('')}</ul>` : '';
+    return `<details class="cat"><summary><span>${esc(c.name)}</span><em>${c.items.length}</em></summary><div class="catb">${subHtml}${looseHtml}</div></details>`;
+  }).join('');
+  $('list-'+lg).innerHTML = html;
 }
 $('ups').innerHTML = UPS.length ? UPS.map(u=>`<article class="up"><div class="uph"><h3>${esc(u.t)}</h3><time>${esc(u.date)}</time></div><div class="prose">${u.html}</div></article>`).join('') : '<p class="hint">No updates yet.</p>';
 $('news-all').innerHTML = NEWS.length ? NEWS.map(art).join('') : '<p class="hint">No news yet.</p>';
@@ -1192,11 +1226,14 @@ const filt = (inp, list, empty) => {
   const i = $(inp), l = $(list), e = $(empty);
   i.addEventListener('input', () => {
     const q = i.value.trim().toLowerCase(); let n = 0;
-    for (const c of l.children) { const ok = !q || c.dataset.k.includes(q); c.style.display = ok ? '' : 'none'; if (ok) n++; }
+    for (const li of l.querySelectorAll('li')) { const ok = !q || li.dataset.k.includes(q); li.style.display = ok ? '' : 'none'; if (ok) n++; }
+    for (const d of l.querySelectorAll('details')) { const has = [...d.querySelectorAll('li')].some(li=>li.style.display!=='none'); d.style.display = has ? '' : 'none'; if (q) d.open = has; const em = d.querySelector(':scope > summary > em'); if (em) em.textContent = [...d.querySelectorAll('li')].filter(li=>li.style.display!=='none').length; }
+    if (!q) l.querySelectorAll('details').forEach(d=>{ d.open = false; });
     e.style.display = n ? 'none' : 'block';
   });
 };
 filt('q-fr','list-fr','empty-fr'); filt('q-en','list-en','empty-en');
+document.querySelectorAll('[data-acc]').forEach(b => b.addEventListener('click', () => { b.closest('.wrap').querySelectorAll('.acc details').forEach(d => { if (d.style.display !== 'none') d.open = b.dataset.acc === 'open'; }); }));
 
 $('tut').addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { document.getElementById(g.dataset.go)?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return; }
