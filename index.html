@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
-<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has a Tutorials tab where you pick English or French, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide Season 1 top 10 tips and War Leader and Engineer guides to earning skill points, an illustrated Alliance capture path infographic, a squad formation infographic, an Updates tab with game patch notes, and two recruit simulators (Hero recruit and S1: Legend Returns) with recruit buttons, a pity counter and odds tables. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
+<meta name="claude:search" content="Krownicles is a fan site with tips for the survival strategy game Z Route: Redemption. It has a Tutorials tab where you pick English or French, gift codes marked active or expired with a filter and one-tap copy and game news, with search on each tutorial list, and tutorial pages such as Engineer and War Leader skill priority tables with filters a Season 1 infection and cure guide, an illustrated Season 1 weeks 2 to 5 strategy guide Season 1 top 10 tips and War Leader and Engineer guides to earning skill points, an illustrated Alliance capture path infographic, a squad formation infographic, an Updates tab with game patch notes, an About tab for the [KROW] Requiem alliance with its motto, member count bar and leadership, and two recruit simulators (Hero recruit and S1: Legend Returns) with recruit buttons, a pity counter and odds tables. The look is a dark zombie and crow theme: a pale moon in a purple night over a foggy graveyard with shambling zombies, hands rising from the ground and crows on a dead tree and a wooden Z sign, black and purple colours with a pale moon, and the Krow Alliance crow logo. On phones it works like an app, with a bottom tab bar and skill tables shown as compact cards. Similar to a mobile game guide or wiki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -218,7 +218,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 .news article{grid-template-columns:minmax(0,1fr)}.news time{text-align:start}
 footer .wrap{flex-direction:column}
 }
-.tabbar{display:none;position:fixed;inset:auto 0 0 0;z-index:9;grid-template-columns:repeat(6,1fr);background:rgba(12,10,18,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar{display:none;position:fixed;inset:auto 0 0 0;z-index:9;grid-template-columns:repeat(7,1fr);background:rgba(12,10,18,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;text-decoration:none;color:var(--mute);font:600 12px Barlow,sans-serif}
 .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a[aria-current=page]{color:#fff;background:transparent}
@@ -281,6 +281,26 @@ footer .wrap{flex-direction:column}
 #lb.big img{width:auto;max-width:none;cursor:zoom-out}
 #lb button{position:fixed;top:12px;right:12px;z-index:51;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#17131f;color:#fff;font-size:26px;line-height:1;cursor:pointer}
 #lb p{position:fixed;top:18px;left:12px;z-index:51;margin:0;color:var(--mute);font-size:14px;background:rgba(9,8,12,.85);padding:6px 10px;border-radius:6px}
+.aboutx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-bottom:26px}
+.aboutx .krowflag{width:170px;height:auto;filter:drop-shadow(0 8px 24px rgba(232,176,74,.25))}
+.kicker{margin:0 0 4px;color:#e8b04a;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+.aboutx h2{margin:0 0 12px}
+.motto{margin:0;padding:14px 18px;border-left:4px solid #9b5cff;background:var(--panel);border-radius:0 10px 10px 0;font-size:19px;line-height:1.5;font-style:italic;max-width:62ch}
+.astats{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:12px}
+.astats>div,.titles>div,.r5{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.astats span,.titles span,.r5 span{color:var(--mute);font-size:14px}
+.astats b{font-size:22px;color:#fff;overflow-wrap:anywhere}.astats b small{font-size:15px;color:var(--mute);font-weight:600}
+.astats .bar{margin-top:6px;height:10px}.astats .bar i{background:linear-gradient(90deg,#7c3aed,#c39bff)}
+.ah{margin:36px 0 14px}.ah2{margin:22px 0 10px;font-size:18px}.ah2 small{color:var(--mute);font-weight:600;margin-left:6px}
+.r5{flex-direction:row;align-items:center;gap:14px;border-color:#e8b04a88;background:linear-gradient(90deg,#2b2111,var(--panel));margin-bottom:12px;max-width:520px}
+.r5 b{font-size:22px;color:#fff}.r5>div{display:flex;flex-direction:column}
+.rk{display:inline-grid;place-items:center;font:700 13px/1 Barlow,sans-serif;font-style:normal;padding:5px 8px;border-radius:6px;background:#3b2a66;color:#e3d4ff;flex:none}
+.rk.r5k{background:#e8b04a;color:#1a1206;font-size:16px;padding:8px 10px}
+.titles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.titles b{font-size:18px;color:#fff;overflow-wrap:anywhere}.titles .vac b{color:var(--mute);font-weight:500;font-style:italic}
+.r4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.r4 li{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:600px){.aboutx{grid-template-columns:1fr;justify-items:center;text-align:center}.aboutx .krowflag{width:130px}.astats,.titles,.r4{grid-template-columns:repeat(2,minmax(0,1fr))}.astats .mem{grid-column:1/-1}.astats b{font-size:19px}.motto{text-align:left;font-size:17px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -314,6 +334,7 @@ footer .wrap{flex-direction:column}
       <a href="#news">News</a>
       <a href="#updates">Updates</a>
       <a href="#simulator">Simulator</a>
+      <a href="#about">About</a>
     </nav>
     <span class="madeby">Made by: NamelessK1ng</span>
   </div>
@@ -523,6 +544,36 @@ footer .wrap{flex-direction:column}
 </section>
 <section data-view="simulator-hero"><div class="band"><div class="wrap" id="sim-hero"></div></div></section>
 <section data-view="simulator-legend-returns"><div class="band"><div class="wrap" id="sim-legend-returns"></div></div></section>
+<section data-view="about">
+  <div class="band">
+    <div class="wrap">
+      <div class="aboutx">
+        <img class="krowflag" src="img/krow-banner.png" width="300" height="370" alt="The Requiem banner: a white zombie hand rising from the ground on a gold flag">
+        <div>
+          <p class="kicker">About the alliance</p>
+          <h2>[KROW] Requiem</h2>
+          <blockquote class="motto">We build more than power: a strong, lasting crew where every member matters. We grow together, stand by each other and leave no one behind.</blockquote>
+        </div>
+      </div>
+      <div class="astats">
+        <div class="mem"><span>Members</span><b>99 <small>/ 100</small></b><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="99" aria-label="Alliance members"><i style="width:99%"></i></div></div>
+        <div><span>Alliance power</span><b>4,574,276,364</b></div>
+        <div><span>Language</span><b>English</b></div>
+      </div>
+
+      <h3 class="ah">Leadership</h3>
+      <div class="r5"><i class="rk r5k">R5</i><div><span>Leader</span><b>Nevermore†Feenix</b></div></div>
+      <div class="titles">
+        <div><span>Butler</span><b>MerryBeesmas</b></div>
+        <div><span>Recruiter</span><b>『SAM-FROST』</b></div>
+        <div><span>Warlord</span><b>YouWanderer</b></div>
+        <div class="vac"><span>Goddess</span><b>Vacant</b></div>
+      </div>
+      <h4 class="ah2">R4 officers <small>8/8</small></h4>
+      <ul class="r4"><li><i class="rk">R4</i>JollyOl-Mitchrat</li><li><i class="rk">R4</i>MerryBeesmas</li><li><i class="rk">R4</i>NamelessK1ng</li><li><i class="rk">R4</i>YouWanderer</li><li><i class="rk">R4</i>Apaches</li><li><i class="rk">R4</i>『SAM-FROST』</li><li><i class="rk">R4</i>ChristmAsh</li><li><i class="rk">R4</i>Mad69</li></ul>
+    </div>
+  </div>
+</section>
 <section data-view="tutorial">
   <div class="band">
     <div class="wrap" id="tut"></div>
@@ -537,6 +588,7 @@ footer .wrap{flex-direction:column}
   <a href="#news"><svg viewBox="0 0 24 24"><path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg>News</a>
   <a href="#updates"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 8v4l3 2"/></svg>Updates</a>
   <a href="#simulator"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/></svg>Sim</a>
+  <a href="#about"><svg viewBox="0 0 24 24"><path d="M5 3h14v12l-7 6-7-6z"/><path d="M12 7v6M12 16.5v.5"/></svg>About</a>
 </nav>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><p id="lb-h">Tap the image to zoom</p><button type="button" id="lb-x" aria-label="Close">×</button><img id="lb-img" alt=""></div>
 <footer>
@@ -1106,6 +1158,7 @@ $('quick').innerHTML = [
   ['#gift-codes','Gift codes',`${CODES.filter(c=>c.status==="active").length} active codes`,'Redeem codes with one-tap copy'],
   ['#news','News',`${NEWS.length} posts`,'Events, updates and what\'s new'],
   ['#updates','Updates',`${UPS.length} patch note${UPS.length===1?'':'s'}`,'Game version updates and fixes'],
+  ['#about','About us','[KROW] Requiem','Who we are and our leadership'],
   ['#simulator','Simulator','2 simulators','Hero recruit and S1: Legend Returns, just for fun']
 ].map(([h,t,n,d])=>`<a href="${h}"><em>${n}</em><strong>${t}</strong><span>${d}</span></a>`).join('');
 
