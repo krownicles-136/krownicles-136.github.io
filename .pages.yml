@@ -61,6 +61,12 @@ content:
       - name: body
         label: Text
         type: text
+      - name: title_fr
+        label: Title in French (optional)
+        type: string
+      - name: body_fr
+        label: Text in French (optional)
+        type: text
   - name: updates
     label: Game updates
     type: collection
@@ -82,6 +88,12 @@ content:
           format: "yyyy-MM-dd HH:mm"
       - name: body
         label: Patch notes
+        type: rich-text
+      - name: title_fr
+        label: Title in French (optional)
+        type: string
+      - name: body_fr
+        label: Patch notes in French (optional)
         type: rich-text
   - name: giftcodes
     label: Gift codes
