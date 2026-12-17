@@ -550,7 +550,7 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
 
   <div class="band">
     <div class="wrap">
-      <div class="head"><div><h2>Upcoming</h2><p id="ev-tz">Countdowns to the next game events, shown in your local time.</p></div></div>
+      <div class="head"><div><h2>Upcoming</h2><p id="ev-tz">Times shown in your local time.</p></div></div>
       <div class="evs" id="evs"></div>
       <div class="head" style="margin-top:34px"><div><h2>Start here</h2><p>Pick the section you need.</p></div></div>
       <div class="quick" id="quick"></div>
@@ -1540,8 +1540,6 @@ addEventListener('hashchange', show); show();
   };
   const fmt = ms => { let t = Math.max(0, Math.floor(ms/1000)); const d = Math.floor(t/86400); t %= 86400; const h = Math.floor(t/3600); t %= 3600; const m = Math.floor(t/60), s = t%60; const p = n => String(n).padStart(2,'0'); return d ? `${d}d ${p(h)}h ${p(m)}m` : `${p(h)}:${p(m)}:${p(s)}`; };
   const when = ms => new Date(ms).toLocaleString(undefined, {weekday:'short', hour:'2-digit', minute:'2-digit'});
-  const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; } })();
-  if (tz) $('ev-tz').textContent = `Countdowns to the next game events. Times shown in your local time (${tz.replace(/_/g,' ')}).`;
   const draw = () => {
     const now = Date.now();
     const items = list.map(e => ({e, o: occ(e, now)})).filter(x => x.o).map(x => ({...x, live: now >= x.o.s})).sort((a,b) => (b.live - a.live) || (a.o.s - b.o.s));
