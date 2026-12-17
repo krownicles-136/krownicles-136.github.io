@@ -311,6 +311,15 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
 @media(min-width:601px){nav a{padding:10px 10px}header .wrap{gap:14px}}
 @media(min-width:901px) and (max-width:1000px){nav a{padding:10px 6px;font-size:14.5px}header .wrap{gap:8px}.logo{font-size:21px}}
 @media(min-width:601px) and (max-width:780px){nav a{padding:10px 6px;font-size:14.5px}header .wrap{gap:8px}}
+.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.ev{background:linear-gradient(160deg,#1f1530,var(--panel) 60%);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.ev.live{border-color:#22c55e88;background:linear-gradient(160deg,#10301c,var(--panel) 60%)}
+.ev h3{font:700 18px/1.25 Barlow,sans-serif;color:#fff;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ev .cd{font:800 clamp(26px,3vw,32px)/1.1 Barlow,sans-serif;color:var(--moon);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.ev.live .cd{color:#86efac}
+.ev .when{font-size:14px;color:var(--mute)}
+.ev p{margin:0;font-size:14.5px;color:var(--mute)}
+.ev .livetag{font:700 11px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#16361f;color:#6ee38d;padding:4px 8px;border-radius:99px}
 #sbtn{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer;font:inherit}
 #sbtn:hover{color:var(--ink);border-color:#7c3aed}
 #sbtn svg,.sin svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
@@ -541,7 +550,9 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
 
   <div class="band">
     <div class="wrap">
-      <div class="head"><div><h2>Start here</h2><p>Pick the section you need.</p></div></div>
+      <div class="head"><div><h2>Upcoming</h2><p id="ev-tz">Countdowns to the next game events, shown in your local time.</p></div></div>
+      <div class="evs" id="evs"></div>
+      <div class="head" style="margin-top:34px"><div><h2>Start here</h2><p>Pick the section you need.</p></div></div>
       <div class="quick" id="quick"></div>
     </div>
   </div>
@@ -693,7 +704,7 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
 <script id="cms" type="application/json">{"tuts":[{% assign tuts = site.tutorials | sort: "date" %}{% for t in tuts %}{"slug":{{ t.slug | jsonify }},"lang":{{ t.lang | jsonify }},"title":{{ t.title | jsonify }},"tag":{{ t.tag | jsonify }},"summary":{{ t.summary | jsonify }},"html":{{ t.content | markdownify | jsonify | replace: "</", "<\/" }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
 "news":[{% assign news = site.news | sort: "date" | reverse %}{% for n in news %}{"day":{{ n.date | date: "%d" | jsonify }},"mon":{{ n.date | date: "%b" | jsonify }},"t":{{ n.title | jsonify }},"d":{{ n.content | strip_html | strip | jsonify | replace: "</", "<\/" }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
 "updates":[{% assign ups = site.updates | sort: "date" | reverse %}{% for u in ups %}{"t":{{ u.title | jsonify }},"date":{{ u.date | date: "%B %-d, %Y" | jsonify }},"html":{{ u.content | markdownify | jsonify | replace: "</", "<\/" }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
-"codes":{{ site.data.giftcodes.codes | jsonify }},"codesUpdated":{{ site.data.giftcodes.updated | jsonify }}}</script>
+"codes":{{ site.data.giftcodes.codes | jsonify }},"codesUpdated":{{ site.data.giftcodes.updated | jsonify }},"events":{{ site.data.events | jsonify }}}</script>
 <script>
 {
 // ===== CONTENT: edit here =====
@@ -1507,6 +1518,37 @@ const show = () => {
   window.scrollTo(0,0);
 };
 addEventListener('hashchange', show); show();
+// events calendar with countdowns
+{
+  const E = CMS.events || {}, OFF = Number(E.server_utc_offset) || 0, list = (E.events || []).filter(e => e && e.name);
+  const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const hm = t => { const m = String(t||'00:00').match(/(\d{1,2}):(\d{2})/); return m ? [+m[1], +m[2]] : [0,0]; };
+  // UTC ms for a server-time wall clock
+  const srv = (y,mo,d,h,mi) => Date.UTC(y,mo,d,h,mi) - OFF*3600e3;
+  const occ = (e, now) => {
+    const [h,mi] = hm(e.time), dur = (Number(e.duration_hours)||0)*3600e3;
+    if (e.repeat === 'once') { const m = String(e.date||'').match(/(\d{4})-(\d{2})-(\d{2})/); if (!m) return null; const s = srv(+m[1],+m[2]-1,+m[3],h,mi); return now < s + Math.max(dur,0) ? {s, dur} : null; }
+    const days = e.repeat === 'daily' ? DAYS : [].concat(e.days||[]).map(String);
+    const sn = new Date(now + OFF*3600e3); // server "wall clock" via UTC getters
+    for (let k = -1; k <= 8; k++) {
+      const d = new Date(Date.UTC(sn.getUTCFullYear(), sn.getUTCMonth(), sn.getUTCDate() + k));
+      if (!days.some(x => x.slice(0,3).toLowerCase() === DAYS[d.getUTCDay()].toLowerCase())) continue;
+      const s = srv(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h, mi);
+      if (now < s + dur || (dur === 0 && now < s)) { if (dur === 0 && now >= s) continue; return {s, dur}; }
+    }
+    return null;
+  };
+  const fmt = ms => { let t = Math.max(0, Math.floor(ms/1000)); const d = Math.floor(t/86400); t %= 86400; const h = Math.floor(t/3600); t %= 3600; const m = Math.floor(t/60), s = t%60; const p = n => String(n).padStart(2,'0'); return d ? `${d}d ${p(h)}h ${p(m)}m` : `${p(h)}:${p(m)}:${p(s)}`; };
+  const when = ms => new Date(ms).toLocaleString(undefined, {weekday:'short', hour:'2-digit', minute:'2-digit'});
+  const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; } })();
+  if (tz) $('ev-tz').textContent = `Countdowns to the next game events. Times shown in your local time (${tz.replace(/_/g,' ')}).`;
+  const draw = () => {
+    const now = Date.now();
+    const items = list.map(e => ({e, o: occ(e, now)})).filter(x => x.o).map(x => ({...x, live: now >= x.o.s})).sort((a,b) => (b.live - a.live) || (a.o.s - b.o.s));
+    $('evs').innerHTML = items.length ? items.map(({e,o,live}) => `<article class="ev${live?' live':''}"><h3>${esc(e.name)}${live?'<span class="livetag">Live now</span>':''}</h3><div class="cd">${live ? 'ends in ' + fmt(o.s + o.dur - now) : fmt(o.s - now)}</div><div class="when">${live ? 'Until ' + when(o.s + o.dur) : when(o.s)}</div>${e.note?`<p>${esc(e.note)}</p>`:''}</article>`).join('') : '<p class="hint">No upcoming events.</p>';
+  };
+  draw(); setInterval(() => { if (document.querySelector('[data-view=home]')?.classList.contains('on') && !document.hidden) draw(); }, 1000);
+}
 // reading progress + back to top
 {
   const bar = $('rbar'), top = $('totop');

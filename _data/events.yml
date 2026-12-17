@@ -1,0 +1,20 @@
+# Times are in server time. server_utc_offset is the server's offset from UTC in hours (0 = UTC).
+server_utc_offset: 0
+events:
+  - name: Daily reset
+    repeat: daily
+    time: "00:00"
+    duration_hours: 0
+    note: New daily tasks, Season Quests and a new Radar exploration quest.
+  - name: City war declarations
+    repeat: weekly
+    days: [Wed, Sat]
+    time: "00:00"
+    duration_hours: 24
+    note: R4 and R5 can declare war on a city (up to 2 declarations that day).
+  - name: Clash of Eight Nations
+    repeat: weekly
+    days: [Sat]
+    time: "13:30"
+    duration_hours: 0
+    note: The weekly cross-server battle. Get your squads and troops ready before it starts.

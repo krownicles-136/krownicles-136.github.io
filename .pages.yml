@@ -114,3 +114,51 @@ content:
             type: date
             options:
               format: yyyy-MM-dd
+  - name: events
+    label: Events calendar
+    type: file
+    path: _data/events.yml
+    fields:
+      - name: server_utc_offset
+        label: Server time offset from UTC in hours (0 = UTC)
+        type: number
+      - name: events
+        label: Events
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: repeat
+            label: Repeats
+            type: select
+            required: true
+            default: weekly
+            options:
+              values:
+                - { value: daily, label: Every day }
+                - { value: weekly, label: Every week }
+                - { value: once, label: Only once }
+          - name: days
+            label: Days of the week (weekly only)
+            type: select
+            options:
+              multiple: true
+              values: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+          - name: date
+            label: Date (only once)
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: time
+            label: Start time, server time (HH:MM)
+            type: string
+            default: "00:00"
+          - name: duration_hours
+            label: Duration in hours (0 = just a start time)
+            type: number
+          - name: note
+            label: Short description
+            type: text
