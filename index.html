@@ -276,6 +276,28 @@ footer .wrap{flex-direction:column}
 .share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .share.done{border-color:#46a35e;color:#8fe0a5}
 .zoomhint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.upgh{font-size:clamp(22px,2.6vw,28px);color:var(--moon);margin:28px 0 4px}
+.upgp{margin:0 0 12px;color:var(--mute)}
+table.upg{width:100%;border-collapse:collapse;font-size:15px}
+table.upg th{position:sticky;top:0;background:#1d1729;color:var(--moon);text-align:left;font:700 13px/1.2 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px}
+table.upg td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle}
+table.upg tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+table.upg td.lv{font:800 20px/1 Barlow,sans-serif;color:#f5c542;width:1%;text-align:center}
+table.upg td.tm{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;width:1%}
+table.upg i{display:block;font-style:normal;font-size:12px;color:var(--mute);margin:2px 0}
+table.upg .nil{color:var(--mute)}
+.bchip{display:inline-block;padding:4px 10px;border-radius:99px;font-weight:600;font-size:14px;line-height:1.3;color:#fff;border-left:4px solid}
+.bchip b{font-weight:800}
+.bchip.ar{background:#2c2c33;border-color:#9a9aa6}
+.bchip.dl{background:#11391c;border-color:#22c55e}
+.bchip.dg{background:#45151a;border-color:#ef4444}
+.bchip.st{background:#2f1646;border-color:#a855f7}
+.bchip.tc{background:#3f3510;border-color:#facc15}
+.bchip.h{background:#132c4a;border-color:#3b82f6}
+.bchip.ac{background:#41123c;border-color:#e879f9}
+.bchip.sq{background:#3a2412;border-color:#fb923c}
+table.upg.bkey td:first-child{width:1%;white-space:nowrap}
+@media(max-width:600px){table.upg{font-size:14px}table.upg:not(.bkey) thead{display:none}table.upg:not(.bkey) tr{display:grid;grid-template-columns:38px 1fr auto;grid-template-areas:"lv a tm" "lv b tm";align-items:center;border-top:1px solid var(--line);padding:6px 0}table.upg:not(.bkey) td{border:0;padding:3px 6px}table.upg td.lv{grid-area:lv;font-size:18px;width:auto}table.upg:not(.bkey) td:nth-child(2){grid-area:a}table.upg:not(.bkey) td:nth-child(3){grid-area:b}table.upg td.tm{grid-area:tm;width:auto;font-size:13px}.bchip{font-size:13px;padding:3px 8px;border-left-width:3px}table.upg.bkey td{display:block;padding:2px 8px;border:0}table.upg.bkey tr{display:block;border-top:1px solid var(--line);padding:8px 0}table.upg.bkey td:first-child{width:auto}}
 #sbtn{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer;font:inherit}
 #sbtn:hover{color:var(--ink);border-color:#7c3aed}
 #sbtn svg,.sin svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
@@ -727,8 +749,8 @@ const L = {
       intro:"{c} gagne 1 point de compétence par niveau, du niveau 1 au 50. Utilisez ce tableau pour choisir où dépenser chaque point. L'objectif est le niveau de compétence conseillé ; 0 signifie à ignorer. Les noms des compétences sont en anglais, comme dans la version anglaise du jeu."}
 };
 const TUTS = [
-  {id:"base-upgrade-guide", lang:"en", t:"Base Upgrade Guide", tag:"Beginner's Guide", d:"Which two buildings you need for every base level from 1 to 30, and how long each upgrade takes before buffs.", body:"html", html:`<img src="img/base-upgrade-guide.webp" width="1224" height="1285" loading="lazy" alt="Base upgrade guide, required buildings and build times before buffs. Level 2: Drill Ground 1 or Defense Line 1 and Squad 1, 2s. Level 3: Defense Line 2, Drill Ground 3, 47s. Level 4: Soldier Training Camp 3 and 4, 1m 57s. Level 5: Defense Line 4, Drill Ground 5, 11m 42s. Level 6: Defense Line 5, Training Center 6, 35m 6s. Level 7: Defense Line 6, Training Center 8, 1h 30m 36s. From level 8 you always need Alpha Research Division at the previous level minus one, plus: level 8 Alliance Center 7 (3h 7m 12s), 9 Training Center 8 (4h 22m 5s), 10 Hospital 9 (5h 40m 43s), 11 Defense Line 10 (7h 32m 55s), 12 Soldier Training Camp 11 (9h 35m 48s), 13 Training Center 12 (12h 28m 32s), 14 Drill Ground 13 (15h 15m 5s), 15 Defense Line 14 (22h 42m 24s), 16 Alliance Center 15 (1d 7h 47m 15s), 17 Training Center 16 (1d 20h 30m 9s), 18 Hospital 17 (2d 14h 18m 13s), 19 Defense Line 18 (3d 15h 13m 37s), 20 Soldier Training Camp 19 (5d 2h 6m 52s), 21 Training Center 20 (6d 14h 44m 57s), 22 Drill Ground 21 (8d 14h 22m 36s), 23 Defense Line 22 (11d 4h 17m 9s), 24 Alliance Center 23 (15d 15h 36m 1s), 25 Training Center 24 (21d 36h 22m 19s), 26 Hospital 25 (36d 15h 20m 40s), 27 Defense Line 26 (49d 12h 45m 17s), 28 Soldier Training Camp 27 (66d 2h 54m 20s), 29 Training Center 28 (78d 18h 58m 20s), 30 Drill Ground 29 (101d 12h 42m 12s).">`},
-  {id:"base-upgrade-guide-fr", lang:"fr", t:"Guide d'amélioration de base", tag:"Guide du débutant", d:"Les deux bâtiments requis pour chaque niveau de base, du niveau 1 au 30, et la durée de chaque amélioration sans bonus.", body:"html", html:`<img src="img/base-upgrade-guide-fr.webp" width="1224" height="1285" loading="lazy" alt="Guide d'amélioration de base : bâtiments requis et temps de construction sans bonus, du niveau 1 au niveau 30. À partir du niveau 8, il faut toujours la Division de recherche Alpha au niveau précédent, plus un deuxième bâtiment : Centre d'alliance, Centre d'entraînement (par classe), Hôpital, Ligne de défense, Camp d'entraînement des soldats ou Terrain d'exercice. Le niveau 30 demande Division de recherche Alpha 29 et Terrain d'exercice 29, pour 101j 12h 42m 12s.">`},
+  {id:"base-upgrade-guide", lang:"en", t:"Base Upgrade Guide", tag:"Beginner's Guide", d:"Which two buildings you need for every base level from 1 to 30, and how long each upgrade takes before buffs.", body:"upgrade"},
+  {id:"base-upgrade-guide-fr", lang:"fr", t:"Guide d'amélioration de base", tag:"Guide du débutant", d:"Les deux bâtiments requis pour chaque niveau de base, du niveau 1 au 30, et la durée de chaque amélioration sans bonus.", body:"upgrade"},
   {id:"season-1-complete-guide", lang:"en", t:"Season 1 - Complete Guide", tag:"Season 1", d:"The full Season 1 handbook: Virus Resistance, seasonal resources, Emergency Center, Classes, events, Strongholds and Cities, Contribution and Loot, PvP, end of season, FAQ, glossary and checklists.", body:"article", art:"cs"},
   {id:"season-1-complete-guide-fr", lang:"fr", t:"Saison 1 - Guide complet", tag:"Saison 1", d:"Le guide complet de la Saison 1 : Résistance au virus, ressources saisonnières, Centre d'urgence, classes, événements, bastions et villes, contribution et butin, PvP, fin de saison, FAQ, glossaire et listes de contrôle.", body:"article", art:"cs"},
   {id:"squad-formation-build-it-right", lang:"en", t:"Squad Formation - Build It Right", tag:"Heroes", d:"Where to place your 5 heroes: two tanks in the front row, two DPS and a support behind, and how to find your highest HP and damage heroes.", body:"html", html:`<img src="img/squad-formation.webp" width="1455" height="1600" loading="lazy" alt="Squad formation with 5 heroes. Front row: Tank 1 (main tank, highest HP) and Tank 2 (defense, off-tank). Back row: Main DPS (highest damage), DPS 2 (attack) and Support (buffs, heals, control). Check the heart icon on the hero profile for HP and the crossed swords icon for attack. Tip: always put your highest HP hero as Tank 1 and your highest attack hero as Main DPS.">`},
@@ -1177,6 +1199,37 @@ const EARN = {
   note:"Les noms des bâtiments et des objets sont en anglais, comme dans la version anglaise du jeu."
  }
 };
+// Base upgrade guide (transcribed from the ViolentBunny chart)
+const UPG = [
+ [1,null,null,'—'],[2,'DG1|DL1','SQ1','2s'],[3,'DL2','DG3','47s'],[4,'ST3','ST4','1m 57s'],[5,'DL4','DG5','11m 42s'],
+ [6,'DL5','TC6','35m 6s'],[7,'DL6','TC8','1h 30m 36s'],[8,'AR7','AC7','3h 7m 12s'],[9,'AR8','TC8','4h 22m 5s'],
+ [10,'AR9','H9','5h 40m 43s'],[11,'AR10','DL10','7h 32m 55s'],[12,'AR11','ST11','9h 35m 48s'],[13,'AR12','TC12','12h 28m 32s'],
+ [14,'AR13','DG13','15h 15m 5s'],[15,'AR14','DL14','22h 42m 24s'],[16,'AR15','AC15','1d 7h 47m 15s'],[17,'AR16','TC16','1d 20h 30m 9s'],
+ [18,'AR17','H17','2d 14h 18m 13s'],[19,'AR18','DL18','3d 15h 13m 37s'],[20,'AR19','ST19','5d 2h 6m 52s'],[21,'AR20','TC20','6d 14h 44m 57s'],
+ [22,'AR21','DG21','8d 14h 22m 36s'],[23,'AR22','DL22','11d 4h 17m 9s'],[24,'AR23','AC23','15d 15h 36m 1s'],[25,'AR24','TC24','21d 36h 22m 19s'],
+ [26,'AR25','H25','36d 15h 20m 40s'],[27,'AR26','DL26','49d 12h 45m 17s'],[28,'AR27','ST27','66d 2h 54m 20s'],[29,'AR28','TC28','78d 18h 58m 20s'],
+ [30,'AR29','DG29','101d 12h 42m 12s']];
+const UB = {
+ AR:{c:'ar', en:'Alpha Research Division', fr:'Division de recherche Alpha', den:'Main research and upgrade path. Needed from level 8 onwards.', dfr:'Recherche principale et progression. Requise à partir du niveau 8.'},
+ DL:{c:'dl', en:'Defense Line', fr:'Ligne de défense', den:'Base defense and unlock requirements.', dfr:'Défense de la base et déblocages.'},
+ DG:{c:'dg', en:'Drill Ground', fr:"Terrain d'exercice", den:'Troop production and upgrade path.', dfr:'Production de troupes et progression.'},
+ ST:{c:'st', en:'Soldier Training Camp', fr:"Camp d'entraînement des soldats", den:'Troop training (class specific).', dfr:'Entraînement des troupes (par classe).'},
+ TC:{c:'tc', en:'Training Center (by class)', fr:"Centre d'entraînement (par classe)", den:'Training capacity (by class).', dfr:"Capacité d'entraînement (par classe)."},
+ H:{c:'h', en:'Hospital', fr:'Hôpital', den:'Troop recovery and capacity.', dfr:'Soins et capacité des troupes.'},
+ AC:{c:'ac', en:'Alliance Center', fr:"Centre d'alliance", den:'Alliance functions and upgrade path.', dfr:"Fonctions d'alliance et progression."},
+ SQ:{c:'sq', en:'Squad', fr:'Escouade'}};
+const upgrade = (lg) => {
+  const fr = lg==='fr';
+  const chip = code => { const m = code.match(/^([A-Z]+)(\d+)$/), b = UB[m[1]]; return `<span class="bchip ${b.c}">${esc(b[lg])} <b>${m[2]}</b></span>`; };
+  const bld = v => v ? v.split('|').map(chip).join(`<i>${fr?'ou':'or'}</i>`) : '<span class="nil">—</span>';
+  const time = t => fr ? t.replace(/(\d+)d/g,'$1j') : t;
+  const T = fr ? {lead:"Les deux bâtiments à monter avant chaque niveau de base, du 1 au 30, et la durée de construction de base (sans bonus).", lvl:'Niveau', b1:'Bâtiment 1', b2:'Bâtiment 2', t:'Temps', ph:[['Niveaux 1 à 7','Les premiers pas : défense, terrain d\'exercice et entraînement.'],['Niveaux 8 à 15','La Division de recherche Alpha devient obligatoire à chaque niveau.'],['Niveaux 16 à 30','Les temps passent en jours : planifiez et utilisez les bonus.']], key:'Légende des bâtiments', notes:'À retenir', n:["Respectez exactement les bâtiments requis pour chaque niveau (1 à 30).","Les temps indiqués sont des temps de base, avant tout bonus.","Les temps augmentent fortement aux hauts niveaux.","Utilisez les bonus de vitesse de construction et l'aide d'alliance pour réduire le temps total.","Planifiez vos ressources et enchaînez les améliorations pour progresser sans pause."], src:"Source : tableau de ViolentBunny. Au niveau 2, il faut le Terrain d'exercice 1 ou la Ligne de défense 1."}
+                 : {lead:"The two buildings you must upgrade before each base level from 1 to 30, and the base build time before any buffs.", lvl:'Level', b1:'Building 1', b2:'Building 2', t:'Time', ph:[['Levels 1 to 7','First steps: Defense Line, Drill Ground and training buildings.'],['Levels 8 to 15','Alpha Research Division becomes required at every level.'],['Levels 16 to 30','Build times move into days: plan ahead and use buffs.']], key:'Building key', notes:'Good to know', n:["Follow the exact building requirements for each base level (1 to 30).","Times are base construction times, before any buffs.","Construction times increase a lot at higher levels.","Use construction speed buffs and Alliance help to reduce total build time.","Plan your resources and queue upgrades to keep progress continuous."], src:"Source: ViolentBunny's chart. Level 2 needs Drill Ground 1 or Defense Line 1."};
+  const ranges = [[1,7],[8,15],[16,30]];
+  const tables = ranges.map(([a,z],i)=>`<h3 class="upgh">${T.ph[i][0]}</h3><p class="upgp">${T.ph[i][1]}</p><div class="tbl"><table class="upg"><thead><tr><th>${T.lvl}</th><th>${T.b1}</th><th>${T.b2}</th><th>${T.t}</th></tr></thead><tbody>${UPG.filter(r=>r[0]>=a&&r[0]<=z).map(r=>`<tr><td class="lv">${r[0]}</td><td>${bld(r[1])}</td><td>${bld(r[2])}</td><td class="tm">${time(r[3])}</td></tr>`).join('')}</tbody></table></div>`).join('');
+  const key = `<h3 class="upgh">${T.key}</h3><div class="tbl"><table class="upg bkey"><tbody>${['AR','DL','DG','ST','TC','H','AC'].map(k=>`<tr><td><span class="bchip ${UB[k].c}">${esc(UB[k][lg])}</span></td><td>${esc(fr?UB[k].dfr:UB[k].den)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<p class="lead">${T.lead}</p>${tables}${key}<h3 class="upgh">${T.notes}</h3><ul class="ticks">${T.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="lead small">${T.src}</p>`;
+};
 const earn = (lg, tut) => {
   const g = EARN[lg];
   return `<p class="lead">${esc(g.intro.replace('{c}', tut.c))}</p>${g.note?`<p class="lead small">${esc(g.note)}</p>`:''}
@@ -1426,7 +1479,7 @@ const show = () => {
   if (tut) {
     const l = L[tut.lang];
     $('tut').lang = tut.lang;
-    $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span><div class="tuthead"><h2>${esc(tut.t)}</h2><button class="share" type="button" data-share="${esc(tut.id)}"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><em>${tut.lang==='fr'?'Partager':'Share'}</em></button></div>${tut.body==='html'?`<p class="zoomhint">${tut.lang==='fr'?'Touchez l\'image pour l\'agrandir.':'Tap the image to open it full size.'}</p>`:''}${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang, tut.art):tut.body==='earn'?earn(tut.lang, tut):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
+    $('tut').innerHTML = `<a class="back" href="${l.list}">${l.back}</a><span class="tag">${esc(tut.tag)}</span><div class="tuthead"><h2>${esc(tut.t)}</h2><button class="share" type="button" data-share="${esc(tut.id)}"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><em>${tut.lang==='fr'?'Partager':'Share'}</em></button></div>${tut.body==='html'?`<p class="zoomhint">${tut.lang==='fr'?'Touchez l\'image pour l\'agrandir.':'Tap the image to open it full size.'}</p>`:''}${tut.body==='skills'?skills(tut.lang, tut):tut.body==='guide'?guide(tut.lang):tut.body==='article'?article(tut.lang, tut.art):tut.body==='upgrade'?upgrade(tut.lang):tut.body==='earn'?earn(tut.lang, tut):tut.body==='html'?`<div class="prose">${tut.html}</div>`:''}`;
     document.title = tut.t + ' · Krownicles';
   } else document.title = 'Krownicles';
   const nav = (tut || v==='french-tutorials' || v==='english-tutorials') ? '#tutorials' : '#'+(v.startsWith('simulator') ? 'simulator' : v);
