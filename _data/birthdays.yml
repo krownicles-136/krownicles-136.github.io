@@ -1,8 +1,6 @@
 # Alliance birthdays shown in the Upcoming block on the home page.
 # date is month-day, e.g. "03-25" for March 25.
 birthdays:
-  - name: "Test Player"
-    date: "12-18"
   - name: "YouWanderer"
     date: "01-02"
   - name: "Kaguya"
