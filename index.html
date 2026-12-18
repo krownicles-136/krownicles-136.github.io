@@ -328,6 +328,10 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
 .ev p{margin:0;font-size:14.5px;color:var(--mute)}
 .ev.bday{background:linear-gradient(160deg,#3a2410,#2a1636 55%,var(--panel));border-color:#b8873a}
 .ev.bday.today{background:linear-gradient(160deg,#5a3510,#3b1a4d 60%,var(--panel));border-color:#ffd36b;box-shadow:0 0 22px rgba(255,200,90,.25)}
+.ev.bday.today{position:relative;overflow:hidden;min-height:150px;justify-content:center}
+.ev.bday.today .bdfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ev.bday.today > :not(canvas){position:relative;z-index:1}
+#bdc .ev{margin-bottom:14px}
 .ev.bday .bk{font:700 12px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#ffd36b}
 .ev.bday .bn{font:800 clamp(22px,2.6vw,28px)/1.15 Barlow,sans-serif;color:#fff}
 .ev .livetag{font:700 11px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#16361f;color:#6ee38d;padding:4px 8px;border-radius:99px}
@@ -570,6 +574,7 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
   <div class="band">
     <div class="wrap">
       <div class="head"><div><h2 id="ev-h">Upcoming</h2><p id="ev-tz">Times shown in your local time.</p></div></div>
+      <div id="bdc"></div>
       <div class="evs" id="evs"></div>
       <div class="head" style="margin-top:34px"><div><h2>Latest tutorials</h2><p>The newest guides on the site.</p></div><a class="btn alt" href="#tutorials">See all tutorials</a></div>
       <div class="quick latest" id="latest"></div>
@@ -1604,12 +1609,45 @@ addEventListener('hashchange', show); show();
     const inn = all[0].days === 1 ? (F ? 'demain' : 'tomorrow') : (F ? `dans ${all[0].days} jours` : `in ${all[0].days} days`);
     return `<article class="ev bday"><span class="bk">🎂 ${F ? 'Prochain anniversaire' : 'Next birthday'}</span><div class="bn">${list}</div><div class="when">${day} · ${inn}</div></article>`;
   };
+  // fireworks + confetti on the birthday card (kept in its own box so the 1s redraw doesn't restart it)
+  let lastBd = null, fxStop = null;
+  const fx = card => {
+    if (fxStop) { fxStop(); fxStop = null; }
+    if (!card || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = document.createElement('canvas'); cv.className = 'bdfx'; cv.setAttribute('aria-hidden', 'true'); card.prepend(cv);
+    const g = cv.getContext('2d'), C = ['#ffd36b','#ff6fb1','#b37bff','#6ee3ff','#ffffff','#ff9a3d'];
+    let W = 0, H = 0, dpr = 1, P = [], Q = [], raf = 0, t = 0, next = 0;
+    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = card.clientWidth; H = card.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); const ro = new ResizeObserver(size); ro.observe(card);
+    for (let i = 0; i < 26; i++) Q.push({x: Math.random() * W, y: Math.random() * H, vy: .35 + Math.random() * .6, vx: (Math.random() - .5) * .3, r: Math.random() * 6.28, vr: (Math.random() - .5) * .12, c: C[i % C.length], w: 4 + Math.random() * 4});
+    const burst = () => {
+      const x = W * (.12 + Math.random() * .76), y = H * (.15 + Math.random() * .45), c = C[Math.floor(Math.random() * C.length)], n = 34 + Math.floor(Math.random() * 18);
+      for (let i = 0; i < n; i++) { const a = i / n * 6.283 + Math.random() * .2, v = 1.2 + Math.random() * 2.2; P.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: Math.random() < .25 ? '#fff' : c}); }
+    };
+    const step = () => {
+      raf = requestAnimationFrame(step);
+      if (document.hidden || !card.isConnected || !card.offsetParent) return;
+      t++; if (t >= next) { burst(); next = t + 38 + Math.random() * 50; }
+      g.clearRect(0, 0, W, H);
+      g.globalCompositeOperation = 'lighter';
+      for (const p of P) { p.x += p.vx; p.y += p.vy; p.vx *= .975; p.vy = p.vy * .975 + .035; p.life -= .014;
+        g.globalAlpha = Math.max(0, p.life); g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, 1.8, 0, 6.283); g.fill(); }
+      P = P.filter(p => p.life > 0);
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = .85;
+      for (const q of Q) { q.y += q.vy; q.x += q.vx + Math.sin((t + q.w * 20) / 30) * .25; q.r += q.vr; if (q.y > H + 8) { q.y = -8; q.x = Math.random() * W; }
+        g.save(); g.translate(q.x, q.y); g.rotate(q.r); g.fillStyle = q.c; g.fillRect(-q.w / 2, -q.w / 4, q.w, q.w / 2); g.restore(); }
+      g.globalAlpha = 1;
+    };
+    burst(); step();
+    fxStop = () => { cancelAnimationFrame(raf); ro.disconnect(); cv.remove(); };
+  };
   const draw = () => {
     const now = Date.now(), F = fr();
     $('ev-h').textContent = F ? 'À venir' : 'Upcoming';
     $('ev-tz').textContent = F ? 'Heures affichées dans votre fuseau horaire.' : 'Times shown in your local time.';
     const items = list.map(e => ({e, o: occ(e, now)})).filter(x => x.o).map(x => ({...x, live: now >= x.o.s})).sort((a,b) => (b.live - a.live) || (a.o.s - b.o.s));
-    $('evs').innerHTML = bday(now) + (items.length ? items.map(({e,o,live}) => `<article class="ev${live?' live':''}"><h3>${esc(LANG==='fr'&&e.name_fr||e.name)}${live?'<span class="livetag">'+(F?'En cours':'Live now')+'</span>':''}</h3><div class="cd">${live ? (F?'se termine dans ':'ends in ') + fmt(o.s + o.dur - now) : fmt(o.s - now)}</div><div class="when">${live ? (F?"Jusqu'à ":'Until ') + when(o.s + o.dur) : when(o.s)}</div>${(LANG==='fr'&&e.note_fr||e.note)?`<p>${esc(LANG==='fr'&&e.note_fr||e.note)}</p>`:''}</article>`).join('') : `<p class="hint">${T('No upcoming events.')}</p>`);
+    const bh = bday(now); if (bh !== lastBd) { lastBd = bh; $('bdc').innerHTML = bh; fx($('bdc').querySelector('.bday.today')); }
+    $('evs').innerHTML = (items.length ? items.map(({e,o,live}) => `<article class="ev${live?' live':''}"><h3>${esc(LANG==='fr'&&e.name_fr||e.name)}${live?'<span class="livetag">'+(F?'En cours':'Live now')+'</span>':''}</h3><div class="cd">${live ? (F?'se termine dans ':'ends in ') + fmt(o.s + o.dur - now) : fmt(o.s - now)}</div><div class="when">${live ? (F?"Jusqu'à ":'Until ') + when(o.s + o.dur) : when(o.s)}</div>${(LANG==='fr'&&e.note_fr||e.note)?`<p>${esc(LANG==='fr'&&e.note_fr||e.note)}</p>`:''}</article>`).join('') : `<p class="hint">${T('No upcoming events.')}</p>`);
   };
   draw(); setInterval(() => { if (document.querySelector('[data-view=home]')?.classList.contains('on') && !document.hidden) draw(); }, 1000);
 }
