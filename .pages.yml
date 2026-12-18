@@ -177,3 +177,24 @@ content:
           - name: note_fr
             label: Short description in French (optional)
             type: text
+  - name: birthdays
+    label: Birthdays
+    type: file
+    path: _data/birthdays.yml
+    fields:
+      - name: birthdays
+        label: Birthdays
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Player name
+            type: string
+            required: true
+          - name: date
+            label: Birthday, month-day (e.g. 03-25 for March 25)
+            type: string
+            required: true
+            pattern:
+              regex: "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+              message: "Use MM-DD, e.g. 03-25"

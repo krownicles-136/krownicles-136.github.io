@@ -326,6 +326,10 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
 .ev.live .cd{color:#86efac}
 .ev .when{font-size:14px;color:var(--mute)}
 .ev p{margin:0;font-size:14.5px;color:var(--mute)}
+.ev.bday{background:linear-gradient(160deg,#3a2410,#2a1636 55%,var(--panel));border-color:#b8873a}
+.ev.bday.today{background:linear-gradient(160deg,#5a3510,#3b1a4d 60%,var(--panel));border-color:#ffd36b;box-shadow:0 0 22px rgba(255,200,90,.25)}
+.ev.bday .bk{font:700 12px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#ffd36b}
+.ev.bday .bn{font:800 clamp(22px,2.6vw,28px)/1.15 Barlow,sans-serif;color:#fff}
 .ev .livetag{font:700 11px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#16361f;color:#6ee38d;padding:4px 8px;border-radius:99px}
 .hact{display:flex;align-items:center;gap:8px;flex:none}
 @media(min-width:601px) and (max-width:900px){header .wrap{flex-wrap:wrap;row-gap:0;padding-top:6px}header #nav{order:3;width:100%;display:flex;justify-content:center;padding-bottom:6px}header .madeby{position:static;margin-left:auto;top:auto;bottom:auto}}
@@ -721,7 +725,7 @@ table.upg.bkey td:first-child{width:1%;white-space:nowrap}
 <script id="cms" type="application/json">{"tuts":[{% assign tuts = site.tutorials | sort: "date" %}{% for t in tuts %}{"slug":{{ t.slug | jsonify }},"lang":{{ t.lang | jsonify }},"title":{{ t.title | jsonify }},"tag":{{ t.tag | jsonify }},"summary":{{ t.summary | jsonify }},"html":{{ t.content | markdownify | jsonify | replace: "</", "<\/" }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
 "news":[{% assign news = site.news | sort: "date" | reverse %}{% for n in news %}{"day":{{ n.date | date: "%d" | jsonify }},"mon":{{ n.date | date: "%b" | jsonify }},"t":{{ n.title | jsonify }},"d":{{ n.content | strip_html | strip | jsonify | replace: "</", "<\/" }},"m":{{ n.date | date: "%m" | jsonify }},"tfr":{{ n.title_fr | jsonify }},"dfr":{{ n.body_fr | strip_html | strip | jsonify | replace: "</", "<\/" }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
 "updates":[{% assign ups = site.updates | sort: "date" | reverse %}{% for u in ups %}{"t":{{ u.title | jsonify }},"date":{{ u.date | date: "%B %-d, %Y" | jsonify }},"iso":{{ u.date | date: "%Y-%m-%d" | jsonify }},"html":{{ u.content | markdownify | jsonify | replace: "</", "<\/" }},"tfr":{{ u.title_fr | jsonify }},"hfr":{% if u.body_fr %}{{ u.body_fr | markdownify | jsonify | replace: "</", "<\/" }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}],
-"codes":{{ site.data.giftcodes.codes | jsonify }},"codesUpdated":{{ site.data.giftcodes.updated | jsonify }},"events":{{ site.data.events | jsonify }}}</script>
+"codes":{{ site.data.giftcodes.codes | jsonify }},"codesUpdated":{{ site.data.giftcodes.updated | jsonify }},"events":{{ site.data.events | jsonify }},"birthdays":{{ site.data.birthdays.birthdays | jsonify }}}</script>
 <script>
 {
 // ===== CONTENT: edit here =====
@@ -1584,12 +1588,28 @@ addEventListener('hashchange', show); show();
   // dates follow the language picked on the site (English by default), not the device language
   const fr = () => LANG === 'fr';
   const when = ms => new Date(ms).toLocaleString(fr() ? 'fr-FR' : 'en-US', {weekday:'short', hour:'2-digit', minute:'2-digit'});
+  // birthdays: today's (congratulations) or the next one, using the visitor's own date
+  const BD = (CMS.birthdays || []).filter(b => b && b.name && /^\d{1,2}-\d{1,2}$/.test(String(b.date||'').trim()));
+  const bday = now => {
+    if (!BD.length) return '';
+    const F = fr(), t = new Date(now), y = t.getFullYear(), t0 = new Date(y, t.getMonth(), t.getDate());
+    const next = b => { const [m,d] = String(b.date).trim().split('-').map(Number); let yy = y, dt;
+      for (;;) { const dd = (m===2 && d===29 && new Date(yy,1,29).getMonth()!==1) ? 28 : d; dt = new Date(yy, m-1, dd); if (dt >= t0) break; yy++; }
+      return {b, dt, days: Math.round((dt - t0) / 864e5)}; };
+    const all = BD.map(next).sort((a,b) => a.days - b.days);
+    const first = all.filter(x => x.days === all[0].days), names = first.map(x => esc(x.b.name));
+    const list = names.length > 1 ? names.slice(0,-1).join(', ') + (F ? ' et ' : ' and ') + names[names.length-1] : names[0];
+    if (all[0].days === 0) return `<article class="ev bday today"><span class="bk">🎂 ${F ? "Joyeux anniversaire" : 'Happy birthday'}</span><div class="bn">${list}</div><p>${F ? "Toute l'Alliance Krow vous souhaite une excellente journée !" : 'The whole Krow Alliance wishes you an amazing day!'} 🎉</p></article>`;
+    const day = first[0].dt.toLocaleDateString(F ? 'fr-FR' : 'en-US', {day:'numeric', month:'long'});
+    const inn = all[0].days === 1 ? (F ? 'demain' : 'tomorrow') : (F ? `dans ${all[0].days} jours` : `in ${all[0].days} days`);
+    return `<article class="ev bday"><span class="bk">🎂 ${F ? 'Prochain anniversaire' : 'Next birthday'}</span><div class="bn">${list}</div><div class="when">${day} · ${inn}</div></article>`;
+  };
   const draw = () => {
     const now = Date.now(), F = fr();
     $('ev-h').textContent = F ? 'À venir' : 'Upcoming';
     $('ev-tz').textContent = F ? 'Heures affichées dans votre fuseau horaire.' : 'Times shown in your local time.';
     const items = list.map(e => ({e, o: occ(e, now)})).filter(x => x.o).map(x => ({...x, live: now >= x.o.s})).sort((a,b) => (b.live - a.live) || (a.o.s - b.o.s));
-    $('evs').innerHTML = items.length ? items.map(({e,o,live}) => `<article class="ev${live?' live':''}"><h3>${esc(LANG==='fr'&&e.name_fr||e.name)}${live?'<span class="livetag">'+(F?'En cours':'Live now')+'</span>':''}</h3><div class="cd">${live ? (F?'se termine dans ':'ends in ') + fmt(o.s + o.dur - now) : fmt(o.s - now)}</div><div class="when">${live ? (F?"Jusqu'à ":'Until ') + when(o.s + o.dur) : when(o.s)}</div>${(LANG==='fr'&&e.note_fr||e.note)?`<p>${esc(LANG==='fr'&&e.note_fr||e.note)}</p>`:''}</article>`).join('') : `<p class="hint">${T('No upcoming events.')}</p>`;
+    $('evs').innerHTML = bday(now) + (items.length ? items.map(({e,o,live}) => `<article class="ev${live?' live':''}"><h3>${esc(LANG==='fr'&&e.name_fr||e.name)}${live?'<span class="livetag">'+(F?'En cours':'Live now')+'</span>':''}</h3><div class="cd">${live ? (F?'se termine dans ':'ends in ') + fmt(o.s + o.dur - now) : fmt(o.s - now)}</div><div class="when">${live ? (F?"Jusqu'à ":'Until ') + when(o.s + o.dur) : when(o.s)}</div>${(LANG==='fr'&&e.note_fr||e.note)?`<p>${esc(LANG==='fr'&&e.note_fr||e.note)}</p>`:''}</article>`).join('') : `<p class="hint">${T('No upcoming events.')}</p>`);
   };
   draw(); setInterval(() => { if (document.querySelector('[data-view=home]')?.classList.contains('on') && !document.hidden) draw(); }, 1000);
 }
